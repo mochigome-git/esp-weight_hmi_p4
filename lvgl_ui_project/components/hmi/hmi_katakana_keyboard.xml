@@ -11,22 +11,8 @@
 		width="100%"
 		height="50%"
 		align="bottom_mid"
-		map="
-			'ア' 'カ' 'サ' 'タ' 'ナ' 'ハ' 'マ' 'ヤ' 'ラ' 'ワ' 'ガ' 'ザ' 'ダ' 'バ' 'パ' 'ァ' 'ャ' '\n'
-			'イ' 'キ' 'シ' 'チ' 'ニ' 'ヒ' 'ミ' '（' 'リ' 'ヲ' 'ギ' 'ジ' 'ヂ' 'ビ' 'ピ' 'ィ' 'ュ' '\n'
-			'ウ' 'ク' 'ス' 'ツ' 'ヌ' 'フ' 'ム' 'ユ' 'ル' 'ン' 'グ' 'ズ' 'ヅ' 'ブ' 'プ' 'ゥ' 'ョ' '\n'
-			'エ' 'ケ' 'セ' 'テ' 'ネ' 'ヘ' 'メ' '）' 'レ' 'ー' 'ゲ' 'ゼ' 'デ' 'ベ' 'ペ' 'ェ' 'ッ' '\n'
-			'オ' 'コ' 'ソ' 'ト' 'ノ' 'ホ' 'モ' 'ヨ' 'ロ' '・' 'ゴ' 'ゾ' 'ド' 'ボ' 'ポ' 'ォ' 'ヴ' '\n'
-			'&#xF11C;' '&#xF053;' ' ' '&#xF054;' '&#xF55A;' '&#xF00C;'
-		"
-		ctrl_map="
-			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
-			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
-			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
-			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
-			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
-			width_2|no_repeat|click_trig|checked width_2|checked width_6 width_2|checked width_3|checked width_2|no_repeat|click_trig|checked
-		"
+		map="'ア' 'カ' 'サ' 'タ' 'ナ' 'ハ' 'マ' 'ヤ' 'ラ' 'ワ' 'ガ' 'ザ' 'ダ' 'バ' 'パ' 'ァ' 'ャ' '&#10;' 'イ' 'キ' 'シ' 'チ' 'ニ' 'ヒ' 'ミ' '（' 'リ' 'ヲ' 'ギ' 'ジ' 'ヂ' 'ビ' 'ピ' 'ィ' 'ュ' '&#10;' 'ウ' 'ク' 'ス' 'ツ' 'ヌ' 'フ' 'ム' 'ユ' 'ル' 'ン' 'グ' 'ズ' 'ヅ' 'ブ' 'プ' 'ゥ' 'ョ' '&#10;' 'エ' 'ケ' 'セ' 'テ' 'ネ' 'ヘ' 'メ' '）' 'レ' 'ー' 'ゲ' 'ゼ' 'デ' 'ベ' 'ペ' 'ェ' 'ッ' '&#10;' 'オ' 'コ' 'ソ' 'ト' 'ノ' 'ホ' 'モ' 'ヨ' 'ロ' '・' 'ゴ' 'ゾ' 'ド' 'ボ' 'ポ' 'ォ' 'ヴ' '&#10;' '&#xF11C;' '&#xF053;' ' ' '&#xF054;' '&#xF55A;' '&#xF00C;'"
+		ctrl_map="width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_2|no_repeat|click_trig|checked width_2|checked width_6 width_2|checked width_3|checked width_2|no_repeat|click_trig|checked"
 		style_text_font="hmi_font_18"
 		style_pad_gap="{space_xs}"
 	>
