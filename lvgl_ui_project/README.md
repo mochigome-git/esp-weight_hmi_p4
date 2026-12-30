@@ -12,6 +12,7 @@ The firmware's screens, for editing in the LVGL Pro Editor. Open `screens/hmi_ma
 | `hmi_mqtt` | `screen_mqtt.c` |
 
 - Shared parts are in `components/hmi/`. Colors, fonts and spacing are the `hmi_*` items in `globals.xml`.
+- Icons are the Lucide images `hmi_icon_*` in `globals.xml` (20 px, 32 px on the number pad). Use them with `<hmi_icon icon="hmi_icon_wifi" color="..." />` or `<hmi_icon_button>`. To add one, copy a `<convert>` + `<data>` pair there.
 - The texts and numbers are sample data. The firmware sets the real ones.
 - Keep the `name="..."` and `<event_cb>` items: the firmware code needs them to connect to the screen.
 - Not converted: the popups (lot confirm, WiFi IP, device, tenant, audio, name keyboard), the loading overlay, and the Japanese texts.

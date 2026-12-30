@@ -36,7 +36,7 @@
 				scrollable="false"
 			>
 				<style name="hmi_style_clear" />
-				<lv_label name="wifi_icon" text="&#xF1EB;" style_text_font="hmi_font_18" style_text_color="{hmi_color_pass}" />
+				<hmi_icon name="wifi_icon" icon="hmi_icon_wifi" color="{hmi_color_pass}" />
 				<lv_label name="mqtt_lbl" text="MQTT" style_text_font="hmi_font_16" style_text_color="{hmi_color_pass}" />
 			</lv_obj>
 		</lv_obj>
@@ -63,10 +63,14 @@
 				width="100%"
 				options="200g sachet\n500g pouch\n1kg bag"
 				style_text_font="hmi_font_14"
-				style_text_font-indicator="hmi_font_16"
+				symbol="hmi_icon_chevron_down"
+				style_image_recolor-indicator="{hmi_color_text}"
+				style_image_recolor_opa-indicator="100%"
 			>
 				<style name="hmi_style_input" />
-				<lv_dropdown-list style_text_font="hmi_font_14" />
+				<lv_dropdown-list>
+					<style name="hmi_style_list" />
+				</lv_dropdown-list>
 				<event_cb callback="hmi_main_on_model_picked" trigger="value_changed" />
 			</lv_dropdown>
 
@@ -81,12 +85,12 @@
 
 			<lv_obj width="100%" height="48" flex_flow="row" style_pad_column="{hmi_pad_s}" scrollable="false">
 				<style name="hmi_style_clear" />
-				<hmi_text_button text="models" height="48" flex_grow="1">
+				<hmi_icon_button icon="hmi_icon_menu" text="models" height="48" flex_grow="1">
 					<event_cb callback="hmi_main_on_models_btn" trigger="clicked" />
-				</hmi_text_button>
-				<hmi_text_button text="setup" height="48" flex_grow="1">
+				</hmi_icon_button>
+				<hmi_icon_button icon="hmi_icon_settings" text="setup" height="48" flex_grow="1">
 					<event_cb callback="hmi_main_on_settings_btn" trigger="clicked" />
-				</hmi_text_button>
+				</hmi_icon_button>
 			</lv_obj>
 
 			<!-- READY (green) / STOP (hmi_color_high_dark) -->
