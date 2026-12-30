@@ -1,3 +1,7 @@
-preview-build
+# Build output of the LVGL Pro Editor and its simulator.
+# Do NOT ignore the exported C code (*_gen.c, *_data.c, *_gen.cmake, lvgl_ui_project.c ...):
+# the firmware is built from it, see components/lvgl_ui.
+preview-build/
+preview-bin/
+build/
 .cache.json
-build

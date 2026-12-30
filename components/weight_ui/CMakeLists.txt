@@ -22,6 +22,7 @@ idf_component_register(
         esp_app_format               # firmware version
         esp_timer
         esp32_p4_wifi6_touch_lcd_x   # Waveshare BSP - provides bsp_display_*, lvgl, etc.
+        lvgl_ui                      # screens exported from lvgl_ui_project
         weight_state
         weight_config
         weight_model_store
