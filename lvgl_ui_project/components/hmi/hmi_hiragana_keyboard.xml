@@ -1,25 +1,25 @@
-<!-- Hiragana keyboard. LVGL's own keyboard has no kana, so this is a button matrix.
-     hmi_kana_on_key in hmi_kana_keyboard.c types the keys into the text field next to it.
-     Like <keyboard>, it sends "ready" (OK key) and "cancel" (keyboard key).
-     Rows are a, i, u, e, o. Bottom row: close, left, space, right, backspace, OK. -->
+<!-- Hiragana keyboard with 12 keys, like the standard Android one.
+     Tap a key again for the next character, or flick it. 小゛゜ adds the marks or makes it small.
+     LVGL has no Japanese keyboard, so hmi_kana_keyboard.c does the typing: build with Ctrl+B
+     to type in the preview. It sends "ready" (OK key) and "cancel" (keyboard key), like <keyboard>. -->
 <component>
 	<previews>
-		<preview name="default" width="1256" height="420" style_bg_color="0x1A1A1A" />
+		<preview name="default" width="760" height="440" style_bg_color="0x1A1A1A" />
 	</previews>
 	<view
 		extends="lv_buttonmatrix"
-		width="100%"
-		height="50%"
+		width="760"
+		height="440"
 		align="bottom_mid"
-		map="'あ' 'か' 'さ' 'た' 'な' 'は' 'ま' 'や' 'ら' 'わ' 'が' 'ざ' 'だ' 'ば' 'ぱ' 'ぁ' 'ゃ' '&#10;' 'い' 'き' 'し' 'ち' 'に' 'ひ' 'み' '（' 'り' 'を' 'ぎ' 'じ' 'ぢ' 'び' 'ぴ' 'ぃ' 'ゅ' '&#10;' 'う' 'く' 'す' 'つ' 'ぬ' 'ふ' 'む' 'ゆ' 'る' 'ん' 'ぐ' 'ず' 'づ' 'ぶ' 'ぷ' 'ぅ' 'ょ' '&#10;' 'え' 'け' 'せ' 'て' 'ね' 'へ' 'め' '）' 'れ' 'ー' 'げ' 'ぜ' 'で' 'べ' 'ぺ' 'ぇ' 'っ' '&#10;' 'お' 'こ' 'そ' 'と' 'の' 'ほ' 'も' 'よ' 'ろ' '・' 'ご' 'ぞ' 'ど' 'ぼ' 'ぽ' 'ぉ' '、' '&#10;' '&#xF11C;' '&#xF053;' ' ' '&#xF054;' '&#xF55A;' '&#xF00C;'"
-		ctrl_map="width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_2|no_repeat|click_trig|checked width_2|checked width_6 width_2|checked width_3|checked width_2|no_repeat|click_trig|checked"
-		style_text_font="hmi_font_18"
-		style_pad_gap="{space_xs}"
+		map="'&#xF11C;' 'あ' 'か' 'さ' '&#xF55A;' '&#10;' '&#xF053;' 'た' 'な' 'は' '&#xF054;' '&#10;' '123' 'ま' 'や' 'ら' '空白' '&#10;' 'ー' '小゛゜' 'わ' '、。？！' '&#xF00C;'"
+		ctrl_map="width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked"
+		style_text_font="hmi_font_28"
+		style_pad_gap="{space_sm}"
 	>
 		<style name="style_panel_dark" />
 		<style name="hmi_style_key" selector="items" />
 		<style name="hmi_style_key_control" selector="items|checked" />
 		<style name="hmi_style_key_pressed" selector="items|pressed" />
-		<event_cb callback="hmi_kana_on_key" trigger="value_changed" />
+		<event_cb callback="hmi_kana_on_key" trigger="all" />
 	</view>
 </component>

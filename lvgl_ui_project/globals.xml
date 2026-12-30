@@ -195,7 +195,7 @@
 		     HmiSans-Medium.ttf is Montserrat Medium with Japanese characters and the keyboard symbols added, in one file,
 		     so the preview needs no fallback font. `symbols` holds all kana, but only the kanji used
 		     in translations.xml, to save flash. Add a new kanji to `symbols` of all five fonts.
-		     Only hmi_font_16 and hmi_font_18 (keyboards) include the keyboard symbols. -->
+		     Only hmi_font_16 and hmi_font_28 (keyboards) include the keyboard symbols. -->
 		<bin
 			name="hmi_font_14"
 			size="14"
@@ -219,7 +219,7 @@
 			size="18"
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
-			range="0x20-0x7F,0xF00C,0xF053-0xF054,0xF11C,0xF55A"
+			range="0x20-0x7F"
 			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			as_file="false"
 		/>
@@ -228,8 +228,8 @@
 			size="28"
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
-			range="0x20-0x7F"
-			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
+			range="0x20-0x7F,0xF00C,0xF053-0xF054,0xF11C,0xF55A"
+			symbols="゛゜空白°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			as_file="false"
 		/>
 		<bin
