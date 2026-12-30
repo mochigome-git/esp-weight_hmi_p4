@@ -3,13 +3,13 @@
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
 		<hmi_topbar title="Models (3)" title_tag="sample_models_title">
-			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
+			<button text="back" text_tag="settings_back" font="hmi_font_14" icon="icon_chevron_left" bg_color="{hmi_color_panel_alt}" width="120" align="left_mid" height="40">
 				<screen_create_event screen="hmi_main" trigger="clicked" />
-			</hmi_icon_button>
-			<hmi_icon_button icon="hmi_icon_plus" text="New Model" text_tag="models_new" color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
+			</button>
+			<button text="New Model" text_tag="models_new" font="hmi_font_14" icon="icon_plus" bg_color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
 				<event_cb callback="hmi_models_on_new" trigger="clicked" />
 				<screen_create_event screen="hmi_model_edit" trigger="clicked" />
-			</hmi_icon_button>
+			</button>
 		</hmi_topbar>
 
 		<lv_obj name="list" width="1280" height="740" y="60" flex_flow="column" style_pad_row="{hmi_pad_s}">

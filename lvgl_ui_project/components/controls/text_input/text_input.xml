@@ -10,7 +10,8 @@
 	</api>
 
 	<styles>
-		<style name="style_text_input" radius="{radius_default}" />
+		<!-- 12 px above and below the text make the field about 44 px high, easy to touch -->
+		<style name="style_text_input" radius="{radius_default}" pad_ver="12" />
 	</styles>
 
 	<!-- Single-line text field. Read its text from C via the name you give it.

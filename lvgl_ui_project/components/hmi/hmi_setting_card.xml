@@ -20,9 +20,9 @@
 		scrollable="false"
 	>
 		<style name="hmi_style_card" />
-		<hmi_icon
-			icon="hmi_icon_chevron_right"
-			color="{hmi_color_accent}"
+		<monoicon
+			src="icon_chevron_right"
+			style_image_recolor="{color_accent}"
 			align="top_right"
 			hidden="{read_only}"
 		/>
@@ -34,7 +34,7 @@
 			text="{value}"
 			translation_tag="{value_tag}"
 			align="bottom_left"
-			style_text_color="{hmi_color_text}"
+			style_text_color="{color_dark_text}"
 			style_text_font="hmi_font_14"
 		/>
 	</view>

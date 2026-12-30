@@ -6,14 +6,14 @@
 	<view extends="hmi_overlay">
 		<lv_obj width="520" height="220" align="center" style_pad_all="24" scrollable="false">
 			<style name="hmi_style_card" />
-			<lv_label text="Start a new lot?" translation_tag="main_lot_confirm" align="top_mid" y="10" style_text_font="hmi_font_28" style_text_color="{hmi_color_text}" />
-			<hmi_text_button text="Cancel" text_tag="edit_cancel" font="hmi_font_18" width="200" height="64" align="bottom_left">
+			<lv_label text="Start a new lot?" translation_tag="main_lot_confirm" align="top_mid" y="10" style_text_font="hmi_font_28" style_text_color="{color_dark_text}" />
+			<button text="Cancel" text_tag="edit_cancel" font="hmi_font_18" bg_color="{hmi_color_panel_alt}" width="200" height="64" align="bottom_left">
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
-			</hmi_text_button>
-			<hmi_text_button text="Start" text_tag="main_lot_confirm_btn" font="hmi_font_18" color="{hmi_color_low_dark}" width="200" height="64" align="bottom_right">
+			</button>
+			<button text="Start" text_tag="main_lot_confirm_btn" font="hmi_font_18" bg_color="{hmi_color_low_dark}" width="200" height="64" align="bottom_right">
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 				<event_cb callback="hmi_main_on_lot_confirm" trigger="clicked" />
-			</hmi_text_button>
+			</button>
 		</lv_obj>
 	</view>
 </component>

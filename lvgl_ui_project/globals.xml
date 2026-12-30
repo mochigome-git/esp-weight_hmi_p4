@@ -25,7 +25,8 @@
 		<int name="radius_default" value="12" help="Default corner radius" />
 		<int name="border_width" value="1" help="Default border width" />
 
-		<int name="icon_size" value="16" help="Default icon size" />
+		<int name="icon_size" value="20" help="Default icon size" />
+		<int name="icon_size_lg" value="32" help="Large icon size (number pad)" />
 		<opa name="opa_muted" value="35%" help="Used to dim down contant" />
 
 		<!-- Light palette -->
@@ -48,24 +49,24 @@
 		<!-- Dark palette -->
 		<color
 			name="color_dark_bg"
-			value="0x12151C"
+			value="0x1A1A1A"
 			help="Dark theme screen background"
 		/>
 		<color
 			name="color_dark_panel"
-			value="0x1E232E"
+			value="0x2C2C2C"
 			help="Dark theme panel/card background"
 		/>
 		<color
 			name="color_dark_text"
-			value="0xE6E9F0"
+			value="0xFFFFFF"
 			help="Dark theme primary text"
 		/>
 
 		<!-- Accent + semantic colors (same in both themes) -->
 		<color
 			name="color_accent"
-			value="0x9429FF"
+			value="0x4A90E2"
 			help="Accent / active control color"
 		/>
 		<color
@@ -86,11 +87,7 @@
 
 		<!-- ===== Weighing HMI (hmi_*) =====
 		     Same values as components/weight_ui/screens/ui_theme.h -->
-		<color name="hmi_color_bg" value="0x1A1A1A" help="Screen background" />
-		<color name="hmi_color_panel" value="0x2C2C2C" help="Card / panel" />
 		<color name="hmi_color_panel_alt" value="0x333333" help="Neutral button" />
-		<color name="hmi_color_border" value="0x3A3A3A" help="Input field border" />
-		<color name="hmi_color_text" value="0xFFFFFF" help="Main text" />
 		<color name="hmi_color_text_muted" value="0x9A9A9A" help="Captions" />
 		<color name="hmi_color_text_dim" value="0x666666" help="Inactive text" />
 		<color name="hmi_color_pass" value="0x2A8A4A" help="PASS green" />
@@ -99,18 +96,8 @@
 		<color name="hmi_color_high_dark" value="0x7A2020" help="Red button" />
 		<color name="hmi_color_low" value="0xB8860B" help="LOW amber" />
 		<color name="hmi_color_low_dark" value="0x8A6408" help="Amber button" />
-		<color name="hmi_color_accent" value="0x4A90E2" help="Blue accent" />
-		<!-- LVGL default theme, dark mode: keyboard, dropdown list, text cursor -->
-		<color name="hmi_color_key" value="0x282B30" help="Keyboard key, dropdown list" />
-		<color name="hmi_color_key_alt" value="0x2F3237" help="Special keyboard key" />
-		<color name="hmi_color_key_text" value="0xFAFAFA" help="Key text, text cursor" />
-		<color name="hmi_color_hint" value="0x616161" help="Hint text of an empty input" />
-		<int name="hmi_icon_size" value="20" help="Icon size on the HMI screens" />
-		<int name="hmi_icon_size_key" value="32" help="Icon size on the number pad" />
 		<int name="hmi_pad" value="12" help="Default padding" />
 		<int name="hmi_pad_s" value="6" help="Small padding / gap" />
-		<int name="hmi_radius" value="8" help="Card radius" />
-		<int name="hmi_radius_s" value="4" help="Small radius" />
 
 		<!-- Values of subject_hmi_popup: which popup is open -->
 		<int name="hmi_popup_none" value="0" />
@@ -199,18 +186,10 @@
 		/>
 
 		<!-- ===== Weighing HMI ===== Same fonts as the firmware (Montserrat Medium).
-		     The *_symbols fonts hold the LV_SYMBOL_* icons.
-		     HmiSans-Medium.ttf is Montserrat Medium with Japanese characters added, in one file,
+		     HmiSans-Medium.ttf is Montserrat Medium with Japanese characters and the keyboard symbols added, in one file,
 		     so the preview needs no fallback font. `symbols` holds all kana, but only the kanji used
-		     in translations.xml, to save flash. Add a new kanji to `symbols` of all five fonts. -->
-		<bin
-			name="hmi_font_14_symbols"
-			size="14"
-			src_path="fonts/FontAwesome5.ttf"
-			bpp="4"
-			range="0xF00C,0xF00D,0xF021,0xF053-0xF054,0xF077-0xF078,0xF11C,0xF1EB,0xF55A,0xF8A2"
-			as_file="false"
-		/>
+		     in translations.xml, to save flash. Add a new kanji to `symbols` of all five fonts.
+		     Only hmi_font_16 (keyboards) includes the keyboard symbols. -->
 		<bin
 			name="hmi_font_14"
 			size="14"
@@ -218,15 +197,6 @@
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
-			lv_fallback="hmi_font_14_symbols_data"
-			as_file="false"
-		/>
-		<bin
-			name="hmi_font_16_symbols"
-			size="16"
-			src_path="fonts/FontAwesome5.ttf"
-			bpp="4"
-			range="0xF00C,0xF00D,0xF021,0xF053-0xF054,0xF077-0xF078,0xF11C,0xF1EB,0xF55A,0xF8A2"
 			as_file="false"
 		/>
 		<bin
@@ -234,17 +204,8 @@
 			size="16"
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
-			range="0x20-0x7F"
+			range="0x20-0x7F,0xF00C,0xF00D,0xF053-0xF054,0xF077-0xF078,0xF11C,0xF55A,0xF8A2"
 			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
-			lv_fallback="hmi_font_16_symbols_data"
-			as_file="false"
-		/>
-		<bin
-			name="hmi_font_18_symbols"
-			size="18"
-			src_path="fonts/FontAwesome5.ttf"
-			bpp="4"
-			range="0xF00C,0xF00D,0xF021,0xF053-0xF054,0xF077-0xF078,0xF11C,0xF1EB,0xF55A,0xF8A2"
 			as_file="false"
 		/>
 		<bin
@@ -254,7 +215,6 @@
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
-			lv_fallback="hmi_font_18_symbols_data"
 			as_file="false"
 		/>
 		<bin
@@ -267,21 +227,12 @@
 			as_file="false"
 		/>
 		<bin
-			name="hmi_font_32_symbols"
-			size="32"
-			src_path="fonts/FontAwesome5.ttf"
-			bpp="4"
-			range="0xF00C,0xF00D,0xF021,0xF053-0xF054,0xF077-0xF078,0xF11C,0xF1EB,0xF55A,0xF8A2"
-			as_file="false"
-		/>
-		<bin
 			name="hmi_font_32"
 			size="32"
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
-			lv_fallback="hmi_font_32_symbols_data"
 			as_file="false"
 		/>
 		<!-- Big weight number: digits and + , - . / only, to save flash -->
@@ -326,6 +277,8 @@
 		<int name="subject_hmi_volume" value="70" min_value="0" max_value="100" help="Volume in %" />
 		<int name="subject_hmi_muted" value="0" min_value="0" max_value="1" help="1 = sound is off" />
 		<int name="subject_hmi_wifi_level" value="3" min_value="0" max_value="3" help="WiFi signal: 3 = strong (-55 dBm or better), 2 = good (-65), 1 = weak (-75), 0 = very weak" />
+		<int name="subject_hmi_model" value="0" min_value="0" help="Selected model in the list on the main screen" />
+		<int name="subject_hmi_tls" value="1" min_value="0" max_value="1" help="1 = MQTT uses TLS" />
 		<int name="subject_hmi_ip_static" value="0" min_value="0" max_value="1" help="0 = DHCP, 1 = static IP" />
 	</subjects>
 
@@ -841,170 +794,16 @@
 			color_format="argb8888"
 		/>
 
-		<!-- ===== Weighing HMI ===== The same Lucide icons in a larger size -->
-		<convert
-			src="images/icons/svg/wifi.svg"
-			dest="images/icons/hmi/wifi.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_wifi"
-			src_path="images/icons/hmi/wifi.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/chevron_left.svg"
-			dest="images/icons/hmi/chevron_left.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_chevron_left"
-			src_path="images/icons/hmi/chevron_left.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/chevron_right.svg"
-			dest="images/icons/hmi/chevron_right.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_chevron_right"
-			src_path="images/icons/hmi/chevron_right.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/chevron_down.svg"
-			dest="images/icons/hmi/chevron_down.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_chevron_down"
-			src_path="images/icons/hmi/chevron_down.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/refresh.svg"
-			dest="images/icons/hmi/refresh.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_refresh"
-			src_path="images/icons/hmi/refresh.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/check.svg"
-			dest="images/icons/hmi/check.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_check"
-			src_path="images/icons/hmi/check.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/plus.svg"
-			dest="images/icons/hmi/plus.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_plus"
-			src_path="images/icons/hmi/plus.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/trash.svg"
-			dest="images/icons/hmi/trash.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_trash"
-			src_path="images/icons/hmi/trash.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/settings.svg"
-			dest="images/icons/hmi/settings.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_settings"
-			src_path="images/icons/hmi/settings.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/menu.svg"
-			dest="images/icons/hmi/menu.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_menu"
-			src_path="images/icons/hmi/menu.png"
-			color_format="argb8888"
-		/>
+		<!-- Large icon for the number pad -->
 		<convert
 			src="images/icons/svg/backspace.svg"
-			dest="images/icons/hmi/backspace.png"
-			width="#hmi_icon_size_key"
+			dest="images/icons/backspace.png"
+			width="#icon_size_lg"
 			color_format="argb8888"
 		/>
 		<data
-			name="hmi_icon_backspace"
-			src_path="images/icons/hmi/backspace.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/wifi_high.svg"
-			dest="images/icons/hmi/wifi_high.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_wifi_high"
-			src_path="images/icons/hmi/wifi_high.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/wifi_low.svg"
-			dest="images/icons/hmi/wifi_low.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_wifi_low"
-			src_path="images/icons/hmi/wifi_low.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/wifi_zero.svg"
-			dest="images/icons/hmi/wifi_zero.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_wifi_zero"
-			src_path="images/icons/hmi/wifi_zero.png"
-			color_format="argb8888"
-		/>
-		<convert
-			src="images/icons/svg/lock.svg"
-			dest="images/icons/hmi/lock.png"
-			width="#hmi_icon_size"
-			color_format="argb8888"
-		/>
-		<data
-			name="hmi_icon_lock"
-			src_path="images/icons/hmi/lock.png"
+			name="icon_backspace"
+			src_path="images/icons/backspace.png"
 			color_format="argb8888"
 		/>
 	</images>
@@ -1075,33 +874,27 @@
 		<!-- ===== Weighing HMI ===== -->
 		<style
 			name="hmi_style_screen"
-			bg_color="{hmi_color_bg}"
+			bg_color="{color_dark_bg}"
 			bg_opa="100%"
-			text_color="{hmi_color_text}"
+			text_color="{color_dark_text}"
 			text_font="hmi_font_14"
 			pad_all="0"
 		/>
 		<style
 			name="hmi_style_card"
-			bg_color="{hmi_color_panel}"
+			bg_color="{color_dark_panel}"
 			bg_opa="100%"
 			border_width="0"
-			radius="{hmi_radius_s}"
+			radius="{radius_default}"
 		/>
 		<!-- Plain area in the screen color (columns, lists) -->
 		<style
 			name="hmi_style_area"
-			bg_color="{hmi_color_bg}"
+			bg_color="{color_dark_bg}"
 			bg_opa="100%"
 			border_width="0"
 			radius="0"
 			pad_all="{hmi_pad}"
-		/>
-		<!-- Icons are black images, so they need a color -->
-		<style
-			name="hmi_style_icon"
-			image_recolor="{hmi_color_text}"
-			image_recolor_opa="100%"
 		/>
 		<!-- Invisible helper box, only for layout -->
 		<style
@@ -1115,33 +908,6 @@
 			name="hmi_style_caption"
 			text_color="{hmi_color_text_muted}"
 			text_font="hmi_font_14"
-		/>
-		<!-- The Editor can't switch the LVGL default theme to dark mode, so these
-		     styles set the dark colors that the firmware gets from its theme -->
-		<style
-			name="hmi_style_list"
-			bg_color="{hmi_color_key}"
-			border_color="{hmi_color_key_alt}"
-			text_color="{hmi_color_key_text}"
-			text_font="hmi_font_14"
-		/>
-		<style
-			name="hmi_style_key"
-			bg_color="{hmi_color_key}"
-			text_color="{hmi_color_key_text}"
-		/>
-		<style
-			name="hmi_style_key_special"
-			bg_color="{hmi_color_key_alt}"
-			text_color="{hmi_color_key_text}"
-		/>
-		<style name="hmi_style_cursor" border_color="{hmi_color_key_text}" />
-		<style name="hmi_style_hint" text_color="{hmi_color_hint}" />
-		<style
-			name="hmi_style_input"
-			bg_color="{hmi_color_panel}"
-			border_color="{hmi_color_border}"
-			text_color="{hmi_color_text}"
 		/>
 	</styles>
 </globals>

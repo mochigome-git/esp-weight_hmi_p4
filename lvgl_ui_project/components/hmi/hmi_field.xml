@@ -24,7 +24,7 @@
 			name="value"
 			text="{value}"
 			align="bottom_left"
-			style_text_color="{hmi_color_text}"
+			style_text_color="{color_dark_text}"
 			style_text_font="hmi_font_18"
 		/>
 	</view>

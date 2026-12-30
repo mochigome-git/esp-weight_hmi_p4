@@ -7,13 +7,13 @@
 		<prop name="level" type="int" default="3" bindable="true" help="Signal level, 0 to 3. Can follow a subject." />
 		<prop name="color" type="color" default="0xFFFFFF" help="Icon color" />
 	</api>
-	<view extends="lv_obj" width="{hmi_icon_size}" height="{hmi_icon_size}" clickable="false" scrollable="false">
+	<view extends="lv_obj" width="{icon_size}" height="{icon_size}" clickable="false" scrollable="false">
 		<style name="hmi_style_clear" />
 		<!-- The full icon, dimmed, behind the part that shows the level -->
-		<hmi_icon icon="hmi_icon_wifi" color="{color}" style_image_opa="30%" />
-		<hmi_icon icon="hmi_icon_wifi" color="{color}" hidden="{level != 3}" />
-		<hmi_icon icon="hmi_icon_wifi_high" color="{color}" hidden="{level != 2}" />
-		<hmi_icon icon="hmi_icon_wifi_low" color="{color}" hidden="{level != 1}" />
-		<hmi_icon icon="hmi_icon_wifi_zero" color="{color}" hidden="{level != 0}" />
+		<monoicon src="icon_wifi" style_image_recolor="{color}" style_image_opa="30%" />
+		<monoicon src="icon_wifi" style_image_recolor="{color}" hidden="{level != 3}" />
+		<monoicon src="icon_wifi_high" style_image_recolor="{color}" hidden="{level != 2}" />
+		<monoicon src="icon_wifi_low" style_image_recolor="{color}" hidden="{level != 1}" />
+		<monoicon src="icon_wifi_zero" style_image_recolor="{color}" hidden="{level != 0}" />
 	</view>
 </component>

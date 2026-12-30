@@ -25,15 +25,15 @@
 			<lv_obj width="100%" height="28" flex_flow="row" style_flex_main_place="start" style_flex_cross_place="center" style_flex_track_place="center" style_pad_column="4" clickable="false" scrollable="false">
 				<style name="hmi_style_clear" />
 				<!-- Shown in green when the model is ready to save -->
-				<hmi_icon name="status_icon" icon="hmi_icon_check" color="{hmi_color_pass}" hidden="true" />
+				<monoicon name="status_icon" src="icon_check" style_image_recolor="{hmi_color_pass}" hidden="true" />
 				<lv_label name="status_lbl" text="name is empty" translation_tag="edit_status_name_empty" style_text_font="hmi_font_14" style_text_color="{hmi_color_high}" />
 			</lv_obj>
 		</lv_obj>
 
 		<!-- Only for an existing model. Set hidden="false" to see it in the preview. -->
-		<hmi_icon_button name="delete_btn" icon="hmi_icon_trash" text="delete model" text_tag="edit_delete_btn" font="hmi_font_18" color="{hmi_color_high_dark}" width="520" height="60" x="12" y="728" hidden="true">
+		<button name="delete_btn" text="delete model" text_tag="edit_delete_btn" font="hmi_font_18" icon="icon_trash" bg_color="{hmi_color_high_dark}" width="520" height="60" x="12" y="728" hidden="true">
 			<event_cb callback="hmi_model_edit_on_delete" trigger="clicked" />
-		</hmi_icon_button>
+		</button>
 
 		<!-- Right: number pad, 3 x 5 -->
 		<lv_obj
@@ -48,52 +48,51 @@
 			scrollable="false"
 		>
 			<style name="hmi_style_area" />
-			<hmi_text_button text="7" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="0">
+			<button text="7" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="0">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="7" />
-			</hmi_text_button>
-			<hmi_text_button text="8" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="0">
+			</button>
+			<button text="8" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="0">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="8" />
-			</hmi_text_button>
-			<hmi_text_button text="9" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="0">
+			</button>
+			<button text="9" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="0">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="9" />
-			</hmi_text_button>
-			<hmi_text_button text="4" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="1">
+			</button>
+			<button text="4" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="1">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="4" />
-			</hmi_text_button>
-			<hmi_text_button text="5" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="1">
+			</button>
+			<button text="5" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="1">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="5" />
-			</hmi_text_button>
-			<hmi_text_button text="6" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="1">
+			</button>
+			<button text="6" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="1">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="6" />
-			</hmi_text_button>
-			<hmi_text_button text="1" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="2">
+			</button>
+			<button text="1" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="2">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="1" />
-			</hmi_text_button>
-			<hmi_text_button text="2" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="2">
+			</button>
+			<button text="2" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="2">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="2" />
-			</hmi_text_button>
-			<hmi_text_button text="3" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="2">
+			</button>
+			<button text="3" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="2">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="3" />
-			</hmi_text_button>
-			<hmi_text_button text="." font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
+			</button>
+			<button text="." font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="." />
-			</hmi_text_button>
-			<hmi_text_button text="0" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
+			</button>
+			<button text="0" font="hmi_font_32" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="0" />
-			</hmi_text_button>
-			<hmi_text_button text="" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
-				<hmi_icon icon="hmi_icon_backspace" align="center" />
+			</button>
+			<button text="" font="hmi_font_14" icon="icon_backspace" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="B" />
-			</hmi_text_button>
-			<hmi_text_button text="cancel" text_tag="edit_action_cancel" font="hmi_font_18" color="{hmi_color_high_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
+			</button>
+			<button text="cancel" text_tag="edit_action_cancel" font="hmi_font_18" bg_color="{hmi_color_high_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
 				<screen_create_event screen="hmi_models" trigger="clicked" />
-			</hmi_text_button>
-			<hmi_text_button text="clr" text_tag="edit_action_clr" font="hmi_font_18" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
+			</button>
+			<button text="clr" text_tag="edit_action_clr" font="hmi_font_18" bg_color="{hmi_color_panel_alt}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="C" />
-			</hmi_text_button>
-			<hmi_text_button text="save" text_tag="edit_action_save" font="hmi_font_18" color="{hmi_color_pass_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
+			</button>
+			<button text="save" text_tag="edit_action_save" font="hmi_font_18" bg_color="{hmi_color_pass_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="S" />
-			</hmi_text_button>
+			</button>
 		</lv_obj>
 		<!-- Popups. subject_hmi_popup says which one is open. Open the file in components/hmi to edit one. -->
 		<hmi_name_popup hidden="{subject_hmi_popup != hmi_popup_name}" />
