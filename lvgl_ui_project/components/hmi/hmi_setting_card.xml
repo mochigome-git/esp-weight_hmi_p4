@@ -30,7 +30,7 @@
 			<style name="hmi_style_caption" />
 		</lv_label>
 		<lv_label
-			name="value"
+			name="value_lbl"
 			text="{value}"
 			translation_tag="{value_tag}"
 			align="bottom_left"

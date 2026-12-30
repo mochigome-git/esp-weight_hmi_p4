@@ -52,13 +52,13 @@ lv_obj_t * hmi_topbar_create(lv_obj_t * parent, const char * title, const char *
         lv_obj_set_style_pad_ver(lv_obj_0, 0, 0);
         lv_obj_set_scrollable(lv_obj_0, false);
 
-        lv_obj_t * title = lv_label_create(lv_obj_0);
-        lv_obj_set_name(title, "title");
-        lv_label_set_text(title, title);
-        lv_label_set_translation_tag(title, title_tag);
-        lv_obj_set_align(title, LV_ALIGN_CENTER);
-        lv_obj_set_style_text_color(title, COLOR_DARK_TEXT, 0);
-        lv_obj_set_style_text_font(title, hmi_font_28, 0);
+        lv_obj_t * title_lbl = lv_label_create(lv_obj_0);
+        lv_obj_set_name(title_lbl, "title_lbl");
+        lv_label_set_text(title_lbl, title);
+        lv_label_set_translation_tag(title_lbl, title_tag);
+        lv_obj_set_align(title_lbl, LV_ALIGN_CENTER);
+        lv_obj_set_style_text_color(title_lbl, COLOR_DARK_TEXT, 0);
+        lv_obj_set_style_text_font(title_lbl, hmi_font_28, 0);
 
         the_root = lv_obj_0;
     }
