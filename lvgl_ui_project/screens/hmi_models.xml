@@ -1,0 +1,35 @@
+<!-- Models list, from screen_models.c. The rows are samples: the firmware creates one per model. -->
+<screen>
+	<view scrollable="false">
+		<style name="hmi_style_screen" />
+		<hmi_topbar title="Models (3)">
+			<hmi_icon_button width="120" align="left_mid">
+				<event_cb callback="hmi_models_on_back" trigger="clicked" />
+			</hmi_icon_button>
+			<hmi_text_button text="+ New Model" color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
+				<event_cb callback="hmi_models_on_new" trigger="clicked" />
+			</hmi_text_button>
+		</hmi_topbar>
+
+		<lv_obj name="list" width="1280" height="740" y="60" flex_flow="column" style_pad_row="{hmi_pad_s}">
+			<style name="hmi_style_area" />
+			<lv_obj width="100%" height="28" style_pad_hor="14" style_pad_ver="4" style_text_font="hmi_font_14" style_text_color="{hmi_color_text_dim}" scrollable="false">
+				<style name="hmi_style_clear" />
+				<lv_label text="name" align="left_mid" x="0" />
+				<lv_label text="lower" align="left_mid" x="500" />
+				<lv_label text="standard" align="left_mid" x="700" />
+				<lv_label text="upper" align="left_mid" x="900" />
+			</lv_obj>
+			<hmi_model_row model="200g sachet" lower="195.0" standard="200.0" upper="205.0">
+				<event_cb callback="hmi_models_on_row_click" trigger="clicked" user_data="0" />
+			</hmi_model_row>
+			<hmi_model_row model="500g pouch" lower="490.0" standard="500.0" upper="510.0">
+				<event_cb callback="hmi_models_on_row_click" trigger="clicked" user_data="1" />
+			</hmi_model_row>
+			<hmi_model_row model="1kg bag" lower="985.0" standard="1000.0" upper="1015.0">
+				<event_cb callback="hmi_models_on_row_click" trigger="clicked" user_data="2" />
+			</hmi_model_row>
+		</lv_obj>
+		<event_cb callback="hmi_models_on_screen_load" trigger="screen_loaded" />
+	</view>
+</screen>

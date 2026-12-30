@@ -1,0 +1,39 @@
+<!-- One card of the settings grid (make_setting_card in screen_settings.c) -->
+<component>
+	<previews>
+		<preview name="default" width="640" height="130" style_bg_color="0x1A1A1A" />
+	</previews>
+	<api>
+		<prop name="title" type="string" default="title" help="Small caption" />
+		<prop name="value" type="string" default="..." help="Current setting" />
+		<prop name="read_only" type="bool" default="false" help="true hides the arrow" />
+	</api>
+	<view
+		extends="lv_obj"
+		style_pad_hor="16"
+		style_pad_ver="10"
+		style_grid_cell_x_align="stretch"
+		style_grid_cell_y_align="stretch"
+		style_bg_color-pressed="{hmi_color_panel_alt}"
+		scrollable="false"
+	>
+		<style name="hmi_style_card" />
+		<lv_label
+			text="&#xF054;"
+			align="top_right"
+			hidden="{read_only}"
+			style_text_color="{hmi_color_accent}"
+			style_text_font="hmi_font_14"
+		/>
+		<lv_label text="{title}" align="top_left">
+			<style name="hmi_style_caption" />
+		</lv_label>
+		<lv_label
+			name="value"
+			text="{value}"
+			align="bottom_left"
+			style_text_color="{hmi_color_text}"
+			style_text_font="hmi_font_14"
+		/>
+	</view>
+</component>

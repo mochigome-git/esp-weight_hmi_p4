@@ -1,7 +1,8 @@
-<project name="lvgl_ui_project" lvgl_version="9.6.0" theme="simple">
+<project name="lvgl_ui_project" lvgl_version="9.6.0" theme="default">
 	<targets>
+		<!-- The panel is 800x1280, but weight_ui.c rotates it, so the UI is landscape -->
 		<target name="target1">
-			<display width="800" height="1280" color_format="rgb565" />
+			<display width="1280" height="800" color_format="rgb565" />
 		</target>
 	</targets>
 </project>
