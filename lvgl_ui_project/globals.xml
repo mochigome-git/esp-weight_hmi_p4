@@ -195,7 +195,7 @@
 		     HmiSans-Medium.ttf is Montserrat Medium with Japanese characters and the keyboard symbols added, in one file,
 		     so the preview needs no fallback font. `symbols` holds all kana, but only the kanji used
 		     in translations.xml, to save flash. Add a new kanji to `symbols` of all five fonts.
-		     Only hmi_font_16 (keyboards) includes the keyboard symbols. -->
+		     Only hmi_font_16 and hmi_font_18 (keyboards) include the keyboard symbols. -->
 		<bin
 			name="hmi_font_14"
 			size="14"
@@ -219,7 +219,7 @@
 			size="18"
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
-			range="0x20-0x7F"
+			range="0x20-0x7F,0xF00C,0xF053-0xF054,0xF11C,0xF55A"
 			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			as_file="false"
 		/>
@@ -277,6 +277,7 @@
 		<!-- Weighing HMI. The preview changes them on clicks; the firmware can read and set them too. -->
 		<int name="subject_hmi_popup" value="0" help="Open popup, see the hmi_popup_* constants. Change it to see a popup without clicking." />
 		<int name="subject_hmi_field" value="0" help="Input that the keyboard writes to: 0 = no keyboard, 1 = first input" />
+		<int name="subject_hmi_kana" value="0" min_value="0" max_value="2" help="Keyboard for the model name: 0 = ABC, 1 = hiragana, 2 = katakana" />
 		<int name="subject_hmi_unit" value="0" help="0 = g, 1 = kg, 2 = lb, 3 = oz" />
 		<int name="subject_hmi_decimal" value="1" min_value="0" max_value="3" help="Decimal places" />
 		<int name="subject_hmi_stability" value="1" help="0 = 3, 1 = 5, 2 = 7, 3 = 10 samples" />
@@ -915,6 +916,19 @@
 			text_color="{hmi_color_text_muted}"
 			text_font="hmi_font_14"
 		/>
+		<!-- Keys of the kana keyboards, same look as the template's keyboard -->
+		<style
+			name="hmi_style_key"
+			bg_color="{color_dark_bg}"
+			bg_opa="100%"
+			text_color="{color_dark_text}"
+			radius="{radius_default}"
+			border_width="0"
+			shadow_width="0"
+		/>
+		<style name="hmi_style_key_control" bg_color="{color_dark_key}" />
+		<style name="hmi_style_key_pressed" recolor="{color_track}" recolor_opa="40%" />
+
 		<!-- The input box that the keyboard writes to -->
 		<style name="hmi_style_input_active" border_color="{color_accent}" border_opa="100%" border_width="2" />
 		<!-- LVGL keeps a cursor in every box that has a keyboard, so hide the others -->

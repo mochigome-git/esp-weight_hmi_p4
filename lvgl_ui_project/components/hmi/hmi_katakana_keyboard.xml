@@ -1,0 +1,39 @@
+<!-- Katakana keyboard. LVGL's own keyboard has no kana, so this is a button matrix.
+     hmi_kana_on_key in hmi_kana_keyboard.c types the keys into the text field next to it.
+     Like <keyboard>, it sends "ready" (OK key) and "cancel" (keyboard key).
+     Rows are a, i, u, e, o. Bottom row: close, left, space, right, backspace, OK. -->
+<component>
+	<previews>
+		<preview name="default" width="1256" height="420" style_bg_color="0x1A1A1A" />
+	</previews>
+	<view
+		extends="lv_buttonmatrix"
+		width="100%"
+		height="50%"
+		align="bottom_mid"
+		map="
+			'ア' 'カ' 'サ' 'タ' 'ナ' 'ハ' 'マ' 'ヤ' 'ラ' 'ワ' 'ガ' 'ザ' 'ダ' 'バ' 'パ' 'ァ' 'ャ' '\n'
+			'イ' 'キ' 'シ' 'チ' 'ニ' 'ヒ' 'ミ' '（' 'リ' 'ヲ' 'ギ' 'ジ' 'ヂ' 'ビ' 'ピ' 'ィ' 'ュ' '\n'
+			'ウ' 'ク' 'ス' 'ツ' 'ヌ' 'フ' 'ム' 'ユ' 'ル' 'ン' 'グ' 'ズ' 'ヅ' 'ブ' 'プ' 'ゥ' 'ョ' '\n'
+			'エ' 'ケ' 'セ' 'テ' 'ネ' 'ヘ' 'メ' '）' 'レ' 'ー' 'ゲ' 'ゼ' 'デ' 'ベ' 'ペ' 'ェ' 'ッ' '\n'
+			'オ' 'コ' 'ソ' 'ト' 'ノ' 'ホ' 'モ' 'ヨ' 'ロ' '・' 'ゴ' 'ゾ' 'ド' 'ボ' 'ポ' 'ォ' 'ヴ' '\n'
+			'&#xF11C;' '&#xF053;' ' ' '&#xF054;' '&#xF55A;' '&#xF00C;'
+		"
+		ctrl_map="
+			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
+			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
+			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
+			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
+			width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1 width_1
+			width_2|no_repeat|click_trig|checked width_2|checked width_6 width_2|checked width_3|checked width_2|no_repeat|click_trig|checked
+		"
+		style_text_font="hmi_font_18"
+		style_pad_gap="{space_xs}"
+	>
+		<style name="style_panel_dark" />
+		<style name="hmi_style_key" selector="items" />
+		<style name="hmi_style_key_control" selector="items|checked" />
+		<style name="hmi_style_key_pressed" selector="items|pressed" />
+		<event_cb callback="hmi_kana_on_key" trigger="value_changed" />
+	</view>
+</component>
