@@ -74,11 +74,11 @@
 			</button>
 		</lv_obj>
 		<!-- Opens when a network or the password box is tapped -->
-		<keyboard name="keyboard" height="360" textarea="pwd_ta" hidden="{subject_hmi_field != 1 OR subject_hmi_popup != hmi_popup_none}" style_text_font="hmi_font_16">
+		<hmi_keyboard name="keyboard" textarea="pwd_ta" hidden="{subject_hmi_field != 1 OR subject_hmi_popup != hmi_popup_none}">
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_connect" trigger="ready" />
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />
-		</keyboard>
+		</hmi_keyboard>
 
 		<!-- Popups. subject_hmi_popup says which one is open. Open the file in components/hmi to edit one. -->
 		<hmi_ip_popup hidden="{subject_hmi_popup != hmi_popup_ip}" />

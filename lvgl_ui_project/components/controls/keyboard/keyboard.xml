@@ -74,6 +74,9 @@
 		height="50%"
 		align="bottom_mid"
 	>
+		<!-- Removes LVGL's Arabic key (hmi_keyboard.c, after a build with Ctrl+B) -->
+		<event_cb callback="hmi_keyboard_on_event" trigger="size_changed" />
+
 		<style name="style_keyboard" />
 		<!-- Background surface -->
 		<style name="style_panel_light" />

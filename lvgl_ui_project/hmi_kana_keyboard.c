@@ -2,24 +2,20 @@
  * @file hmi_kana_keyboard.c
  *
  * 12-key Japanese input, like the standard Android keyboard, for
- * components/hmi/hmi_hiragana_keyboard.xml and hmi_katakana_keyboard.xml.
+ * components/hmi/hmi_keyboard.xml.
  *
  * - Tap a key again to step through its row: あ い う え お ぁ ...
  * - Or flick: left = い, up = う, right = え, down = お. A guide shows them.
  * - 小゛゜ changes the last character: か/が, は/ば/ぱ, つ/っ/づ
  * - 123 switches to numbers and back.
  *
- * It types into the text field next to the keyboard. Like lv_keyboard, it sends
+ * It types into the text field of the keyboard. Like lv_keyboard, it sends
  * LV_EVENT_READY (OK key) and LV_EVENT_CANCEL (keyboard key).
  *
  * The preview uses this file after a build (Ctrl+B). The firmware uses it unchanged.
  */
 
-#ifdef LV_LVGL_H_INCLUDE_SIMPLE
-    #include "lvgl.h"
-#else
-    #include "lvgl/lvgl.h"
-#endif
+#include "hmi_keyboard.h"
 
 #include <string.h>
 
@@ -27,8 +23,7 @@
 #define FLICK_PX    30      /* Shorter moves are taps */
 #define KANA_LEN    3       /* Every character in the tables is 3 bytes in UTF-8 */
 #define GUIDE_CELL  64
-
-void hmi_kana_on_key(lv_event_t * e);
+#define KEYBOARDS   8       /* Most 12-key keyboards on one screen */
 
 typedef struct {
     const char * flick;     /* tap, left, up, right, down */
@@ -83,11 +78,11 @@ static struct {
     uint32_t last_cursor;
 } s;
 
-/* The kana map to go back to from the numbers. Both keyboards can be in number mode. */
+/* The kana map to go back to from the numbers. Every keyboard can be in number mode. */
 static struct {
     lv_obj_t * kb;
     const char * const * map;
-} s_saved[2];
+} s_saved[KEYBOARDS];
 
 static uint32_t kana_get(const char * c)
 {
@@ -119,19 +114,6 @@ static void table_char(char * out, const char * table, uint32_t index, bool kata
     uint32_t cp = kana_get(table + index * KANA_LEN);
     if(katakana && is_hiragana(cp)) cp += 0x60;
     kana_put(out, cp);
-}
-
-/* First text field in obj or below it, so no object names are needed */
-static lv_obj_t * find_textarea(lv_obj_t * obj)
-{
-    if(lv_obj_check_type(obj, &lv_textarea_class)) return obj;
-
-    uint32_t count = lv_obj_get_child_count(obj);
-    for(uint32_t i = 0; i < count; i++) {
-        lv_obj_t * found = find_textarea(lv_obj_get_child(obj, (int32_t)i));
-        if(found) return found;
-    }
-    return NULL;
 }
 
 static const kana_key_t * find_key(const char * text, bool * katakana)
@@ -225,7 +207,7 @@ static void guide_show(void)
     guide_hide();
     s.guide = lv_obj_create(lv_layer_top());
     lv_obj_remove_style_all(s.guide);
-    lv_obj_remove_flag(s.guide, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_clickable(s.guide, false);
     lv_obj_set_size(s.guide, size, size);
     lv_obj_set_style_radius(s.guide, 16, 0);
     lv_obj_set_style_bg_color(s.guide, lv_color_hex(0x454545), 0);
@@ -244,7 +226,7 @@ static void guide_show(void)
         table_char(out, s.key->flick, i, s.katakana);
         lv_obj_t * cell = lv_obj_create(s.guide);
         lv_obj_remove_style_all(cell);
-        lv_obj_remove_flag(cell, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_set_clickable(cell, false);
         lv_obj_set_size(cell, GUIDE_CELL, GUIDE_CELL);
         lv_obj_set_pos(cell, col[i] * GUIDE_CELL, row[i] * GUIDE_CELL);
         lv_obj_set_style_radius(cell, 12, 0);
@@ -284,7 +266,7 @@ static void toggle_numbers(lv_obj_t * kb)
 {
     const char * const * map = lv_buttonmatrix_get_map(kb);
     bool numbers = map == NUMBER_MAP;
-    for(uint32_t i = 0; i < 2; i++) {
+    for(uint32_t i = 0; i < KEYBOARDS; i++) {
         if(s_saved[i].kb != (numbers ? kb : NULL)) continue;
         s_saved[i].kb = numbers ? NULL : kb;
         lv_buttonmatrix_set_map(kb, numbers ? s_saved[i].map : NUMBER_MAP);
@@ -323,14 +305,14 @@ void hmi_kana_on_key(lv_event_t * e)
     }
     else if(code == LV_EVENT_DELETE) {
         if(s.kb == kb) s.kb = NULL;
-        for(uint32_t i = 0; i < 2; i++) {
+        for(uint32_t i = 0; i < KEYBOARDS; i++) {
             if(s_saved[i].kb == kb) s_saved[i].kb = NULL;
         }
         guide_hide();
     }
     if(s.kb != kb) return;
 
-    lv_obj_t * ta = find_textarea(lv_obj_get_parent(kb));
+    lv_obj_t * ta = hmi_keyboard_find_textarea(kb);
     if(ta == NULL) return;
 
     /* Backspace works at once and repeats while it is held */

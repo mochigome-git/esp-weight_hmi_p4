@@ -19,5 +19,7 @@
 # =============================================================================
 
 list(APPEND LV_EDITOR_PROJECT_SOURCES
+    ${CMAKE_CURRENT_LIST_DIR}/hmi_keyboard.c
     ${CMAKE_CURRENT_LIST_DIR}/hmi_kana_keyboard.c
+    ${CMAKE_CURRENT_LIST_DIR}/hmi_romaji_keyboard.c
 )

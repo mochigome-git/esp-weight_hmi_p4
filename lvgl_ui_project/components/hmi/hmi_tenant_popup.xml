@@ -32,17 +32,17 @@
 				<event_cb callback="hmi_settings_on_tenant_save" trigger="clicked" />
 			</button>
 		</lv_obj>
-		<keyboard name="tenant_short_keyboard" height="330" align="bottom_mid" textarea="tenant_short_ta" hidden="{subject_hmi_field != 1}" style_text_font="hmi_font_16">
+		<hmi_keyboard name="tenant_short_keyboard" textarea="tenant_short_ta" hidden="{subject_hmi_field != 1}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_settings_on_tenant_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_settings_on_tenant_cancel" trigger="cancel" />
-		</keyboard>
-		<keyboard name="tenant_id_keyboard" height="330" align="bottom_mid" textarea="tenant_id_ta" hidden="{subject_hmi_field != 2}" style_text_font="hmi_font_16">
+		</hmi_keyboard>
+		<hmi_keyboard name="tenant_id_keyboard" textarea="tenant_id_ta" hidden="{subject_hmi_field != 2}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_settings_on_tenant_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_settings_on_tenant_cancel" trigger="cancel" />
-		</keyboard>
+		</hmi_keyboard>
 	</view>
 </component>

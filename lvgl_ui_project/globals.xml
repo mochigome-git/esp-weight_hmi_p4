@@ -277,7 +277,8 @@
 		<!-- Weighing HMI. The preview changes them on clicks; the firmware can read and set them too. -->
 		<int name="subject_hmi_popup" value="0" help="Open popup, see the hmi_popup_* constants. Change it to see a popup without clicking." />
 		<int name="subject_hmi_field" value="0" help="Input that the keyboard writes to: 0 = no keyboard, 1 = first input" />
-		<int name="subject_hmi_kana" value="0" min_value="0" max_value="2" help="Keyboard for the model name: 0 = ABC, 1 = hiragana, 2 = katakana" />
+		<int name="subject_hmi_layout" value="0" min_value="0" max_value="2" help="Keyboard layout where Japanese is allowed: 0 = ABC, 1 = Japanese 12-key, 2 = Japanese QWERTY" />
+		<int name="subject_hmi_katakana" value="0" min_value="0" max_value="1" help="Japanese keyboards type: 0 = hiragana, 1 = katakana" />
 		<int name="subject_hmi_unit" value="0" help="0 = g, 1 = kg, 2 = lb, 3 = oz" />
 		<int name="subject_hmi_decimal" value="1" min_value="0" max_value="3" help="Decimal places" />
 		<int name="subject_hmi_stability" value="1" help="0 = 3, 1 = 5, 2 = 7, 3 = 10 samples" />
