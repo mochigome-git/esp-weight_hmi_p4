@@ -15,6 +15,7 @@ idf_component_register(
         weight_evaluator
         weight_model_store
         weight_mqtt
+        weight_ota
         weight_audio
         weight_wifi
         weight_ui

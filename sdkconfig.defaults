@@ -21,6 +21,10 @@ CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
 
+# OTA: a new image must confirm itself (weight_ota.c), otherwise the
+# bootloader returns to the previous one on the next reset.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
 # -----------------------------------------------------------------------------
 # CPU & memory
 # -----------------------------------------------------------------------------
@@ -69,7 +73,8 @@ CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
 CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
 
 # Panic handling
-CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT=y
+# Reboot after a crash: a halted device never rolls back a bad OTA update
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
 CONFIG_ESP_SYSTEM_USE_FRAME_POINTER=y
 
 # -----------------------------------------------------------------------------
