@@ -6,14 +6,14 @@
 	<view extends="hmi_overlay">
 		<lv_obj width="520" height="200" align="center" style_pad_all="24" scrollable="false">
 			<style name="hmi_style_card" />
-			<lv_label text="Disconnect WiFi? Readings will not be sent until you reconnect." translation_tag="wifi_disconnect_confirm" width="100%" align="top_left" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
-			<hmi_text_button text="Cancel" text_tag="edit_cancel" font="hmi_font_18" width="200" height="56" align="bottom_left">
+			<lv_label text="Disconnect WiFi? Readings will not be sent until you reconnect." translation_tag="wifi_disconnect_confirm" width="100%" align="top_left" style_text_font="hmi_font_18" style_text_color="{color_dark_text}" />
+			<button text="Cancel" text_tag="edit_cancel" font="hmi_font_18" bg_color="{hmi_color_panel_alt}" width="200" height="56" align="bottom_left">
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
-			</hmi_text_button>
-			<hmi_text_button text="Disconnect" text_tag="wifi_disconnect" font="hmi_font_18" color="{hmi_color_high_dark}" width="200" height="56" align="bottom_right">
+			</button>
+			<button text="Disconnect" text_tag="wifi_disconnect" font="hmi_font_18" bg_color="{hmi_color_high_dark}" width="200" height="56" align="bottom_right">
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 				<event_cb callback="hmi_wifi_on_disconnect_confirm" trigger="clicked" />
-			</hmi_text_button>
+			</button>
 		</lv_obj>
 	</view>
 </component>

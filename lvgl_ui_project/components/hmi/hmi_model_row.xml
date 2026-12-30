@@ -15,7 +15,7 @@
 		height="56"
 		style_pad_hor="14"
 		style_pad_ver="0"
-		style_text_color="{hmi_color_text}"
+		style_text_color="{color_dark_text}"
 		style_text_font="hmi_font_18"
 		scrollable="false"
 	>

@@ -11,8 +11,11 @@ The firmware's screens, for editing in the LVGL Pro Editor. Open `screens/hmi_ma
 | `hmi_wifi` | `screen_wifi.c` |
 | `hmi_mqtt` | `screen_mqtt.c` |
 
-- Shared parts are in `components/hmi/`. Colors, fonts and spacing are the `hmi_*` items in `globals.xml`.
-- Icons are the Lucide images `hmi_icon_*` in `globals.xml` (20 px, 32 px on the number pad). Use them with `<hmi_icon icon="hmi_icon_wifi" color="..." />` or `<hmi_icon_button>`. To add one, copy a `<convert>` + `<data>` pair there.
+- Buttons, inputs, keyboards, the slider, the switch, the dropdown and icons are the template's own components: `<button>`, `<text_input>`, `<keyboard>`, `<slider>`, `<switch>`, `<dropdown>`, `<monoicon>`. Edit one in `components/controls/` or `components/images/` and it changes on every screen.
+- Colors, corner radius and icon size are shared with the template: `color_accent`, `color_dark_bg`, `color_dark_panel`, `color_dark_text`, `radius_default` and `icon_size` in `globals.xml`. The `hmi_*` colors are only for PASS / HIGH / LOW, captions and neutral buttons.
+- The screens are made for the dark theme (`subject_theme_dark` = 1).
+- Parts made only for this HMI (cards, popups, WiFi rows) are in `components/hmi/`.
+- Icons are the Lucide images `icon_*` (20 px; `icon_backspace` is 32 px). Example: `<monoicon src="icon_wifi" style_image_recolor="{color_accent}" />`.
 - English and Japanese texts are in `translations.xml` (`en`, `jp`). Switch the language in the Editor's preview. The Japanese button on the settings screen only works on the device, after its callback is written in C.
 - New kanji must be added to `symbols` of the five `hmi_font_14` ... `hmi_font_32` fonts in `globals.xml`. All kana are already there.
 - The texts and numbers are sample data. The firmware sets the real ones.

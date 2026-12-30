@@ -9,7 +9,7 @@
 			width="1280"
 			height="44"
 			align="top_left"
-			style_bg_color="{hmi_color_panel}"
+			style_bg_color="{color_dark_panel}"
 			style_border_width="0"
 			style_radius="0"
 			style_pad_hor="{hmi_pad}"
@@ -58,21 +58,16 @@
 			<lv_label text="select model" translation_tag="main_select_model">
 				<style name="hmi_style_caption" />
 			</lv_label>
-			<lv_dropdown
+			<dropdown
 				name="model_dropdown"
-				width="100%"
 				options="200g sachet&#10;500g pouch&#10;1kg bag"
+				subject="subject_hmi_model"
+				width="100%"
+				style_pad_ver="12"
 				style_text_font="hmi_font_14"
-				symbol="hmi_icon_chevron_down"
-				style_image_recolor-indicator="{hmi_color_text}"
-				style_image_recolor_opa-indicator="100%"
 			>
-				<style name="hmi_style_input" />
-				<lv_dropdown-list>
-					<style name="hmi_style_list" />
-				</lv_dropdown-list>
 				<event_cb callback="hmi_main_on_model_picked" trigger="value_changed" />
-			</lv_dropdown>
+			</dropdown>
 
 			<hmi_field name="model_field" title="model" title_tag="main_field_model" value="200g sachet" />
 			<hmi_field name="upper_field" title="upper" title_tag="main_field_upper" value="205.0" />
@@ -85,26 +80,26 @@
 
 			<lv_obj width="100%" height="48" flex_flow="row" style_pad_column="{hmi_pad_s}" scrollable="false">
 				<style name="hmi_style_clear" />
-				<hmi_icon_button icon="hmi_icon_menu" text="models" text_tag="main_btn_models" height="48" flex_grow="1">
+				<button text="models" text_tag="main_btn_models" font="hmi_font_14" icon="icon_menu" bg_color="{hmi_color_panel_alt}" height="48" flex_grow="1">
 					<screen_create_event screen="hmi_models" trigger="clicked" />
-				</hmi_icon_button>
-				<hmi_icon_button icon="hmi_icon_settings" text="setup" text_tag="main_btn_setup" height="48" flex_grow="1">
+				</button>
+				<button text="setup" text_tag="main_btn_setup" font="hmi_font_14" icon="icon_settings" bg_color="{hmi_color_panel_alt}" height="48" flex_grow="1">
 					<screen_create_event screen="hmi_settings" trigger="clicked" />
-				</hmi_icon_button>
+				</button>
 			</lv_obj>
 
 			<!-- READY (green) / STOP (hmi_color_high_dark) -->
-			<hmi_text_button
+			<button
 				name="runstop_btn"
-				text="READY" text_tag="main_btn_ready"
+				text="READY"
+				text_tag="main_btn_ready"
 				font="hmi_font_28"
-				color="{hmi_color_pass_dark}"
+				bg_color="{hmi_color_pass_dark}"
 				width="100%"
 				height="64"
-				style_radius="{hmi_radius}"
 			>
 				<event_cb callback="hmi_main_on_runstop_btn" trigger="clicked" />
-			</hmi_text_button>
+			</button>
 
 			<!-- Takes the free space, so NEW LOT stays at the bottom -->
 			<lv_obj width="100%" flex_grow="1" clickable="false" scrollable="false">
@@ -128,25 +123,25 @@
 				<lv_label name="lot_since_lbl" text="since 09:36" translation_tag="sample_lot_since" align="top_right">
 					<style name="hmi_style_caption" />
 				</lv_label>
-				<lv_label name="lot_val_lbl" text="{'#3'}" align="bottom_left" style_text_font="hmi_font_28" style_text_color="{hmi_color_text}" />
+				<lv_label name="lot_val_lbl" text="{'#3'}" align="bottom_left" style_text_font="hmi_font_28" style_text_color="{color_dark_text}" />
 			</lv_obj>
 
-			<hmi_text_button
+			<button
 				name="newlot_btn"
-				text="NEW LOT" text_tag="main_btn_new_lot"
+				text="NEW LOT"
+				text_tag="main_btn_new_lot"
 				font="hmi_font_28"
-				color="{hmi_color_low_dark}"
+				bg_color="{hmi_color_low_dark}"
 				width="100%"
 				height="64"
-				style_radius="{hmi_radius}"
 			>
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_lot}" trigger="clicked" />
 				<event_cb callback="hmi_main_on_newlot_btn" trigger="clicked" />
-			</hmi_text_button>
+			</button>
 		</lv_obj>
 
 		<!-- Weight card. The firmware changes its color:
-		     hmi_color_pass, hmi_color_high, hmi_color_low, or hmi_color_panel -->
+		     hmi_color_pass, hmi_color_high, hmi_color_low, or color_dark_panel -->
 		<lv_obj
 			name="weight_card"
 			width="976"
@@ -154,7 +149,7 @@
 			align="top_left"
 			x="{hmi_pad}"
 			y="56"
-			style_radius="{hmi_radius}"
+			style_radius="{radius_default}"
 			style_pad_all="20"
 			scrollable="false"
 		>
@@ -173,7 +168,7 @@
 				style_pad_all="0"
 				scrollable="false"
 			>
-				<lv_label name="status_lbl" text="IDLE | model loaded" translation_tag="main_status_idle_model" align="center" style_text_font="hmi_font_14" style_text_color="{hmi_color_text}" />
+				<lv_label name="status_lbl" text="IDLE | model loaded" translation_tag="main_status_idle_model" align="center" style_text_font="hmi_font_14" style_text_color="{color_dark_text}" />
 			</lv_obj>
 
 			<lv_obj
@@ -187,16 +182,16 @@
 				style_border_side="left"
 				style_border_width="4"
 				style_border_color="{hmi_color_pass}"
-				style_radius="{hmi_radius_s}"
+				style_radius="{radius_default}"
 				style_pad_hor="14"
 				style_pad_ver="0"
 				clickable="false"
 				scrollable="false"
 			>
-				<lv_label name="pass_count_lbl" text="PASS  123" translation_tag="sample_pass_count" align="center" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
+				<lv_label name="pass_count_lbl" text="PASS  123" translation_tag="sample_pass_count" align="center" style_text_font="hmi_font_18" style_text_color="{color_dark_text}" />
 			</lv_obj>
 
-			<lv_label name="weight_lbl" text="200.0" align="center" style_text_font="hmi_font_weight" style_text_color="{hmi_color_text}" />
+			<lv_label name="weight_lbl" text="200.0" align="center" style_text_font="hmi_font_weight" style_text_color="{color_dark_text}" />
 			<lv_label name="unit_lbl" text="g" align="center" y="149" style_text_font="hmi_font_28" style_text_color="{hmi_color_text_muted}" />
 
 			<!-- HIGH / LOW warning. Set hidden="false" to see it in the preview. -->
@@ -210,15 +205,15 @@
 				style_bg_color="0x000000"
 				style_bg_opa="60%"
 				style_border_width="0"
-				style_radius="{hmi_radius_s}"
+				style_radius="{radius_default}"
 				style_pad_hor="14"
 				style_pad_ver="8"
 				scrollable="false"
 			>
-				<lv_label name="alert_lbl" text="Reading exceeds upper limit (205.0)" translation_tag="sample_alert" align="left_mid" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
-				<hmi_text_button text="dismiss" text_tag="main_btn_dismiss" color="0x555555" width="100" height="32" align="right_mid">
+				<lv_label name="alert_lbl" text="Reading exceeds upper limit (205.0)" translation_tag="sample_alert" align="left_mid" style_text_font="hmi_font_18" style_text_color="{color_dark_text}" />
+				<button text="dismiss" text_tag="main_btn_dismiss" font="hmi_font_14" bg_color="0x555555" width="100" height="32" align="right_mid">
 					<event_cb callback="hmi_main_on_alert_dismiss" trigger="clicked" />
-				</hmi_text_button>
+				</button>
 			</lv_obj>
 		</lv_obj>
 

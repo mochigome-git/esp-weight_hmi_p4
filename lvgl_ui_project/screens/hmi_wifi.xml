@@ -3,18 +3,18 @@
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
 		<hmi_topbar title="WiFi Setup" title_tag="wifi_title">
-			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
+			<button text="back" text_tag="settings_back" font="hmi_font_14" icon="icon_chevron_left" bg_color="{hmi_color_panel_alt}" width="120" align="left_mid" height="40">
 				<screen_create_event screen="hmi_settings" trigger="clicked" />
-			</hmi_icon_button>
-			<hmi_icon_button icon="hmi_icon_refresh" text="rescan" text_tag="wifi_scan" width="140" align="right_mid">
+			</button>
+			<button text="rescan" text_tag="wifi_scan" font="hmi_font_14" icon="icon_refresh" bg_color="{hmi_color_panel_alt}" width="140" align="right_mid" height="40">
 				<event_cb callback="hmi_wifi_on_rescan" trigger="clicked" />
-			</hmi_icon_button>
+			</button>
 		</hmi_topbar>
 
 		<!-- Left: found networks -->
 		<lv_obj name="ssid_list" width="480" height="622" y="178" flex_flow="column" style_pad_row="{hmi_pad_s}" style_pad_top="0">
 			<style name="hmi_style_area" />
-			<hmi_wifi_row ssid="OfficeWiFi" signal="-42dBm" current="true" color="{hmi_color_accent}">
+			<hmi_wifi_row ssid="OfficeWiFi" signal="-42dBm" current="true" color="{color_accent}">
 				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 				<event_cb callback="hmi_wifi_on_ssid_picked" trigger="clicked" />
 			</hmi_wifi_row>
@@ -38,18 +38,18 @@
 			<lv_label text="Current network" translation_tag="wifi_current" align="top_left">
 				<style name="hmi_style_caption" />
 			</lv_label>
-			<lv_label name="cur_ssid_lbl" text="OfficeWiFi" width="166" long_mode="dots" align="top_left" y="22" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
-			<hmi_wifi_icon level="{subject_hmi_wifi_level}" color="{hmi_color_accent}" align="top_left" y="50" />
-			<lv_label name="cur_detail_lbl" text="-42 dBm    192.168.1.50    DHCP" width="140" long_mode="dots" align="top_left" x="26" y="52" style_text_font="hmi_font_14" style_text_color="{hmi_color_accent}" />
-			<hmi_text_button text="Static IP" text_tag="ui_static_ip" width="110" height="52" align="right_mid" x="-148">
+			<lv_label name="cur_ssid_lbl" text="OfficeWiFi" width="166" long_mode="dots" align="top_left" y="22" style_text_font="hmi_font_18" style_text_color="{color_dark_text}" />
+			<hmi_wifi_icon level="{subject_hmi_wifi_level}" color="{color_accent}" align="top_left" y="50" />
+			<lv_label name="cur_detail_lbl" text="-42 dBm    192.168.1.50    DHCP" width="140" long_mode="dots" align="top_left" x="26" y="52" style_text_font="hmi_font_14" style_text_color="{color_accent}" />
+			<button text="Static IP" text_tag="ui_static_ip" font="hmi_font_14" bg_color="{hmi_color_panel_alt}" width="110" height="52" align="right_mid" x="-148">
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_ip}" trigger="clicked" />
 				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 				<event_cb callback="hmi_wifi_on_ip_settings_open" trigger="clicked" />
-			</hmi_text_button>
-			<hmi_text_button name="cur_btn" text="Disconnect" text_tag="wifi_disconnect" font="hmi_font_18" color="{hmi_color_high_dark}" width="140" height="52" align="right_mid">
+			</button>
+			<button name="cur_btn" text="Disconnect" text_tag="wifi_disconnect" font="hmi_font_18" bg_color="{hmi_color_high_dark}" width="140" height="52" align="right_mid">
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_disconnect}" trigger="clicked" />
 				<event_cb callback="hmi_wifi_on_cur_btn" trigger="clicked" />
-			</hmi_text_button>
+			</button>
 		</lv_obj>
 
 		<!-- Right: password -->
@@ -57,25 +57,25 @@
 			<style name="hmi_style_area" />
 			<lv_obj width="content" height="content" align="top_right" y="4" flex_flow="row" style_flex_main_place="end" style_flex_cross_place="center" style_flex_track_place="center" style_pad_column="10" clickable="false" scrollable="false">
 				<style name="hmi_style_clear" />
-				<hmi_icon name="conn_status_icon" icon="hmi_icon_check" color="{hmi_color_accent}" />
-				<lv_label name="conn_status_lbl" text="Connected" translation_tag="status_connected" style_text_font="hmi_font_14" style_text_color="{hmi_color_accent}" />
+				<monoicon name="conn_status_icon" src="icon_check" style_image_recolor="{color_accent}" />
+				<lv_label name="conn_status_lbl" text="Connected" translation_tag="status_connected" style_text_font="hmi_font_14" style_text_color="{color_accent}" />
 				<lv_label name="net_status_lbl" text="DHCP">
 					<style name="hmi_style_caption" />
 				</lv_label>
 			</lv_obj>
-			<lv_label name="pwd_lbl" text="Select a network to enter password" translation_tag="wifi_select_network" align="top_left" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
-			<hmi_input name="pwd_ta" align="top_left" y="40" placeholder_text="(no password)" style_text_font="hmi_font_14">
+			<lv_label name="pwd_lbl" text="Select a network to enter password" translation_tag="wifi_select_network" align="top_left" style_text_font="hmi_font_18" style_text_color="{color_dark_text}" />
+			<text_input name="pwd_ta" align="top_left" y="40" placeholder="(no password)" style_text_font="hmi_font_14" width="100%">
 				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
-			</hmi_input>
-			<hmi_icon_button icon="hmi_icon_check" text="Connect" text_tag="wifi_connect" font="hmi_font_18" color="{hmi_color_accent}" width="160" height="50" align="top_right" y="100">
+			</text_input>
+			<button text="Connect" text_tag="wifi_connect" font="hmi_font_18" icon="icon_check" bg_color="{color_accent}" width="160" height="50" align="top_right" y="100">
 				<event_cb callback="hmi_wifi_on_connect" trigger="clicked" />
-			</hmi_icon_button>
+			</button>
 			<!-- Opens when a network or the password box is tapped -->
-			<hmi_keyboard name="keyboard" height="560" align="bottom_mid" textarea="pwd_ta" hidden="{subject_hmi_field != 1}">
+			<keyboard name="keyboard" height="560" align="bottom_mid" textarea="pwd_ta" hidden="{subject_hmi_field != 1}" style_text_font="hmi_font_16">
 				<set_subject_event subject="subject_hmi_field" value="0" trigger="ready" />
 				<event_cb callback="hmi_wifi_on_connect" trigger="ready" />
 				<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />
-			</hmi_keyboard>
+			</keyboard>
 		</lv_obj>
 		<!-- Popups. subject_hmi_popup says which one is open. Open the file in components/hmi to edit one. -->
 		<hmi_ip_popup hidden="{subject_hmi_popup != hmi_popup_ip}" />

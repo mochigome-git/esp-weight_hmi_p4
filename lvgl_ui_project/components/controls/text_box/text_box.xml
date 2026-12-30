@@ -13,6 +13,10 @@
 		/>
 	</api>
 
+	<styles>
+		<style name="style_cursor_dark" border_color="{color_dark_text}" />
+	</styles>
+
 	<!-- Multi-line text field. Wraps and scrolls on overflow.
 	     Override its default size where you use it. -->
 	<view
@@ -25,5 +29,11 @@
 		<style name="style_panel_light" />
 		<style name="style_panel_dark" enabled="{subject_theme_dark == 1}" />
 		<style name="style_text_muted" selector="textarea_placeholder" />
+		<!-- The default theme's cursor is dark, so it needs a light color on a dark panel -->
+		<style
+			name="style_cursor_dark"
+			enabled="{subject_theme_dark == 1}"
+			selector="cursor|focused"
+		/>
 	</view>
 </component>

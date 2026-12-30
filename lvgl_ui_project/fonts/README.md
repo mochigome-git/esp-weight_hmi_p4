@@ -23,5 +23,5 @@ font is referenced by name, e.g. `style_text_font="title_large"`.
 Docs: https://lvgl.io/docs/pro/syntax/fonts
 
 `HmiSans-Medium.ttf` is Montserrat Medium with kana, punctuation and the ~3000 most common kanji (JIS level 1)
-of Noto Sans JP Medium added, renamed. Both are under the SIL Open Font License 1.1 (https://openfontlicense.org),
+of Noto Sans JP Medium added, plus nine keyboard symbols of Font Awesome Free 5, renamed. All are under the SIL Open Font License 1.1 (https://openfontlicense.org),
 and so is this file.

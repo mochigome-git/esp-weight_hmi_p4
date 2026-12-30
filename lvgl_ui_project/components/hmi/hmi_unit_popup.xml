@@ -7,26 +7,26 @@
 		<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 		<lv_obj width="625" height="216" x="0" y="299" flex_flow="column" style_pad_all="4" style_pad_row="4" scrollable="false">
 			<style name="hmi_style_card" />
-			<hmi_text_button text="g" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 0 ? hmi_color_accent : hmi_color_panel_alt}">
+			<button text="g" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 0 ? color_accent : hmi_color_panel_alt}">
 				<set_subject_event subject="subject_hmi_unit" value="0" trigger="clicked" />
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_unit_option" trigger="clicked" user_data="0" />
-			</hmi_text_button>
-			<hmi_text_button text="kg" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 1 ? hmi_color_accent : hmi_color_panel_alt}">
+			</button>
+			<button text="kg" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 1 ? color_accent : hmi_color_panel_alt}">
 				<set_subject_event subject="subject_hmi_unit" value="1" trigger="clicked" />
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_unit_option" trigger="clicked" user_data="1" />
-			</hmi_text_button>
-			<hmi_text_button text="lb" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 2 ? hmi_color_accent : hmi_color_panel_alt}">
+			</button>
+			<button text="lb" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 2 ? color_accent : hmi_color_panel_alt}">
 				<set_subject_event subject="subject_hmi_unit" value="2" trigger="clicked" />
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_unit_option" trigger="clicked" user_data="2" />
-			</hmi_text_button>
-			<hmi_text_button text="oz" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 3 ? hmi_color_accent : hmi_color_panel_alt}">
+			</button>
+			<button text="oz" font="hmi_font_18" width="100%" height="48" style_bg_color="{subject_hmi_unit == 3 ? color_accent : hmi_color_panel_alt}">
 				<set_subject_event subject="subject_hmi_unit" value="3" trigger="clicked" />
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_unit_option" trigger="clicked" user_data="3" />
-			</hmi_text_button>
+			</button>
 		</lv_obj>
 	</view>
 </component>

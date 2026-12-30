@@ -10,7 +10,14 @@
 			default="Button"
 			help="Button caption"
 		/>
-		<prop name="icon" type="image" default="" />
+		<prop
+			name="text_tag"
+			type="string"
+			default=""
+			help="Translation tag; replaces text when set"
+		/>
+		<prop name="font" type="font" default="font_body" help="Caption font" />
+		<prop name="icon" type="image" default="" help="Icon left of the caption" />
 		<prop
 			name="bg_color"
 			type="color"
@@ -36,7 +43,9 @@
 			name="style_button"
 			pad_hor="{space_lg}"
 			pad_ver="{space_md}"
+			flex_main_place="center"
 			flex_cross_place="center"
+			flex_track_place="center"
 			pad_gap="{space_sm}"
 		/>
 		<style
@@ -71,6 +80,13 @@
 		>
 			<style name="style_button_icon" />
 		</lv_image>
-		<lv_label align="center" text="{text}" hidden="{!text}" />
+		<lv_label
+			name="label"
+			align="center"
+			text="{text}"
+			translation_tag="{text_tag}"
+			style_text_font="{font}"
+			hidden="{!text}"
+		/>
 	</view>
 </component>

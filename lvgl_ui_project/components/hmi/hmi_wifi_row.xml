@@ -17,13 +17,13 @@
 		height="56"
 		style_bg_color="{color}"
 		style_shadow_width="0"
-		style_radius="{hmi_radius_s}"
+		style_radius="{radius_default}"
 		style_pad_hor="14"
 	>
 		<lv_label
 			text="{ssid}"
 			align="left_mid"
-			style_text_color="{hmi_color_text}"
+			style_text_color="{color_dark_text}"
 			style_text_font="hmi_font_18"
 		/>
 		<lv_obj
@@ -38,14 +38,14 @@
 			scrollable="false"
 		>
 			<style name="hmi_style_clear" />
-			<hmi_icon icon="hmi_icon_lock" color="{current ? hmi_color_text : hmi_color_text_muted}" hidden="{!secure}" />
-			<hmi_wifi_icon level="{level}" color="{hmi_color_text}" />
+			<monoicon src="icon_lock" style_image_recolor="{current ? color_dark_text : hmi_color_text_muted}" hidden="{!secure}" />
+			<hmi_wifi_icon level="{level}" color="{color_dark_text}" />
 			<lv_label
 				text="{signal}"
-				style_text_color="{current ? hmi_color_text : hmi_color_text_muted}"
+				style_text_color="{current ? color_dark_text : hmi_color_text_muted}"
 				style_text_font="hmi_font_14"
 			/>
-			<hmi_icon icon="hmi_icon_check" color="{hmi_color_text}" hidden="{!current}" />
+			<monoicon src="icon_check" style_image_recolor="{color_dark_text}" hidden="{!current}" />
 		</lv_obj>
 	</view>
 </component>
