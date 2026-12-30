@@ -63,6 +63,12 @@
 			help="Dark theme primary text"
 		/>
 
+		<color
+			name="color_dark_key"
+			value="0x454545"
+			help="Dark theme control keys of the keyboard"
+		/>
+
 		<!-- Accent + semantic colors (same in both themes) -->
 		<color
 			name="color_accent"
@@ -909,5 +915,9 @@
 			text_color="{hmi_color_text_muted}"
 			text_font="hmi_font_14"
 		/>
+		<!-- The input box that the keyboard writes to -->
+		<style name="hmi_style_input_active" border_color="{color_accent}" border_opa="100%" border_width="2" />
+		<!-- LVGL keeps a cursor in every box that has a keyboard, so hide the others -->
+		<style name="hmi_style_cursor_off" border_opa="0" />
 	</styles>
 </globals>
