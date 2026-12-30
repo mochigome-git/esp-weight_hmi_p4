@@ -1,0 +1,83 @@
+<!-- IP popup of the WiFi screen (on_ip_settings_open in screen_wifi.c). Each input has its own keyboard. -->
+<component>
+	<previews>
+		<preview name="default" width="1280" height="800" style_bg_color="0x1A1A1A" />
+	</previews>
+	<view extends="hmi_overlay">
+		<lv_obj width="780" height="380" align="top_mid" y="18" style_pad_all="{hmi_pad}" scrollable="false">
+			<style name="hmi_style_card" />
+			<lv_label text="IP Settings" translation_tag="ui_ip_settings" align="top_left" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
+			<lv_obj width="400" height="48" align="top_left" y="34" flex_flow="row" style_pad_column="{hmi_pad_s}" scrollable="false">
+				<style name="hmi_style_clear" />
+				<hmi_text_button text="DHCP" width="190" height="48" style_bg_color="{subject_hmi_ip_static == 0 ? hmi_color_accent : hmi_color_panel_alt}">
+					<set_subject_event subject="subject_hmi_ip_static" value="0" trigger="clicked" />
+					<event_cb callback="hmi_wifi_on_ip_mode" trigger="clicked" user_data="0" />
+				</hmi_text_button>
+				<hmi_text_button text="Static" text_tag="ui_static" width="190" height="48" style_bg_color="{subject_hmi_ip_static == 1 ? hmi_color_accent : hmi_color_panel_alt}">
+					<set_subject_event subject="subject_hmi_ip_static" value="1" trigger="clicked" />
+					<event_cb callback="hmi_wifi_on_ip_mode" trigger="clicked" user_data="1" />
+				</hmi_text_button>
+			</lv_obj>
+			<!-- Only for a static IP -->
+			<lv_obj width="740" height="200" align="top_left" y="88" clickable="false" scrollable="false" hidden="{subject_hmi_ip_static == 0}">
+				<style name="hmi_style_clear" />
+				<lv_label text="IP Address" translation_tag="ui_ip_address" align="top_left" x="0" y="12">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<hmi_input name="ip_ta" text="192.168.1.50" width="280" height="44" align="top_left" x="190" y="2" max_length="15" style_text_font="hmi_font_16" style_bg_color="{hmi_color_panel_alt}" style_border_color="{hmi_color_accent}">
+					<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
+				</hmi_input>
+				<lv_label text="Gateway" translation_tag="ui_gateway" align="top_left" x="0" y="62">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<hmi_input name="gateway_ta" text="192.168.1.1" width="280" height="44" align="top_left" x="190" y="52" max_length="15" style_text_font="hmi_font_16" style_bg_color="{hmi_color_panel_alt}" style_border_color="{hmi_color_accent}">
+					<set_subject_event subject="subject_hmi_field" value="2" trigger="clicked" />
+				</hmi_input>
+				<lv_label text="Netmask" translation_tag="ui_netmask" align="top_left" x="0" y="112">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<hmi_input name="netmask_ta" text="255.255.255.0" width="280" height="44" align="top_left" x="190" y="102" max_length="15" style_text_font="hmi_font_16" style_bg_color="{hmi_color_panel_alt}" style_border_color="{hmi_color_accent}">
+					<set_subject_event subject="subject_hmi_field" value="3" trigger="clicked" />
+				</hmi_input>
+				<lv_label text="DNS (optional)" translation_tag="ui_dns" align="top_left" x="0" y="162">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<hmi_input name="dns_ta" text="8.8.8.8" width="280" height="44" align="top_left" x="190" y="152" max_length="15" style_text_font="hmi_font_16" style_bg_color="{hmi_color_panel_alt}" style_border_color="{hmi_color_accent}">
+					<set_subject_event subject="subject_hmi_field" value="4" trigger="clicked" />
+				</hmi_input>
+			</lv_obj>
+			<hmi_text_button text="Cancel" text_tag="edit_cancel" width="160" height="48" align="bottom_left">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
+				<event_cb callback="hmi_wifi_on_ip_cancel" trigger="clicked" />
+			</hmi_text_button>
+			<hmi_text_button text="Save" text_tag="edit_save" color="{hmi_color_accent}" width="160" height="48" align="bottom_right">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
+				<event_cb callback="hmi_wifi_on_ip_save" trigger="clicked" />
+			</hmi_text_button>
+		</lv_obj>
+		<hmi_keyboard name="ip_keyboard" height="320" align="bottom_mid" textarea="ip_ta" mode="number" hidden="{subject_hmi_field != 1 OR subject_hmi_ip_static == 0}">
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
+			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
+			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
+		</hmi_keyboard>
+		<hmi_keyboard name="gateway_keyboard" height="320" align="bottom_mid" textarea="gateway_ta" mode="number" hidden="{subject_hmi_field != 2 OR subject_hmi_ip_static == 0}">
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
+			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
+			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
+		</hmi_keyboard>
+		<hmi_keyboard name="netmask_keyboard" height="320" align="bottom_mid" textarea="netmask_ta" mode="number" hidden="{subject_hmi_field != 3 OR subject_hmi_ip_static == 0}">
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
+			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
+			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
+		</hmi_keyboard>
+		<hmi_keyboard name="dns_keyboard" height="320" align="bottom_mid" textarea="dns_ta" mode="number" hidden="{subject_hmi_field != 4 OR subject_hmi_ip_static == 0}">
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
+			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
+			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
+		</hmi_keyboard>
+	</view>
+</component>

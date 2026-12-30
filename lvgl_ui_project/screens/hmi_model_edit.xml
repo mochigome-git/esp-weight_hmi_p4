@@ -9,6 +9,8 @@
 		<lv_obj width="560" height="740" y="60" flex_flow="column" style_pad_row="{hmi_pad_s}" scrollable="false">
 			<style name="hmi_style_area" />
 			<hmi_edit_field name="name_field" title="model name" title_tag="edit_field_name" value="-" style_bg_color="{hmi_color_high_dark}">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_name}" trigger="clicked" />
+				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 				<event_cb callback="hmi_model_edit_on_field_click" trigger="clicked" user_data="0" />
 			</hmi_edit_field>
 			<hmi_edit_field name="lower_field" title="lower limit" title_tag="edit_field_lower" value="0">
@@ -84,7 +86,7 @@
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="B" />
 			</hmi_text_button>
 			<hmi_text_button text="cancel" text_tag="edit_action_cancel" font="hmi_font_18" color="{hmi_color_high_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
-				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="X" />
+				<screen_create_event screen="hmi_models" trigger="clicked" />
 			</hmi_text_button>
 			<hmi_text_button text="clr" text_tag="edit_action_clr" font="hmi_font_18" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="C" />
@@ -93,6 +95,8 @@
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="S" />
 			</hmi_text_button>
 		</lv_obj>
+		<!-- Popups. subject_hmi_popup says which one is open. Open the file in components/hmi to edit one. -->
+		<hmi_name_popup hidden="{subject_hmi_popup != hmi_popup_name}" />
 		<event_cb callback="hmi_model_edit_on_screen_load" trigger="screen_loaded" />
 	</view>
 </screen>

@@ -111,6 +111,19 @@
 		<int name="hmi_pad_s" value="6" help="Small padding / gap" />
 		<int name="hmi_radius" value="8" help="Card radius" />
 		<int name="hmi_radius_s" value="4" help="Small radius" />
+
+		<!-- Values of subject_hmi_popup: which popup is open -->
+		<int name="hmi_popup_none" value="0" />
+		<int name="hmi_popup_unit" value="1" />
+		<int name="hmi_popup_decimal" value="2" />
+		<int name="hmi_popup_stability" value="3" />
+		<int name="hmi_popup_audio" value="4" />
+		<int name="hmi_popup_device" value="5" />
+		<int name="hmi_popup_tenant" value="6" />
+		<int name="hmi_popup_lot" value="7" />
+		<int name="hmi_popup_ip" value="8" />
+		<int name="hmi_popup_disconnect" value="9" />
+		<int name="hmi_popup_name" value="10" />
 	</consts>
 
 	<!-- Montserrat, compiled in (as_file="false"). Latin range + a few symbols;
@@ -204,7 +217,7 @@
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			lv_fallback="hmi_font_14_symbols_data"
 			as_file="false"
 		/>
@@ -222,7 +235,7 @@
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			lv_fallback="hmi_font_16_symbols_data"
 			as_file="false"
 		/>
@@ -240,7 +253,7 @@
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			lv_fallback="hmi_font_18_symbols_data"
 			as_file="false"
 		/>
@@ -250,7 +263,7 @@
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			as_file="false"
 		/>
 		<bin
@@ -267,7 +280,7 @@
 			src_path="fonts/HmiSans-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
-			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			symbols="°•、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？了任固完意用"
 			lv_fallback="hmi_font_32_symbols_data"
 			as_file="false"
 		/>
@@ -303,6 +316,17 @@
 			value="0"
 			help="Wether to show a keyboard "
 		/>
+
+		<!-- Weighing HMI. The preview changes them on clicks; the firmware can read and set them too. -->
+		<int name="subject_hmi_popup" value="0" help="Open popup, see the hmi_popup_* constants. Change it to see a popup without clicking." />
+		<int name="subject_hmi_field" value="0" help="Input that the keyboard writes to: 0 = no keyboard, 1 = first input" />
+		<int name="subject_hmi_unit" value="0" help="0 = g, 1 = kg, 2 = lb, 3 = oz" />
+		<int name="subject_hmi_decimal" value="1" min_value="0" max_value="3" help="Decimal places" />
+		<int name="subject_hmi_stability" value="1" help="0 = 3, 1 = 5, 2 = 7, 3 = 10 samples" />
+		<int name="subject_hmi_volume" value="70" min_value="0" max_value="100" help="Volume in %" />
+		<int name="subject_hmi_muted" value="0" min_value="0" max_value="1" help="1 = sound is off" />
+		<int name="subject_hmi_wifi_level" value="3" min_value="0" max_value="3" help="WiFi signal: 3 = strong (-55 dBm or better), 2 = good (-65), 1 = weak (-75), 0 = very weak" />
+		<int name="subject_hmi_ip_static" value="0" min_value="0" max_value="1" help="0 = DHCP, 1 = static IP" />
 	</subjects>
 
 	<images>
@@ -937,6 +961,50 @@
 		<data
 			name="hmi_icon_backspace"
 			src_path="images/icons/hmi/backspace.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/wifi_high.svg"
+			dest="images/icons/hmi/wifi_high.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_wifi_high"
+			src_path="images/icons/hmi/wifi_high.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/wifi_low.svg"
+			dest="images/icons/hmi/wifi_low.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_wifi_low"
+			src_path="images/icons/hmi/wifi_low.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/wifi_zero.svg"
+			dest="images/icons/hmi/wifi_zero.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_wifi_zero"
+			src_path="images/icons/hmi/wifi_zero.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/lock.svg"
+			dest="images/icons/hmi/lock.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_lock"
+			src_path="images/icons/hmi/lock.png"
 			color_format="argb8888"
 		/>
 	</images>
