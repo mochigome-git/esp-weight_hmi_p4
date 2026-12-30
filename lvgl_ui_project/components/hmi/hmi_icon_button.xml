@@ -1,35 +1,32 @@
-<!-- Button with an icon and a text, left aligned (back, rescan, connect) -->
+<!-- Button with an icon and a text. Add <event_cb> as a child where it is used. -->
 <component>
 	<previews>
 		<preview name="default" width="200" height="80" style_bg_color="0x1A1A1A" />
 	</previews>
 	<api>
-		<prop name="icon" type="string" default="&#xF053;" help="Symbol character" />
+		<prop name="icon" type="image" default="hmi_icon_chevron_left" help="Icon image" />
 		<prop name="text" type="string" default="back" help="Button text" />
-		<prop name="icon_font" type="font" default="hmi_font_16" help="Icon font" />
 		<prop name="font" type="font" default="hmi_font_14" help="Text font" />
 		<prop name="color" type="color" default="0x333333" help="Button color" />
-		<prop name="indent" type="int" default="26" help="Space before the icon" />
-		<prop name="gap" type="int" default="4" help="Space between icon and text" />
 	</api>
 	<view
 		extends="lv_button"
 		height="40"
 		flex_flow="row"
-		style_flex_main_place="start"
+		style_flex_main_place="center"
 		style_flex_cross_place="center"
 		style_flex_track_place="center"
-		style_pad_left="{indent}"
-		style_pad_column="{gap}"
+		style_pad_hor="4"
+		style_pad_column="{hmi_pad_s}"
 		style_bg_color="{color}"
+		style_shadow_width="0"
 		style_radius="{hmi_radius_s}"
 	>
+		<lv_image src="{icon}">
+			<style name="hmi_style_icon" />
+		</lv_image>
 		<lv_label
-			text="{icon}"
-			style_text_color="{hmi_color_text}"
-			style_text_font="{icon_font}"
-		/>
-		<lv_label
+			name="label"
 			text="{text}"
 			style_text_color="{hmi_color_text}"
 			style_text_font="{font}"

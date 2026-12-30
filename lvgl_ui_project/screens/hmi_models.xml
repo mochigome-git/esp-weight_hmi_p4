@@ -6,9 +6,9 @@
 			<hmi_icon_button width="120" align="left_mid">
 				<event_cb callback="hmi_models_on_back" trigger="clicked" />
 			</hmi_icon_button>
-			<hmi_text_button text="+ New Model" color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
+			<hmi_icon_button icon="hmi_icon_plus" text="New Model" color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
 				<event_cb callback="hmi_models_on_new" trigger="clicked" />
-			</hmi_text_button>
+			</hmi_icon_button>
 		</hmi_topbar>
 
 		<lv_obj name="list" width="1280" height="740" y="60" flex_flow="column" style_pad_row="{hmi_pad_s}">
