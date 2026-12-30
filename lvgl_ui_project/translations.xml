@@ -2,7 +2,7 @@
      In the preview, switch with the language selector. In C code: lv_translation_set_language("jp").
      The HMI texts have only English and Japanese: in German or Spanish they show the tag.
      The tags are the names in components/weight_ui/i18n/weight_i18n.h of the firmware.
-     A new kanji must also be added to `symbols` of the hmi_font_*_jp fonts in globals.xml. -->
+     A new kanji must also be added to `symbols` of the five hmi_font_* fonts in globals.xml. -->
 <translations languages="en de es jp">
 	<!-- Template demo screen: its fonts have no Japanese characters -->
 	<translation tag="dark_theme" en="Dark theme" de="Dunkles Design" es="Tema oscuro" jp="Dark theme" />

@@ -61,7 +61,7 @@
 			<lv_dropdown
 				name="model_dropdown"
 				width="100%"
-				options="200g sachet\n500g pouch\n1kg bag"
+				options="200g sachet&#10;500g pouch&#10;1kg bag"
 				style_text_font="hmi_font_14"
 				symbol="hmi_icon_chevron_down"
 				style_image_recolor-indicator="{hmi_color_text}"

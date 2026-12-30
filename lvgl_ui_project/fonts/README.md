@@ -22,5 +22,6 @@ font is referenced by name, e.g. `style_text_font="title_large"`.
 
 Docs: https://lvgl.io/docs/pro/syntax/fonts
 
-`NotoSansJP-Medium.ttf` is Noto Sans JP (SIL Open Font License 1.1, https://fonts.google.com/noto/specimen/Noto+Sans+JP),
-reduced to kana, punctuation and the ~3000 most common kanji (JIS level 1).
+`HmiSans-Medium.ttf` is Montserrat Medium with kana, punctuation and the ~3000 most common kanji (JIS level 1)
+of Noto Sans JP Medium added, renamed. Both are under the SIL Open Font License 1.1 (https://openfontlicense.org),
+and so is this file.
