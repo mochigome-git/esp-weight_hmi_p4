@@ -63,25 +63,25 @@
 				<event_cb callback="hmi_wifi_on_ip_save" trigger="clicked" />
 			</button>
 		</lv_obj>
-		<hmi_keyboard name="ip_keyboard" width="640" textarea="ip_ta" mode="number" hidden="{subject_hmi_field != 1 OR subject_hmi_ip_static == 0}">
+		<hmi_keyboard name="ip_keyboard" width="640" textarea="ip_ta" mode="number" numbers="true" hidden="{subject_hmi_field != 1 OR subject_hmi_ip_static == 0}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
 		</hmi_keyboard>
-		<hmi_keyboard name="gateway_keyboard" width="640" textarea="gateway_ta" mode="number" hidden="{subject_hmi_field != 2 OR subject_hmi_ip_static == 0}">
+		<hmi_keyboard name="gateway_keyboard" width="640" textarea="gateway_ta" mode="number" numbers="true" hidden="{subject_hmi_field != 2 OR subject_hmi_ip_static == 0}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
 		</hmi_keyboard>
-		<hmi_keyboard name="netmask_keyboard" width="640" textarea="netmask_ta" mode="number" hidden="{subject_hmi_field != 3 OR subject_hmi_ip_static == 0}">
+		<hmi_keyboard name="netmask_keyboard" width="640" textarea="netmask_ta" mode="number" numbers="true" hidden="{subject_hmi_field != 3 OR subject_hmi_ip_static == 0}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
 		</hmi_keyboard>
-		<hmi_keyboard name="dns_keyboard" width="640" textarea="dns_ta" mode="number" hidden="{subject_hmi_field != 4 OR subject_hmi_ip_static == 0}">
+		<hmi_keyboard name="dns_keyboard" width="640" textarea="dns_ta" mode="number" numbers="true" hidden="{subject_hmi_field != 4 OR subject_hmi_ip_static == 0}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />

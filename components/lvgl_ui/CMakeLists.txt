@@ -23,7 +23,9 @@ set(LV_EDITOR_PROJECT_SOURCES)
 include("${ui_dir}/user_config.cmake")   # hand-written C files
 include("${ui_list}")                    # exported C files
 
-idf_component_register(SRCS ${LV_EDITOR_PROJECT_SOURCES} INCLUDE_DIRS "${ui_dir}")
+# WHOLE_ARCHIVE: the export has empty "weak" copies of the event functions. Without it the
+# linker keeps those and drops the real ones.
+idf_component_register(SRCS ${LV_EDITOR_PROJECT_SOURCES} INCLUDE_DIRS "${ui_dir}" WHOLE_ARCHIVE)
 
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${ui_list}" "${ui_dir}/user_config.cmake")

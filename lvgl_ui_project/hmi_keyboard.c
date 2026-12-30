@@ -47,12 +47,22 @@ static const lv_buttonmatrix_ctrl_t CTRL_SPECIAL[] = {
     C(2), G(2), 6, G(2), C(2)
 };
 
-/* The first size change comes before the keyboard is drawn for the first time */
 void hmi_keyboard_on_event(lv_event_t * e)
 {
     if(lv_event_get_code(e) != LV_EVENT_SIZE_CHANGED) return;
 
     lv_obj_t * kb = lv_event_get_current_target(e);
+
+    /* keyboard.xml covers the Arabic key for previews that run without this code.
+     * Here the key is gone and the cover would lie on the arrow key. This event
+     * comes during a layout update, so delete the cover after it. */
+    lv_obj_t * cover = lv_obj_get_child(kb, 0);
+    if(cover && !lv_obj_is_hidden(cover)) {
+        lv_obj_set_hidden(cover, true);
+        lv_obj_delete_async(cover);
+    }
+
+    /* LVGL shares the maps between all keyboards, so setting them once is enough */
     const char * const * map = lv_buttonmatrix_get_map(kb);
     if(map == MAP_LOWER || map == MAP_UPPER || map == MAP_SPECIAL) return;
 

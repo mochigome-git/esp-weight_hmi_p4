@@ -82,7 +82,7 @@
 			<event_cb callback="hmi_mqtt_on_connect" trigger="ready" />
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />
 		</hmi_keyboard>
-		<hmi_keyboard name="port_keyboard" width="640" textarea="port_ta" mode="number" hidden="{subject_hmi_field != 2}">
+		<hmi_keyboard name="port_keyboard" width="640" textarea="port_ta" mode="number" numbers="true" hidden="{subject_hmi_field != 2}">
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="ready" />
 			<event_cb callback="hmi_mqtt_on_connect" trigger="ready" />
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />
