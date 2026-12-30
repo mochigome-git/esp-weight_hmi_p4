@@ -19,5 +19,5 @@
 # =============================================================================
 
 list(APPEND LV_EDITOR_PROJECT_SOURCES
-    # ${CMAKE_CURRENT_LIST_DIR}/my_file.c
+    ${CMAKE_CURRENT_LIST_DIR}/hmi_kana_keyboard.c
 )
