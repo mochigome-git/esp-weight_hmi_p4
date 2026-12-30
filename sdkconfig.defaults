@@ -165,6 +165,10 @@ CONFIG_LV_FONT_DEFAULT_MONTSERRAT_14=y
 # Light mode left the keyboard and dropdown list white on our dark screens.
 CONFIG_LV_THEME_DEFAULT_DARK=y
 
+# Needed by the screens exported from lvgl_ui_project (components/lvgl_ui)
+CONFIG_LV_USE_OBJ_NAME=y
+CONFIG_LV_USE_TRANSLATION=y
+
 # -----------------------------------------------------------------------------
 # Networking — bigger TCP windows for MQTT/TLS to EMQX
 # -----------------------------------------------------------------------------

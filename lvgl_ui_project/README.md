@@ -26,7 +26,7 @@ The firmware's screens, for editing in the LVGL Pro Editor. Open `screens/hmi_ma
 - Popups are `components/hmi/hmi_*_popup.xml`. `subject_hmi_popup` in `globals.xml` says which one is open, `subject_hmi_field` which input the keyboard writes to.
 - The model name popup has ABC, hiragana and katakana keyboards (`subject_hmi_kana`). The kana keys show in the preview at once, but typing with them needs a build (Ctrl+B), because it is C code in `hmi_kana_keyboard.c`.
 - Not converted: the loading overlay, the short messages after NEW LOT, and the placeholder texts in the input boxes (LVGL cannot translate those from XML).
-- The firmware does not use this folder yet. Exporting C does not change the device until it is connected to `weight_ui`.
+- `components/lvgl_ui` compiles the exported C code with the firmware. Export with Ctrl+B and commit the generated `.c`, `.h` and `.cmake` files too; `.gitignore` only leaves out the preview build. The device still shows the old screens until `weight_ui` calls the new ones.
 
 ---
 

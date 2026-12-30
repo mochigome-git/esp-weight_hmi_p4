@@ -1,0 +1,5 @@
+## The exported C code needs the LVGL version set in lvgl_ui_project/project.xml.
+dependencies:
+  lvgl/lvgl:
+    version: ">=9.6.0,<10"
+    public: true
