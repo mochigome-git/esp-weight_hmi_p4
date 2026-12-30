@@ -7,13 +7,18 @@
  * tenant_id UUID for database joins. device_id is the configured device id,
  * falling back to the MAC-derived one.
  *
- *   PUB  {tenant_short}/{device_id}/weight       reading JSON (QoS1)
+ *   PUB  {tenant_short}/devices/payload          reading JSON (QoS1) + heartbeat (30 s)
  *   PUB  {tenant_short}/{device_id}/status       LWT + retained status
  *   PUB  {tenant_short}/{device_id}/sync/req     request full model resync
  *   PUB  {tenant_short}/{device_id}/lot/new      new-lot request
- *   PUB  {tenant_short}/devices/payload          heartbeat (30 s)
+ *   PUB  {tenant_short}/{device_id}/lot/get      ask current lot (on connect)
+ *   SUB  {tenant_short}/{device_id}/lot/ack      goweight-bridge answer to new/get
  *   PUB  {tenant_short}/models/push              HMI model edits / deletes
  *   SUB  {tenant_short}/models/sync/#            upsert/delete events from Go svc
+ *
+ * Readings share {tenant_short}/devices/payload with the heartbeat because
+ * that is the only topic the EMQX rule bridges to Kafka (gcl_devices_payload)
+ * for gokafka-raw. device_id travels in the JSON body.
  *
  * Reading JSON shape:
  *   {
@@ -76,6 +81,11 @@ extern "C"
 
     /* Returns ESP_ERR_NOT_FOUND if machine_id unset, ESP_ERR_INVALID_STATE if offline. */
     esp_err_t weight_mqtt_publish_new_lot(void);
+
+    /* Ask goweight-bridge for the machine's current lot (answer updates
+     * weight_state lot fields). Done automatically on every connect; call
+     * this after the machine id changes. */
+    esp_err_t weight_mqtt_request_lot(void);
 
 #ifdef __cplusplus
 }
