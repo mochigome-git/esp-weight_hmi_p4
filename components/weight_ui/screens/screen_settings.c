@@ -16,14 +16,12 @@
 #include "weight_audio.h"
 #include "weight_mqtt.h"
 #include "weight_i18n.h"
+#include "esp_app_desc.h"
 #include <ctype.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 static const char *TAG = "screen_settings";
-
-extern const uint8_t version_txt_start[] asm("_binary_VERSION_start");
-extern const uint8_t version_txt_end[] asm("_binary_VERSION_end");
 
 typedef struct
 {
@@ -1043,18 +1041,8 @@ lv_obj_t *screen_settings_create(void)
     lv_obj_t *ver = lv_label_create(topbar);
     lv_obj_set_style_text_color(ver, UI_COLOR_TEXT_MUTED, 0);
     lv_obj_set_style_text_font(ver, &lv_font_montserrat_14, 0);
-    {
-        size_t ver_len = (size_t)(version_txt_end - version_txt_start);
-        while (ver_len > 0 && (version_txt_start[ver_len - 1] == '\n' ||
-                               version_txt_start[ver_len - 1] == '\r' ||
-                               version_txt_start[ver_len - 1] == ' '))
-            ver_len--;
-        char ver_buf[16];
-        if (ver_len >= sizeof(ver_buf))
-            ver_len = sizeof(ver_buf) - 1;
-        snprintf(ver_buf, sizeof(ver_buf), "v%.*s", (int)ver_len, (const char *)version_txt_start);
-        lv_label_set_text(ver, ver_buf);
-    }
+    /* Set at build time from the git tag, see read_project_version() in CMakeLists.txt */
+    lv_label_set_text_fmt(ver, "v%s", esp_app_get_description()->version);
     lv_obj_align(ver, LV_ALIGN_RIGHT_MID, 0, 0);
 
     /* ---- 2-column grid ---- */

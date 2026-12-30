@@ -45,6 +45,55 @@ endfunction()
 read_uuid_file(DEVICE_ID)
 read_uuid_file(MACHINE_ID)
 
+# Firmware version = nearest git tag, i.e. the tag of the GitHub release
+# ("v1.0.5" -> "1.0.5"; 3 commits after it -> "1.0.5-3-gabc1234").
+# Falls back to the VERSION file when there is no tag or no git.
+# ESP-IDF stores PROJECT_VER in the app descriptor, so firmware code reads it
+# with esp_app_get_description()->version.
+function(read_project_version out)
+    find_package(Git QUIET)
+    set(ver "")
+    if(GIT_FOUND)
+        execute_process(
+            COMMAND "${GIT_EXECUTABLE}" describe --tags --match "v[0-9]*"
+            WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+            OUTPUT_VARIABLE ver ERROR_VARIABLE err
+            OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE)
+        string(REGEX REPLACE "^v" "" ver "${ver}")
+
+        # Reconfigure when a tag is fetched, moved or deleted, or HEAD moves.
+        # Otherwise an existing build directory would keep the old version.
+        foreach(what --git-dir --git-common-dir)
+            execute_process(
+                COMMAND "${GIT_EXECUTABLE}" rev-parse ${what}
+                WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+                OUTPUT_VARIABLE dir ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
+            if(dir)
+                get_filename_component(dir "${dir}" ABSOLUTE BASE_DIR "${CMAKE_SOURCE_DIR}")
+                file(GLOB refs CONFIGURE_DEPENDS
+                    "${dir}/HEAD" "${dir}/logs/HEAD" "${dir}/packed-refs")
+                file(GLOB_RECURSE tags CONFIGURE_DEPENDS "${dir}/refs/tags/*")
+                set_property(DIRECTORY APPEND PROPERTY
+                    CMAKE_CONFIGURE_DEPENDS ${refs} ${tags})
+            endif()
+        endforeach()
+    endif()
+
+    if(NOT ver)
+        set(path "${CMAKE_SOURCE_DIR}/VERSION")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${path}")
+        file(STRINGS "${path}" ver LIMIT_COUNT 1)
+        string(STRIP "${ver}" ver)
+        message(WARNING "No version from git (${err}) - using VERSION file: ${ver}. "
+            "Run 'git fetch --tags' if the release exists on GitHub.")
+    endif()
+
+    message(STATUS "Firmware version: ${ver}")
+    set(${out} "${ver}" PARENT_SCOPE)
+endfunction()
+
+read_project_version(PROJECT_VER)
+
 project(esp-weight_hmi_p4)
 
 target_compile_options(__idf_chmorgan__esp-audio-player PRIVATE

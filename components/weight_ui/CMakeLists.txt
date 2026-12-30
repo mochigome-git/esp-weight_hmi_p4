@@ -16,9 +16,10 @@ idf_component_register(
         "fonts/lv_font_nato_sans_jp_bold_16.c"
         "fonts/lv_font_nato_sans_jp_bold_24.c"
     INCLUDE_DIRS "include"  "i18n"  
-    EMBED_FILES "${CMAKE_SOURCE_DIR}/VERSION" "${CMAKE_SOURCE_DIR}/DEVICE_ID"
+    EMBED_FILES "${CMAKE_SOURCE_DIR}/DEVICE_ID"
     PRIV_INCLUDE_DIRS "screens"
     REQUIRES
+        esp_app_format               # firmware version
         esp_timer
         esp32_p4_wifi6_touch_lcd_x   # Waveshare BSP - provides bsp_display_*, lvgl, etc.
         weight_state
