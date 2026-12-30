@@ -1,0 +1,29 @@
+<!-- Model name popup (open_name_keyboard in screen_model_edit.c) -->
+<component>
+	<previews>
+		<preview name="default" width="1280" height="800" style_bg_color="0x1A1A1A" />
+	</previews>
+	<view extends="hmi_overlay">
+		<lv_obj width="700" height="160" align="top_mid" y="28" style_pad_all="{hmi_pad}" scrollable="false">
+			<style name="hmi_style_card" />
+			<lv_label text="Model name" translation_tag="edit_name_title" align="top_left" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
+			<hmi_input name="model_name_ta" text="" width="660" height="52" align="top_left" x="0" y="34" placeholder_text="e.g. 200g sachet" max_length="31" style_text_font="hmi_font_18" style_bg_color="{hmi_color_panel_alt}" style_border_color="{hmi_color_accent}">
+				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
+			</hmi_input>
+			<hmi_text_button text="Cancel" text_tag="edit_cancel" width="140" height="44" align="bottom_left">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
+				<event_cb callback="hmi_model_edit_on_name_cancel" trigger="clicked" />
+			</hmi_text_button>
+			<hmi_text_button text="Save" text_tag="edit_save" color="{hmi_color_accent}" width="140" height="44" align="bottom_right">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
+				<event_cb callback="hmi_model_edit_on_name_save" trigger="clicked" />
+			</hmi_text_button>
+		</lv_obj>
+		<hmi_keyboard name="model_name_keyboard" height="330" align="bottom_mid" textarea="model_name_ta" hidden="{subject_hmi_field != 1}">
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
+			<event_cb callback="hmi_model_edit_on_name_save" trigger="ready" />
+			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
+			<event_cb callback="hmi_model_edit_on_name_cancel" trigger="cancel" />
+		</hmi_keyboard>
+	</view>
+</component>

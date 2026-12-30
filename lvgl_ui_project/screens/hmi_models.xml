@@ -4,10 +4,11 @@
 		<style name="hmi_style_screen" />
 		<hmi_topbar title="Models (3)" title_tag="sample_models_title">
 			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
-				<event_cb callback="hmi_models_on_back" trigger="clicked" />
+				<screen_create_event screen="hmi_main" trigger="clicked" />
 			</hmi_icon_button>
 			<hmi_icon_button icon="hmi_icon_plus" text="New Model" text_tag="models_new" color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
 				<event_cb callback="hmi_models_on_new" trigger="clicked" />
+				<screen_create_event screen="hmi_model_edit" trigger="clicked" />
 			</hmi_icon_button>
 		</hmi_topbar>
 
@@ -22,12 +23,15 @@
 			</lv_obj>
 			<hmi_model_row model="200g sachet" lower="195.0" standard="200.0" upper="205.0">
 				<event_cb callback="hmi_models_on_row_click" trigger="clicked" user_data="0" />
+				<screen_create_event screen="hmi_model_edit" trigger="clicked" />
 			</hmi_model_row>
 			<hmi_model_row model="500g pouch" lower="490.0" standard="500.0" upper="510.0">
 				<event_cb callback="hmi_models_on_row_click" trigger="clicked" user_data="1" />
+				<screen_create_event screen="hmi_model_edit" trigger="clicked" />
 			</hmi_model_row>
 			<hmi_model_row model="1kg bag" lower="985.0" standard="1000.0" upper="1015.0">
 				<event_cb callback="hmi_models_on_row_click" trigger="clicked" user_data="2" />
+				<screen_create_event screen="hmi_model_edit" trigger="clicked" />
 			</hmi_model_row>
 		</lv_obj>
 		<event_cb callback="hmi_models_on_screen_load" trigger="screen_loaded" />

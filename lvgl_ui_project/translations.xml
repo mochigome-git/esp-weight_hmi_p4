@@ -150,6 +150,18 @@
 	<translation tag="mqtt_connecting" en="Connecting to MQTT broker..." jp="Connecting to MQTT broker..." />
 	<translation tag="mqtt_connect_failed" en="Connect failed - check broker settings" jp="接続失敗 - 設定を確認してください" />
 
+	<!-- Texts that are only in English in the firmware -->
+	<translation tag="ui_done" en="Done" jp="完了" />
+	<translation tag="ui_device_name" en="Device name" jp="デバイス名" />
+	<translation tag="ui_machine_id" en="Machine ID (for NEW LOT)" jp="マシンID (新規ロット用)" />
+	<translation tag="ui_static_ip" en="Static IP" jp="固定IP" />
+	<translation tag="ui_static" en="Static" jp="固定" />
+	<translation tag="ui_ip_settings" en="IP Settings" jp="IP設定" />
+	<translation tag="ui_ip_address" en="IP Address" jp="IPアドレス" />
+	<translation tag="ui_gateway" en="Gateway" jp="ゲートウェイ" />
+	<translation tag="ui_netmask" en="Netmask" jp="サブネットマスク" />
+	<translation tag="ui_dns" en="DNS (optional)" jp="DNS (任意)" />
+
 	<!-- Example values for the preview only. The firmware writes the real ones. -->
 	<translation tag="sample_pass_count" en="PASS  123" jp="合格  123" />
 	<translation tag="sample_lot_since" en="since 09:36" jp="09:36 開始" />

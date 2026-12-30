@@ -1,0 +1,19 @@
+<!-- WiFi icon with the signal level: 3 = strong (-55 dBm or better), 2 = good (-65), 1 = weak (-75), 0 = very weak -->
+<component>
+	<previews>
+		<preview name="default" width="60" height="60" style_bg_color="0x1A1A1A" />
+	</previews>
+	<api>
+		<prop name="level" type="int" default="3" bindable="true" help="Signal level, 0 to 3. Can follow a subject." />
+		<prop name="color" type="color" default="0xFFFFFF" help="Icon color" />
+	</api>
+	<view extends="lv_obj" width="{hmi_icon_size}" height="{hmi_icon_size}" clickable="false" scrollable="false">
+		<style name="hmi_style_clear" />
+		<!-- The full icon, dimmed, behind the part that shows the level -->
+		<hmi_icon icon="hmi_icon_wifi" color="{color}" style_image_opa="30%" />
+		<hmi_icon icon="hmi_icon_wifi" color="{color}" hidden="{level != 3}" />
+		<hmi_icon icon="hmi_icon_wifi_high" color="{color}" hidden="{level != 2}" />
+		<hmi_icon icon="hmi_icon_wifi_low" color="{color}" hidden="{level != 1}" />
+		<hmi_icon icon="hmi_icon_wifi_zero" color="{color}" hidden="{level != 0}" />
+	</view>
+</component>

@@ -1,0 +1,62 @@
+<!-- Volume popup of the settings screen (on_audio_card in screen_settings.c) -->
+<component>
+	<previews>
+		<preview name="default" width="1280" height="800" style_bg_color="0x1A1A1A" />
+	</previews>
+	<view extends="hmi_overlay">
+		<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
+		<lv_obj width="600" height="280" align="center" style_pad_all="{hmi_pad}" scrollable="false">
+			<style name="hmi_style_card" />
+			<lv_label text="Audio" translation_tag="settings_audio" align="top_left" style_text_font="hmi_font_28" style_text_color="{hmi_color_text}" />
+			<lv_label name="volume_lbl" bind_text="subject_hmi_volume" bind_text-fmt="%d%%" align="top_right" style_text_font="hmi_font_28" style_text_color="{hmi_color_accent}" />
+			<lv_slider
+				name="volume_slider"
+				width="560"
+				height="24"
+				align="top_mid"
+				y="66"
+				min_value="0"
+				max_value="100"
+				bind_value="subject_hmi_volume"
+				style_bg_color="{hmi_color_panel_alt}"
+				style_bg_opa="100%"
+				style_bg_color-indicator="{hmi_color_accent}"
+				style_bg_color-knob="{hmi_color_accent}"
+			>
+				<event_cb callback="hmi_settings_on_volume_changed" trigger="value_changed" />
+				<event_cb callback="hmi_settings_on_volume_released" trigger="released" />
+			</lv_slider>
+			<lv_obj width="100%" height="20" align="top_mid" y="106" flex_flow="row" style_flex_main_place="space_between" clickable="false" scrollable="false">
+				<style name="hmi_style_clear" />
+				<lv_label text="0">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<lv_label text="25">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<lv_label text="50">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<lv_label text="75">
+					<style name="hmi_style_caption" />
+				</lv_label>
+				<lv_label text="100">
+					<style name="hmi_style_caption" />
+				</lv_label>
+			</lv_obj>
+			<!-- Two buttons in one place: Mute while the sound is on, Unmute while it is off -->
+			<hmi_text_button name="mute_btn" text="Mute" text_tag="settings_mute" font="hmi_font_18" width="200" height="56" align="bottom_left" hidden="{subject_hmi_muted == 1}">
+				<set_subject_event subject="subject_hmi_muted" value="1" trigger="clicked" />
+				<event_cb callback="hmi_settings_on_mute" trigger="clicked" />
+			</hmi_text_button>
+			<hmi_text_button name="unmute_btn" text="Unmute" text_tag="settings_unmute" font="hmi_font_18" color="{hmi_color_high_dark}" width="200" height="56" align="bottom_left" hidden="{subject_hmi_muted == 0}">
+				<set_subject_event subject="subject_hmi_muted" value="0" trigger="clicked" />
+				<event_cb callback="hmi_settings_on_unmute" trigger="clicked" />
+			</hmi_text_button>
+			<hmi_icon_button icon="hmi_icon_check" text="Done" text_tag="ui_done" font="hmi_font_18" color="{hmi_color_accent}" width="200" height="56" align="bottom_right">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
+				<event_cb callback="hmi_settings_on_audio_done" trigger="clicked" />
+			</hmi_icon_button>
+		</lv_obj>
+	</view>
+</component>

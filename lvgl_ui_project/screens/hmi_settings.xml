@@ -1,10 +1,10 @@
-<!-- Settings, from screen_settings.c. The popups opened by the cards are not converted. -->
+<!-- Settings, from screen_settings.c. The popups of the cards are in components/hmi. -->
 <screen>
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
 		<hmi_topbar title="Settings" title_tag="settings_title">
 			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
-				<event_cb callback="hmi_settings_on_back" trigger="clicked" />
+				<screen_create_event screen="hmi_main" trigger="clicked" />
 			</hmi_icon_button>
 			<lv_label name="version_lbl" text="v1.0.4" align="right_mid">
 				<style name="hmi_style_caption" />
@@ -23,28 +23,36 @@
 		>
 			<style name="hmi_style_area" />
 			<hmi_setting_card name="wifi_card" title="WiFi" title_tag="settings_wifi" value="OfficeWiFi | connected" value_tag="sample_wifi_value" style_grid_cell_column_pos="0" style_grid_cell_row_pos="0">
-				<event_cb callback="hmi_settings_on_wifi_card" trigger="clicked" />
+				<screen_create_event screen="hmi_wifi" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="mqtt_card" title="MQTT broker" title_tag="settings_mqtt" value="broker.example.com:8883 | connected" value_tag="sample_mqtt_value" style_grid_cell_column_pos="1" style_grid_cell_row_pos="0">
-				<event_cb callback="hmi_settings_on_mqtt_card" trigger="clicked" />
+				<screen_create_event screen="hmi_mqtt" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="unit_card" title="Unit" title_tag="settings_unit" value="g" style_grid_cell_column_pos="0" style_grid_cell_row_pos="1">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_unit}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_unit_card" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="decimal_card" title="Decimal places" title_tag="settings_decimal" value="1 decimal" value_tag="settings_dec_1" style_grid_cell_column_pos="1" style_grid_cell_row_pos="1">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_decimal}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_decimal_card" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="scale_card" title="Scale" title_tag="settings_scale" value="baud 9600 | zero 5.0" read_only="true" style_grid_cell_column_pos="0" style_grid_cell_row_pos="2" />
 			<hmi_setting_card name="stability_card" title="Stability" title_tag="settings_stability" value="5 samples | +-0.5g" value_tag="sample_stability_value" style_grid_cell_column_pos="1" style_grid_cell_row_pos="2">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_stability}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_stability_card" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="audio_card" title="Audio" title_tag="settings_audio" value="vol 70 | unmuted" value_tag="sample_audio_value" style_grid_cell_column_pos="0" style_grid_cell_row_pos="3">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_audio}" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_audio_card" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="device_card" title="Device ID" title_tag="settings_device" value="p4-scale-01 | D:00000000 | M:00000000" style_grid_cell_column_pos="1" style_grid_cell_row_pos="3">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_device}" trigger="clicked" />
+				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_device_card" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="tenant_card" title="Tenant" title_tag="settings_tenant" value="gim | tenant-uuid" style_grid_cell_column_pos="0" style_grid_cell_row_pos="4">
+				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_tenant}" trigger="clicked" />
+				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 				<event_cb callback="hmi_settings_on_tenant_card" trigger="clicked" />
 			</hmi_setting_card>
 			<hmi_setting_card name="about_card" title="About" title_tag="settings_about" value="heap 24000kB | up 02:05" read_only="true" style_grid_cell_column_pos="1" style_grid_cell_row_pos="4" />
@@ -75,6 +83,13 @@
 				</lv_obj>
 			</lv_obj>
 		</lv_obj>
+		<!-- Popups. subject_hmi_popup says which one is open. Open the file in components/hmi to edit one. -->
+		<hmi_unit_popup hidden="{subject_hmi_popup != hmi_popup_unit}" />
+		<hmi_decimal_popup hidden="{subject_hmi_popup != hmi_popup_decimal}" />
+		<hmi_stability_popup hidden="{subject_hmi_popup != hmi_popup_stability}" />
+		<hmi_audio_popup hidden="{subject_hmi_popup != hmi_popup_audio}" />
+		<hmi_device_popup hidden="{subject_hmi_popup != hmi_popup_device}" />
+		<hmi_tenant_popup hidden="{subject_hmi_popup != hmi_popup_tenant}" />
 		<event_cb callback="hmi_settings_on_screen_load" trigger="screen_loaded" />
 		<event_cb callback="hmi_settings_on_screen_unload" trigger="screen_unloaded" />
 	</view>
