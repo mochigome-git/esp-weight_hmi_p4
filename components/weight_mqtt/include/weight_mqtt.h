@@ -15,6 +15,8 @@
  *   SUB  {tenant_short}/{device_id}/lot/ack      goweight-bridge answer to new/get
  *   PUB  {tenant_short}/models/push              HMI model edits / deletes
  *   SUB  {tenant_short}/models/sync/#            upsert/delete events from Go svc
+ *   SUB  {tenant_short}/{device_id}/post         dashboard commands {"cmd":..,"cmd_id":..}
+ *   PUB  {tenant_short}/{device_id}/ack          {"cmd_id":..,"ok":true,"fw":..}
  *
  * Readings share {tenant_short}/devices/payload with the heartbeat because
  * that is the only topic the EMQX rule bridges to Kafka (gcl_devices_payload)
@@ -43,6 +45,8 @@
 #include "esp_err.h"
 #include "weight_state.h"
 #include "weight_model_store.h"
+
+struct cJSON; /* forward decl - avoids pulling cJSON into every includer */
 
 #ifdef __cplusplus
 extern "C"
@@ -86,6 +90,26 @@ extern "C"
      * weight_state lot fields). Done automatically on every connect; call
      * this after the machine id changes. */
     esp_err_t weight_mqtt_request_lot(void);
+
+    /* ---- Dashboard commands + OTA (used by weight_ota) ---- */
+
+    /* Handles a parsed command object from {tenant_short}/{device_id}/post.
+     * Returns true if it was accepted. Runs in the MQTT task: must not block.
+     * Set before weight_mqtt_init(). */
+    typedef bool (*weight_mqtt_command_cb_t)(const struct cJSON *root);
+    void weight_mqtt_set_command_handler(weight_mqtt_command_cb_t cb);
+
+    /* Bucket folder sent as "ota_dir" in the heartbeat; the dashboard finds
+     * latest.json from it. The string is not copied. */
+    void weight_mqtt_set_ota_dir(const char *dir);
+
+    /* Publish a payload with status.kind = kind ("ota_*"). version and detail
+     * may be NULL; progress_pct < 0 leaves it out. */
+    esp_err_t weight_mqtt_publish_ota_status(const char *kind, const char *version,
+                                             const char *detail, int progress_pct);
+
+    /* Readings buffered in RAM until the broker is back */
+    size_t weight_mqtt_pending_readings(void);
 
 #ifdef __cplusplus
 }

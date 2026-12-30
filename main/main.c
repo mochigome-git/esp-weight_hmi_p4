@@ -20,6 +20,7 @@
  *   9. weight_model_store load from NVS + request sync from broker
  *  10. weight_uart task start (RS232 reader)
  *  11. weight_evaluator task start (stability + pass/high/low)
+ *  12. weight_ota task start (firmware updates, keeps or rolls back a new one)
  *
  * Always boots into IDLE - operator must press 'Ready' to start publishing.
  */
@@ -38,6 +39,7 @@
 #include "weight_ui.h"
 #include "weight_wifi.h"
 #include "weight_mqtt.h"
+#include "weight_ota.h"
 #include "weight_uart.h"
 #include "weight_evaluator.h"
 #include "weight_model_store.h"
@@ -107,7 +109,8 @@ void app_main(void)
     /* 8b. SNTP — safe to start here, will retry until WiFi gets IP */
     weight_time_init();
 
-    /* 9. MQTT */
+    /* 9. MQTT (weight_ota first: it registers the OTA commands) */
+    weight_ota_init();
     ESP_ERROR_CHECK(weight_mqtt_init());
 
     /* 10. Model store */
@@ -118,4 +121,7 @@ void app_main(void)
 
     /* 12. Evaluator task */
     ESP_ERROR_CHECK(weight_evaluator_start());
+
+    /* 13. Firmware updates - last, see weight_ota.h */
+    ESP_ERROR_CHECK(weight_ota_start());
 }

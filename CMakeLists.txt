@@ -42,8 +42,16 @@ function(read_uuid_file name)
     message(STATUS "Default ${name}: ${val}")
 endfunction()
 
-read_uuid_file(DEVICE_ID)
-read_uuid_file(MACHINE_ID)
+# Images for OTA go to every HMI, so they must not carry the ids of one unit:
+# weight_config.c overwrites the saved ids when the build's ids are new to it.
+# tools/ota_release.py sets this.
+option(OTA_IMAGE "Build without DEVICE_ID / MACHINE_ID" OFF)
+if(OTA_IMAGE)
+    message(STATUS "OTA image: no default DEVICE_ID / MACHINE_ID")
+else()
+    read_uuid_file(DEVICE_ID)
+    read_uuid_file(MACHINE_ID)
+endif()
 
 # Firmware version = nearest git tag, i.e. the tag of the GitHub release
 # ("v1.0.5" -> "1.0.5"; 3 commits after it -> "1.0.5-3-gabc1234").
@@ -92,7 +100,12 @@ function(read_project_version out)
     set(${out} "${ver}" PARENT_SCOPE)
 endfunction()
 
-read_project_version(PROJECT_VER)
+set(FW_VERSION "" CACHE STRING "Firmware version, e.g. 1.0.5 (empty = from git)")
+if(FW_VERSION)
+    set(PROJECT_VER "${FW_VERSION}")
+else()
+    read_project_version(PROJECT_VER)
+endif()
 
 project(esp-weight_hmi_p4)
 

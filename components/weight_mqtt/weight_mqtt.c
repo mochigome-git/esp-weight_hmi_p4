@@ -43,14 +43,16 @@
 #include "freertos/semphr.h"
 #include "esp_random.h"
 #include "esp_system.h"
-
-#define FW_VERSION "1.0.1"
+#include "esp_app_desc.h"
+#include "nvs.h"
 
 #define HEARTBEAT_PERIOD_US (30ULL * 1000000ULL) /* 30 s */
 #define LOCK_WAIT_PUBLISH pdMS_TO_TICKS(50)
 #define LOCK_WAIT_RESTART pdMS_TO_TICKS(10000)
 #define READING_RING_LEN 500     /* ~350 B each, in PSRAM */
 #define SYNC_MSG_MAX (64 * 1024) /* largest sync message we reassemble */
+#define CMD_ID_MAX 40            /* a UUID is 36 chars */
+#define CMD_DEDUPE_SLOTS 8
 
 static const char *TAG = "mqtt";
 
@@ -70,6 +72,8 @@ static char s_topic_model_push[96];
 static char s_topic_lot_new[96];
 static char s_topic_lot_get[96];
 static char s_topic_lot_ack[96];
+static char s_topic_cmd[96];
+static char s_topic_cmd_ack[96];
 static char s_dev_id[WCFG_MAX_DEVICE_ID_LEN]; /* id used in topics / client id / LWT */
 
 /* Custom CA cert (PEM) from NVS; must outlive the client (not copied by esp-mqtt) */
@@ -89,7 +93,11 @@ static uint32_t s_ring_dropped;
 static char *s_rx_buf;
 static int s_rx_total;
 static bool s_rx_skip;
-static bool s_rx_is_lot; /* current message arrived on s_topic_lot_ack */
+static enum { RX_SYNC, RX_LOT_ACK, RX_COMMAND } s_rx_kind; /* topic of the current message */
+
+/* ---- dashboard commands ---- */
+static weight_mqtt_command_cb_t s_command_cb;
+static const char *s_ota_dir;
 
 /* request_id of the NEW LOT request we are waiting for ("" = none).
  * Written by the LVGL task, read by the MQTT task. */
@@ -130,6 +138,11 @@ static void iso8601(time_t t, char *out, size_t len)
     struct tm tm;
     gmtime_r(&t, &tm);
     strftime(out, len, "%Y-%m-%dT%H:%M:%SZ", &tm);
+}
+
+static const char *fw_version(void)
+{
+    return esp_app_get_description()->version;
 }
 
 static uint32_t get_uptime_s(void)
@@ -185,6 +198,9 @@ static void build_topics_locked(void)
     snprintf(s_topic_lot_new, sizeof(s_topic_lot_new), "%s/%s/lot/new", t, s_dev_id);
     snprintf(s_topic_lot_get, sizeof(s_topic_lot_get), "%s/%s/lot/get", t, s_dev_id);
     snprintf(s_topic_lot_ack, sizeof(s_topic_lot_ack), "%s/%s/lot/ack", t, s_dev_id);
+
+    snprintf(s_topic_cmd, sizeof(s_topic_cmd), "%s/%s/post", t, s_dev_id);
+    snprintf(s_topic_cmd_ack, sizeof(s_topic_cmd_ack), "%s/%s/ack", t, s_dev_id);
 
     ESP_LOGI(TAG, "topics: reading=%s status=%s sync_sub=%s",
              s_topic_reading, s_topic_status, s_topic_sync_sub);
@@ -322,7 +338,9 @@ static int heartbeat_c(esp_mqtt_client_handle_t c)
     cJSON_AddStringToObject(root, "tenant_id", snap.tenant_id);
 
     cJSON *status_obj = cJSON_CreateObject();
-    cJSON_AddStringToObject(status_obj, "fw", FW_VERSION);
+    cJSON_AddStringToObject(status_obj, "fw", fw_version());
+    if (s_ota_dir)
+        cJSON_AddStringToObject(status_obj, "ota_dir", s_ota_dir);
     cJSON_AddStringToObject(status_obj, "ts", ts_str);
     cJSON_AddStringToObject(status_obj, "kind", "heartbeat");
     cJSON_AddNumberToObject(status_obj, "uptime_s", get_uptime_s());
@@ -472,6 +490,119 @@ static void handle_lot_ack_json(const char *json)
 }
 
 /* ============================================================================
+ * Dashboard commands (MQTT task)
+ *
+ * Same contract as the ESP32-S3 gateways: a command may carry a cmd_id. It is
+ * acked, and the engine resends it until it sees the ack. The last few ids are
+ * kept in NVS, so a resend is acked again but not run twice, also not after
+ * the restart that an OTA command causes. Only a 64-bit hash per id is stored:
+ * the NVS partition is small and shared with up to 100 models.
+ * ========================================================================== */
+typedef struct
+{
+    uint64_t hash[CMD_DEDUPE_SLOTS];
+    uint32_t next; /* slot written next */
+} cmd_ring_t;
+
+static cmd_ring_t s_cmd_ring;
+
+static uint64_t cmd_hash(const char *id) /* FNV-1a */
+{
+    uint64_t h = 14695981039346656037ULL;
+    for (; *id; id++)
+        h = (h ^ (uint8_t)*id) * 1099511628211ULL;
+    return h;
+}
+
+static void cmd_ring_load(void)
+{
+    nvs_handle_t h;
+    size_t len = sizeof(s_cmd_ring);
+    if (nvs_open("weight_cmd", NVS_READONLY, &h) != ESP_OK)
+        return; /* no command yet */
+    if (nvs_get_blob(h, "ring", &s_cmd_ring, &len) != ESP_OK || len != sizeof(s_cmd_ring) ||
+        s_cmd_ring.next >= CMD_DEDUPE_SLOTS)
+        memset(&s_cmd_ring, 0, sizeof(s_cmd_ring));
+    nvs_close(h);
+}
+
+static bool cmd_seen(const char *id)
+{
+    uint64_t hash = cmd_hash(id);
+    for (int i = 0; i < CMD_DEDUPE_SLOTS; i++)
+        if (s_cmd_ring.hash[i] == hash)
+            return true;
+    return false;
+}
+
+static void cmd_remember(const char *id)
+{
+    s_cmd_ring.hash[s_cmd_ring.next] = cmd_hash(id);
+    s_cmd_ring.next = (s_cmd_ring.next + 1) % CMD_DEDUPE_SLOTS;
+
+    nvs_handle_t h;
+    esp_err_t err = nvs_open("weight_cmd", NVS_READWRITE, &h);
+    if (err == ESP_OK)
+    {
+        err = nvs_set_blob(h, "ring", &s_cmd_ring, sizeof(s_cmd_ring));
+        if (err == ESP_OK)
+            err = nvs_commit(h);
+        nvs_close(h);
+    }
+    if (err != ESP_OK)
+        ESP_LOGW(TAG, "cmd_id kept in RAM only: %s", esp_err_to_name(err));
+}
+
+static void cmd_ack_c(esp_mqtt_client_handle_t c, const char *id, bool ok)
+{
+    cJSON *root = cJSON_CreateObject();
+    if (!root)
+        return;
+    cJSON_AddStringToObject(root, "cmd_id", id);
+    cJSON_AddBoolToObject(root, "ok", ok);
+    if (!ok)
+        cJSON_AddStringToObject(root, "err", "nothing applied");
+    cJSON_AddStringToObject(root, "fw", fw_version());
+    char *payload = cJSON_PrintUnformatted(root);
+    cJSON_Delete(root);
+    enqueue_c(c, s_topic_cmd_ack, payload, 1, 0);
+    free(payload);
+}
+
+static void handle_command_json(esp_mqtt_client_handle_t c, const char *json)
+{
+    cJSON *root = cJSON_Parse(json);
+    if (!cJSON_IsObject(root))
+    {
+        ESP_LOGW(TAG, "command: not a JSON object");
+        cJSON_Delete(root);
+        return;
+    }
+
+    char id[CMD_ID_MAX] = "";
+    const cJSON *j = cJSON_GetObjectItemCaseSensitive(root, "cmd_id");
+    if (cJSON_IsString(j))
+        strlcpy(id, j->valuestring, sizeof(id));
+
+    bool ok = true;
+    if (id[0] && cmd_seen(id))
+    {
+        ESP_LOGW(TAG, "command %s already handled - acking again", id);
+    }
+    else
+    {
+        if (id[0])
+            cmd_remember(id); /* before running: the command may restart us */
+        ok = s_command_cb && s_command_cb(root);
+        if (!ok)
+            ESP_LOGW(TAG, "command not handled: %s", json);
+    }
+    if (id[0])
+        cmd_ack_c(c, id, ok);
+    cJSON_Delete(root);
+}
+
+/* ============================================================================
  * Sync ingestion (MQTT task)
  * ========================================================================== */
 static void handle_sync_json(const char *json)
@@ -513,6 +644,11 @@ static void handle_sync_json(const char *json)
              applied, failed, esp_err_to_name(err));
 }
 
+static bool topic_is(esp_mqtt_event_handle_t ev, const char *topic)
+{
+    return (size_t)ev->topic_len == strlen(topic) && memcmp(ev->topic, topic, ev->topic_len) == 0;
+}
+
 static void on_data(esp_mqtt_event_handle_t ev)
 {
     /* esp-mqtt splits messages larger than its buffer into several
@@ -525,8 +661,9 @@ static void on_data(esp_mqtt_event_handle_t ev)
         s_rx_total = ev->total_data_len;
 
         ESP_LOGD(TAG, "data on '%.*s' (%d bytes)", ev->topic_len, ev->topic, ev->total_data_len);
-        s_rx_is_lot = (size_t)ev->topic_len == strlen(s_topic_lot_ack) &&
-                      memcmp(ev->topic, s_topic_lot_ack, ev->topic_len) == 0;
+        s_rx_kind = topic_is(ev, s_topic_lot_ack) ? RX_LOT_ACK
+                    : topic_is(ev, s_topic_cmd)   ? RX_COMMAND
+                                                  : RX_SYNC;
 
         if (s_rx_total <= 0 || s_rx_total > SYNC_MSG_MAX)
         {
@@ -561,8 +698,10 @@ static void on_data(esp_mqtt_event_handle_t ev)
         return; /* more fragments coming */
 
     s_rx_buf[s_rx_total] = '\0';
-    if (s_rx_is_lot)
+    if (s_rx_kind == RX_LOT_ACK)
         handle_lot_ack_json(s_rx_buf);
+    else if (s_rx_kind == RX_COMMAND)
+        handle_command_json(ev->client, s_rx_buf);
     else
         handle_sync_json(s_rx_buf);
     free(s_rx_buf);
@@ -586,6 +725,7 @@ static void mqtt_event_handler(void *handler_args, esp_event_base_t base,
         ESP_LOGI(TAG, "connected - subscribing to '%s'", s_topic_sync_sub);
         esp_mqtt_client_subscribe(c, s_topic_sync_sub, 1);
         esp_mqtt_client_subscribe(c, s_topic_lot_ack, 1);
+        esp_mqtt_client_subscribe(c, s_topic_cmd, 1);
         status_c(c);
         heartbeat_c(c);
         request_sync_c(c);
@@ -767,6 +907,8 @@ esp_err_t weight_mqtt_init(void)
     esp_err_t err = esp_timer_create(&args, &s_heartbeat_timer);
     if (err != ESP_OK)
         return err;
+
+    cmd_ring_load();
 
     client_lock(portMAX_DELAY);
     build_topics_locked();
@@ -1070,5 +1212,68 @@ esp_err_t weight_mqtt_request_lot(void)
     if (s_client && s_connected)
         err = lot_get_c(s_client) >= 0 ? ESP_OK : ESP_FAIL;
     client_unlock();
+    return err;
+}
+
+/* ============================================================================
+ * Commands + OTA status (used by weight_ota)
+ * ========================================================================== */
+void weight_mqtt_set_command_handler(weight_mqtt_command_cb_t cb)
+{
+    s_command_cb = cb;
+}
+
+void weight_mqtt_set_ota_dir(const char *dir)
+{
+    s_ota_dir = dir;
+}
+
+size_t weight_mqtt_pending_readings(void)
+{
+    return s_ring_count;
+}
+
+esp_err_t weight_mqtt_publish_ota_status(const char *kind, const char *version,
+                                         const char *detail, int progress_pct)
+{
+    weight_state_snapshot_t snap;
+    weight_state_get_snapshot(&snap);
+    char dev[WCFG_MAX_DEVICE_ID_LEN];
+    current_device_id(dev, sizeof(dev));
+    char ts_str[32];
+    iso8601(time(NULL), ts_str, sizeof(ts_str));
+
+    cJSON *root = cJSON_CreateObject();
+    if (!root)
+        return ESP_ERR_NO_MEM;
+    cJSON_AddStringToObject(root, "device_id", dev);
+    cJSON_AddStringToObject(root, "tenant_id", snap.tenant_id);
+
+    cJSON *status_obj = cJSON_AddObjectToObject(root, "status");
+    cJSON_AddStringToObject(status_obj, "kind", kind);
+    cJSON_AddStringToObject(status_obj, "fw", fw_version());
+    if (s_ota_dir)
+        cJSON_AddStringToObject(status_obj, "ota_dir", s_ota_dir);
+    if (version)
+        cJSON_AddStringToObject(status_obj, "target_fw", version);
+    if (detail)
+        cJSON_AddStringToObject(status_obj, "detail", detail);
+    if (progress_pct >= 0)
+        cJSON_AddNumberToObject(status_obj, "progress_pct", progress_pct);
+    cJSON_AddStringToObject(status_obj, "ts", ts_str);
+
+    char *payload = cJSON_PrintUnformatted(root);
+    cJSON_Delete(root);
+    if (!payload)
+        return ESP_ERR_NO_MEM;
+
+    esp_err_t err = ESP_ERR_INVALID_STATE;
+    if (client_lock(LOCK_WAIT_PUBLISH))
+    {
+        if (s_client && s_connected)
+            err = enqueue_c(s_client, s_topic_payload, payload, 1, 0) >= 0 ? ESP_OK : ESP_FAIL;
+        client_unlock();
+    }
+    free(payload);
     return err;
 }

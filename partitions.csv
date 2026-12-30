@@ -1,7 +1,13 @@
-# Partition table for ESP32-P4 (32MB flash)
-# Custom: adds 'storage' SPIFFS partition for audio WAVs
+# Partition table for ESP32-P4 (32MB flash): two OTA app slots + rollback.
+# A table can only be changed over USB, so the slots have room to grow
+# (6 MB each, the app is about 2.4 MB). Everything stays below 16 MB.
+# nvs keeps its old offset and size: settings and models survive the switch
+# from the old single-app table. 'storage' (audio WAVs) moved from 0x420000;
+# `idf.py flash` writes it at the new place.
 # Name,    Type, SubType, Offset,   Size,    Flags
 nvs,       data, nvs,     0xD000,   0x6000,
 phy_init,  data, phy,     0x13000,  0x1000,
-factory,   app,  factory, 0x20000,  0x400000,
-storage,   data, spiffs,  0x420000, 0x200000,
+otadata,   data, ota,     0x14000,  0x2000,
+ota_0,     app,  ota_0,   0x20000,  0x600000,
+ota_1,     app,  ota_1,   0x620000, 0x600000,
+storage,   data, spiffs,  0xC20000, 0x200000,
