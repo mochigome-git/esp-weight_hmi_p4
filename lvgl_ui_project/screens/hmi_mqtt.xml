@@ -6,7 +6,7 @@
 			<hmi_icon_button width="120" align="left_mid">
 				<event_cb callback="hmi_mqtt_on_back" trigger="clicked" />
 			</hmi_icon_button>
-			<hmi_icon_button icon="&#xF00C;" text="Connect" color="{hmi_color_accent}" indent="28" gap="6" width="160" align="right_mid">
+			<hmi_icon_button icon="hmi_icon_check" text="Connect" color="{hmi_color_accent}" width="160" align="right_mid">
 				<event_cb callback="hmi_mqtt_on_connect" trigger="clicked" />
 			</hmi_icon_button>
 		</hmi_topbar>

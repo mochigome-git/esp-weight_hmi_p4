@@ -22,15 +22,16 @@
 			</hmi_edit_field>
 			<lv_obj width="100%" height="28" flex_flow="row" style_flex_main_place="start" style_flex_cross_place="center" style_flex_track_place="center" style_pad_column="4" clickable="false" scrollable="false">
 				<style name="hmi_style_clear" />
-				<lv_label name="status_icon" text="" style_text_font="hmi_font_16" style_text_color="{hmi_color_high}" />
+				<!-- Shown in green when the model is ready to save -->
+				<hmi_icon name="status_icon" icon="hmi_icon_check" color="{hmi_color_pass}" hidden="true" />
 				<lv_label name="status_lbl" text="name is empty" style_text_font="hmi_font_14" style_text_color="{hmi_color_high}" />
 			</lv_obj>
 		</lv_obj>
 
 		<!-- Only for an existing model. Set hidden="false" to see it in the preview. -->
-		<hmi_text_button name="delete_btn" text="delete model" font="hmi_font_18" color="{hmi_color_high_dark}" width="520" height="60" x="12" y="728" hidden="true">
+		<hmi_icon_button name="delete_btn" icon="hmi_icon_trash" text="delete model" font="hmi_font_18" color="{hmi_color_high_dark}" width="520" height="60" x="12" y="728" hidden="true">
 			<event_cb callback="hmi_model_edit_on_delete" trigger="clicked" />
-		</hmi_text_button>
+		</hmi_icon_button>
 
 		<!-- Right: number pad, 3 x 5 -->
 		<lv_obj
@@ -78,7 +79,8 @@
 			<hmi_text_button text="0" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="0" />
 			</hmi_text_button>
-			<hmi_text_button text="&#xF55A;" font="hmi_font_32" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
+			<hmi_text_button text="" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="3">
+				<hmi_icon icon="hmi_icon_backspace" align="center" />
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="B" />
 			</hmi_text_button>
 			<hmi_text_button text="cancel" font="hmi_font_18" color="{hmi_color_high_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">

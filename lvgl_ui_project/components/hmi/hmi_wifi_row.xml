@@ -6,6 +6,8 @@
 	<api>
 		<prop name="ssid" type="string" default="network" help="Network name" />
 		<prop name="signal" type="string" default="-50dBm" help="Signal text" />
+		<prop name="secure" type="bool" default="true" help="Needs a password: shows the WiFi icon" />
+		<prop name="current" type="bool" default="false" help="Saved network: shows the check icon" />
 		<prop name="color" type="color" default="0x2C2C2C" help="Accent color for the current network" />
 	</api>
 	<view
@@ -23,11 +25,25 @@
 			style_text_color="{hmi_color_text}"
 			style_text_font="hmi_font_18"
 		/>
-		<lv_label
-			text="{signal}"
+		<lv_obj
+			width="content"
+			height="content"
 			align="right_mid"
-			style_text_color="{hmi_color_text_muted}"
-			style_text_font="hmi_font_14"
-		/>
+			flex_flow="row"
+			style_flex_cross_place="center"
+			style_flex_track_place="center"
+			style_pad_column="{hmi_pad_s}"
+			clickable="false"
+			scrollable="false"
+		>
+			<style name="hmi_style_clear" />
+			<hmi_icon icon="hmi_icon_wifi" color="{hmi_color_text_muted}" hidden="{!secure}" />
+			<lv_label
+				text="{signal}"
+				style_text_color="{hmi_color_text_muted}"
+				style_text_font="hmi_font_14"
+			/>
+			<hmi_icon icon="hmi_icon_check" color="{hmi_color_text}" hidden="{!current}" />
+		</lv_obj>
 	</view>
 </component>

@@ -105,6 +105,8 @@
 		<color name="hmi_color_key_alt" value="0x2F3237" help="Special keyboard key" />
 		<color name="hmi_color_key_text" value="0xFAFAFA" help="Key text, text cursor" />
 		<color name="hmi_color_hint" value="0x616161" help="Hint text of an empty input" />
+		<int name="hmi_icon_size" value="20" help="Icon size on the HMI screens" />
+		<int name="hmi_icon_size_key" value="32" help="Icon size on the number pad" />
 		<int name="hmi_pad" value="12" help="Default padding" />
 		<int name="hmi_pad_s" value="6" help="Small padding / gap" />
 		<int name="hmi_radius" value="8" help="Card radius" />
@@ -811,6 +813,129 @@
 			src_path="images/icons/wifi_zero.png"
 			color_format="argb8888"
 		/>
+
+		<!-- ===== Weighing HMI ===== The same Lucide icons in a larger size -->
+		<convert
+			src="images/icons/svg/wifi.svg"
+			dest="images/icons/hmi/wifi.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_wifi"
+			src_path="images/icons/hmi/wifi.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/chevron_left.svg"
+			dest="images/icons/hmi/chevron_left.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_chevron_left"
+			src_path="images/icons/hmi/chevron_left.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/chevron_right.svg"
+			dest="images/icons/hmi/chevron_right.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_chevron_right"
+			src_path="images/icons/hmi/chevron_right.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/chevron_down.svg"
+			dest="images/icons/hmi/chevron_down.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_chevron_down"
+			src_path="images/icons/hmi/chevron_down.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/refresh.svg"
+			dest="images/icons/hmi/refresh.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_refresh"
+			src_path="images/icons/hmi/refresh.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/check.svg"
+			dest="images/icons/hmi/check.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_check"
+			src_path="images/icons/hmi/check.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/plus.svg"
+			dest="images/icons/hmi/plus.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_plus"
+			src_path="images/icons/hmi/plus.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/trash.svg"
+			dest="images/icons/hmi/trash.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_trash"
+			src_path="images/icons/hmi/trash.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/settings.svg"
+			dest="images/icons/hmi/settings.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_settings"
+			src_path="images/icons/hmi/settings.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/menu.svg"
+			dest="images/icons/hmi/menu.png"
+			width="#hmi_icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_menu"
+			src_path="images/icons/hmi/menu.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/backspace.svg"
+			dest="images/icons/hmi/backspace.png"
+			width="#hmi_icon_size_key"
+			color_format="argb8888"
+		/>
+		<data
+			name="hmi_icon_backspace"
+			src_path="images/icons/hmi/backspace.png"
+			color_format="argb8888"
+		/>
 	</images>
 
 	<!-- Reusable styles. Light/dark variants are swapped at runtime with
@@ -900,6 +1025,12 @@
 			border_width="0"
 			radius="0"
 			pad_all="{hmi_pad}"
+		/>
+		<!-- Icons are black images, so they need a color -->
+		<style
+			name="hmi_style_icon"
+			image_recolor="{hmi_color_text}"
+			image_recolor_opa="100%"
 		/>
 		<!-- Invisible helper box, only for layout -->
 		<style
