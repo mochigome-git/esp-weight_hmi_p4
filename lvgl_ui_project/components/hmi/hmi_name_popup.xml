@@ -12,19 +12,6 @@
 				<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 1}" selector="cursor|focused" />
 				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 			</text_input>
-			<!-- Keyboard: Latin, hiragana or katakana -->
-			<button name="kb_abc_btn" text="ABC" font="hmi_font_18" width="110" height="44" align="bottom_mid" x="-118" style_bg_color="{subject_hmi_kana == 0 ? color_accent : hmi_color_panel_alt}">
-				<set_subject_event subject="subject_hmi_kana" value="0" trigger="clicked" />
-				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
-			</button>
-			<button name="kb_hiragana_btn" text="かな" font="hmi_font_18" width="110" height="44" align="bottom_mid" x="0" style_bg_color="{subject_hmi_kana == 1 ? color_accent : hmi_color_panel_alt}">
-				<set_subject_event subject="subject_hmi_kana" value="1" trigger="clicked" />
-				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
-			</button>
-			<button name="kb_katakana_btn" text="カナ" font="hmi_font_18" width="110" height="44" align="bottom_mid" x="118" style_bg_color="{subject_hmi_kana == 2 ? color_accent : hmi_color_panel_alt}">
-				<set_subject_event subject="subject_hmi_kana" value="2" trigger="clicked" />
-				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
-			</button>
 			<button text="Cancel" text_tag="edit_cancel" font="hmi_font_14" bg_color="{hmi_color_panel_alt}" width="140" height="44" align="bottom_left">
 				<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="clicked" />
 				<event_cb callback="hmi_model_edit_on_name_cancel" trigger="clicked" />
@@ -34,23 +21,11 @@
 				<event_cb callback="hmi_model_edit_on_name_save" trigger="clicked" />
 			</button>
 		</lv_obj>
-		<keyboard name="model_name_keyboard" height="360" align="bottom_mid" textarea="model_name_ta" hidden="{subject_hmi_field != 1 OR subject_hmi_kana != 0}" style_text_font="hmi_font_16">
+		<hmi_keyboard name="model_name_keyboard" textarea="model_name_ta" japanese="true" hidden="{subject_hmi_field != 1}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_model_edit_on_name_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_model_edit_on_name_cancel" trigger="cancel" />
-		</keyboard>
-		<hmi_hiragana_keyboard name="model_name_hiragana_keyboard" hidden="{subject_hmi_field != 1 OR subject_hmi_kana != 1}">
-			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
-			<event_cb callback="hmi_model_edit_on_name_save" trigger="ready" />
-			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
-			<event_cb callback="hmi_model_edit_on_name_cancel" trigger="cancel" />
-		</hmi_hiragana_keyboard>
-		<hmi_katakana_keyboard name="model_name_katakana_keyboard" hidden="{subject_hmi_field != 1 OR subject_hmi_kana != 2}">
-			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
-			<event_cb callback="hmi_model_edit_on_name_save" trigger="ready" />
-			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
-			<event_cb callback="hmi_model_edit_on_name_cancel" trigger="cancel" />
-		</hmi_katakana_keyboard>
+		</hmi_keyboard>
 	</view>
 </component>

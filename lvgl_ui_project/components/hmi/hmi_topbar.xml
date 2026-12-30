@@ -21,7 +21,7 @@
 		scrollable="false"
 	>
 		<lv_label
-			name="title"
+			name="title_lbl"
 			text="{title}"
 			translation_tag="{title_tag}"
 			align="center"

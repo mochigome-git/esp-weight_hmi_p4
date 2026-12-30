@@ -54,12 +54,12 @@ lv_obj_t * hmi_edit_field_create(lv_obj_t * parent, const char * title, const ch
         lv_obj_set_align(lv_label_0, LV_ALIGN_TOP_LEFT);
         lv_obj_add_style(lv_label_0, &hmi_style_caption, 0);
 
-        lv_obj_t * value = lv_label_create(lv_obj_0);
-        lv_obj_set_name(value, "value");
-        lv_label_set_text(value, value);
-        lv_obj_set_align(value, LV_ALIGN_BOTTOM_LEFT);
-        lv_obj_set_style_text_color(value, COLOR_DARK_TEXT, 0);
-        lv_obj_set_style_text_font(value, hmi_font_32, 0);
+        lv_obj_t * value_lbl = lv_label_create(lv_obj_0);
+        lv_obj_set_name(value_lbl, "value_lbl");
+        lv_label_set_text(value_lbl, value);
+        lv_obj_set_align(value_lbl, LV_ALIGN_BOTTOM_LEFT);
+        lv_obj_set_style_text_color(value_lbl, COLOR_DARK_TEXT, 0);
+        lv_obj_set_style_text_font(value_lbl, hmi_font_32, 0);
 
         the_root = lv_obj_0;
     }

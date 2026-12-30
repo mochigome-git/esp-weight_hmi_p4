@@ -21,7 +21,7 @@
 			<style name="hmi_style_caption" />
 		</lv_label>
 		<lv_label
-			name="value"
+			name="value_lbl"
 			text="{value}"
 			align="bottom_left"
 			style_text_color="{color_dark_text}"

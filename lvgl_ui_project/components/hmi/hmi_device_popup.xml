@@ -4,7 +4,7 @@
 		<preview name="default" width="1280" height="800" style_bg_color="0x1A1A1A" />
 	</previews>
 	<view extends="hmi_overlay">
-		<lv_obj width="700" height="390" align="top_mid" y="28" style_pad_all="{hmi_pad}" scrollable="false">
+		<lv_obj width="700" height="350" align="top_mid" y="20" style_pad_all="{hmi_pad}" scrollable="false">
 			<style name="hmi_style_card" />
 			<lv_label text="Device ID" translation_tag="settings_device" align="top_left" style_text_font="hmi_font_18" style_text_color="{color_dark_text}" />
 			<lv_label text="Device name" translation_tag="ui_device_name" align="top_left" x="0" y="34">
@@ -42,23 +42,23 @@
 				<event_cb callback="hmi_settings_on_device_save" trigger="clicked" />
 			</button>
 		</lv_obj>
-		<keyboard name="device_name_keyboard" height="330" align="bottom_mid" textarea="device_name_ta" hidden="{subject_hmi_field != 1}" style_text_font="hmi_font_16">
+		<hmi_keyboard name="device_name_keyboard" textarea="device_name_ta" japanese="true" hidden="{subject_hmi_field != 1}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_settings_on_device_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_settings_on_device_cancel" trigger="cancel" />
-		</keyboard>
-		<keyboard name="device_id_keyboard" height="330" align="bottom_mid" textarea="device_id_ta" hidden="{subject_hmi_field != 2}" style_text_font="hmi_font_16">
+		</hmi_keyboard>
+		<hmi_keyboard name="device_id_keyboard" textarea="device_id_ta" hidden="{subject_hmi_field != 2}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_settings_on_device_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_settings_on_device_cancel" trigger="cancel" />
-		</keyboard>
-		<keyboard name="machine_id_keyboard" height="330" align="bottom_mid" textarea="machine_id_ta" hidden="{subject_hmi_field != 3}" style_text_font="hmi_font_16">
+		</hmi_keyboard>
+		<hmi_keyboard name="machine_id_keyboard" textarea="machine_id_ta" hidden="{subject_hmi_field != 3}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_settings_on_device_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_settings_on_device_cancel" trigger="cancel" />
-		</keyboard>
+		</hmi_keyboard>
 	</view>
 </component>

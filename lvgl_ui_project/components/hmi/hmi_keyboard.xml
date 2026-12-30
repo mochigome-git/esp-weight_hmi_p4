@@ -1,0 +1,119 @@
+<!-- The keyboard of every screen and popup. Change it here and it changes everywhere.
+     japanese="true" adds buttons for the two Japanese keyboards (12-key and QWERTY).
+     Leave it out for boxes that only take English, such as IDs, passwords and IP addresses.
+     It sends "ready" (OK key) and "cancel" (keyboard key).
+     LVGL has no Japanese keyboard, so C code does that typing: build with Ctrl+B to type in the preview. -->
+<component>
+	<previews>
+		<preview name="default" width="1280" height="420" style_bg_color="0x1A1A1A" />
+	</previews>
+	<api>
+		<prop name="textarea" type="lv_obj" default="NULL" help="Input box to type into" />
+		<prop name="mode" type="enum:lv_keyboard_mode" default="text_lower" help="First layout of the English keyboard: text_lower, text_upper, special or number" />
+		<prop name="japanese" type="bool" default="false" help="Also offer the Japanese keyboards" />
+	</api>
+	<view
+		extends="lv_obj"
+		width="100%"
+		height="content"
+		align="bottom_mid"
+		scrollable="false"
+	>
+		<style name="hmi_style_clear" />
+		<!-- English only -->
+		<keyboard name="english_keyboard" height="360" align="top_mid" textarea="{textarea}" mode="{mode}" event_bubble="true" hidden="{japanese}" style_text_font="hmi_font_16" />
+
+		<!-- English and Japanese -->
+		<lv_obj width="100%" height="content" event_bubble="true" flex_flow="column" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="{hmi_pad_s}" scrollable="false" hidden="{!japanese}">
+			<style name="hmi_style_clear" />
+			<lv_obj width="content" height="content" flex_flow="row" style_pad_column="{hmi_pad_s}" scrollable="false">
+				<style name="hmi_style_clear" />
+				<button name="layout_abc_btn" text="ABC" font="hmi_font_18" width="120" height="44" style_bg_color="{subject_hmi_layout == 0 ? color_accent : hmi_color_panel_alt}">
+					<set_subject_event subject="subject_hmi_layout" value="0" trigger="clicked" />
+				</button>
+				<button name="layout_12key_btn" text="12キー" font="hmi_font_18" width="120" height="44" style_bg_color="{subject_hmi_layout == 1 ? color_accent : hmi_color_panel_alt}">
+					<set_subject_event subject="subject_hmi_layout" value="1" trigger="clicked" />
+				</button>
+				<button name="layout_qwerty_btn" text="QWERTY" font="hmi_font_18" width="120" height="44" style_bg_color="{subject_hmi_layout == 2 ? color_accent : hmi_color_panel_alt}">
+					<set_subject_event subject="subject_hmi_layout" value="2" trigger="clicked" />
+				</button>
+				<!-- Hiragana or katakana -->
+				<button name="kana_hira_btn" text="かな" font="hmi_font_18" width="90" height="44" style_bg_color="{subject_hmi_katakana == 0 ? color_accent : hmi_color_panel_alt}" hidden="{subject_hmi_layout == 0}">
+					<set_subject_event subject="subject_hmi_katakana" value="0" trigger="clicked" />
+				</button>
+				<button name="kana_kata_btn" text="カナ" font="hmi_font_18" width="90" height="44" style_bg_color="{subject_hmi_katakana == 1 ? color_accent : hmi_color_panel_alt}" hidden="{subject_hmi_layout == 0}">
+					<set_subject_event subject="subject_hmi_katakana" value="1" trigger="clicked" />
+				</button>
+			</lv_obj>
+			<keyboard name="abc_keyboard" height="360" textarea="{textarea}" mode="{mode}" event_bubble="true" hidden="{subject_hmi_layout != 0}" style_text_font="hmi_font_16" />
+			<lv_buttonmatrix
+				name="hira_12key"
+				width="760"
+				height="360"
+				event_bubble="true"
+				hidden="{subject_hmi_layout != 1 OR subject_hmi_katakana != 0}"
+				map="'&#xF11C;' 'あ' 'か' 'さ' '&#xF55A;' '&#10;' '&#xF053;' 'た' 'な' 'は' '&#xF054;' '&#10;' '123' 'ま' 'や' 'ら' '空白' '&#10;' 'ー' '小゛゜' 'わ' '、。？！' '&#xF00C;'"
+				ctrl_map="width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked"
+				style_text_font="hmi_font_28"
+				style_pad_gap="{space_sm}"
+			>
+				<style name="style_panel_dark" />
+				<style name="hmi_style_key" selector="items" />
+				<style name="hmi_style_key_control" selector="items|checked" />
+				<style name="hmi_style_key_pressed" selector="items|pressed" />
+				<event_cb callback="hmi_kana_on_key" trigger="all" />
+			</lv_buttonmatrix>
+			<lv_buttonmatrix
+				name="kata_12key"
+				width="760"
+				height="360"
+				event_bubble="true"
+				hidden="{subject_hmi_layout != 1 OR subject_hmi_katakana != 1}"
+				map="'&#xF11C;' 'ア' 'カ' 'サ' '&#xF55A;' '&#10;' '&#xF053;' 'タ' 'ナ' 'ハ' '&#xF054;' '&#10;' '123' 'マ' 'ヤ' 'ラ' '空白' '&#10;' 'ー' '小゛゜' 'ワ' '、。？！' '&#xF00C;'"
+				ctrl_map="width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked width_1|checked width_1 width_1 width_1 width_1|checked"
+				style_text_font="hmi_font_28"
+				style_pad_gap="{space_sm}"
+			>
+				<style name="style_panel_dark" />
+				<style name="hmi_style_key" selector="items" />
+				<style name="hmi_style_key_control" selector="items|checked" />
+				<style name="hmi_style_key_pressed" selector="items|pressed" />
+				<event_cb callback="hmi_kana_on_key" trigger="all" />
+			</lv_buttonmatrix>
+			<lv_buttonmatrix
+				name="hira_qwerty"
+				width="100%"
+				height="360"
+				event_bubble="true"
+				hidden="{subject_hmi_layout != 2 OR subject_hmi_katakana != 0}"
+				map="'q' 'w' 'e' 'r' 't' 'y' 'u' 'i' 'o' 'p' '&#10;' 'a' 's' 'd' 'f' 'g' 'h' 'j' 'k' 'l' 'ー' '&#10;' '&#xF11C;' 'z' 'x' 'c' 'v' 'b' 'n' 'm' '&#xF55A;' '&#10;' '123' '&#xF053;' '、' '空白' '。' '&#xF054;' '&#xF00C;'"
+				ctrl_map="width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_3|checked width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_3|checked width_3|checked width_2|checked width_2 width_6 width_2 width_2|checked width_3|checked"
+				style_text_font="hmi_font_28"
+				style_pad_gap="{space_sm}"
+			>
+				<style name="style_panel_dark" />
+				<style name="hmi_style_key" selector="items" />
+				<style name="hmi_style_key_control" selector="items|checked" />
+				<style name="hmi_style_key_pressed" selector="items|pressed" />
+				<event_cb callback="hmi_romaji_on_key" trigger="all" user_data="hiragana" />
+			</lv_buttonmatrix>
+			<lv_buttonmatrix
+				name="kata_qwerty"
+				width="100%"
+				height="360"
+				event_bubble="true"
+				hidden="{subject_hmi_layout != 2 OR subject_hmi_katakana != 1}"
+				map="'q' 'w' 'e' 'r' 't' 'y' 'u' 'i' 'o' 'p' '&#10;' 'a' 's' 'd' 'f' 'g' 'h' 'j' 'k' 'l' 'ー' '&#10;' '&#xF11C;' 'z' 'x' 'c' 'v' 'b' 'n' 'm' '&#xF55A;' '&#10;' '123' '&#xF053;' '、' '空白' '。' '&#xF054;' '&#xF00C;'"
+				ctrl_map="width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_3|checked width_2 width_2 width_2 width_2 width_2 width_2 width_2 width_3|checked width_3|checked width_2|checked width_2 width_6 width_2 width_2|checked width_3|checked"
+				style_text_font="hmi_font_28"
+				style_pad_gap="{space_sm}"
+			>
+				<style name="style_panel_dark" />
+				<style name="hmi_style_key" selector="items" />
+				<style name="hmi_style_key_control" selector="items|checked" />
+				<style name="hmi_style_key_pressed" selector="items|pressed" />
+				<event_cb callback="hmi_romaji_on_key" trigger="all" user_data="katakana" />
+			</lv_buttonmatrix>
+		</lv_obj>
+	</view>
+</component>
