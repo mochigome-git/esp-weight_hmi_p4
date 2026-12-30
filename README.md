@@ -74,6 +74,20 @@ First boot: device has no WiFi creds, settings screen lets operator pick SSID
 and type password. MQTT creds and CA cert can also be entered via settings, or
 preconfigured by editing the NVS image before flashing.
 
+## Firmware version
+
+The version on the settings screen comes from the git tag, so you set it on
+GitHub:
+
+1. On GitHub: **Releases > Draft a new release**, create a tag such as `v1.0.5`
+   on `main`, and publish.
+2. On the build PC: `git pull --tags`, then build and flash as usual.
+
+The screen then shows `v1.0.5`. A build made from commits after the tag shows
+for example `v1.0.5-3-gabc1234` (3 commits later), so it can't be mistaken for
+the release. Tags must start with `v` and a digit. The `VERSION` file is only
+used when there is no such tag or no git (for example a ZIP download).
+
 ## Settings entered via HMI
 
 - WiFi: SSID + password (scan picker + on-screen keyboard)
