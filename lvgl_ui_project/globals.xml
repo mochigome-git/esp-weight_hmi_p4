@@ -186,7 +186,9 @@
 		/>
 
 		<!-- ===== Weighing HMI ===== Same fonts as the firmware (Montserrat Medium).
-		     The *_symbols fonts hold the LV_SYMBOL_* icons. -->
+		     The *_symbols fonts hold the LV_SYMBOL_* icons.
+		     The *_jp fonts hold the Japanese characters: all kana, but only the kanji used in
+		     translations.xml, to save flash. Add a new kanji to `symbols` of all five *_jp fonts. -->
 		<bin
 			name="hmi_font_14_symbols"
 			size="14"
@@ -196,13 +198,23 @@
 			as_file="false"
 		/>
 		<bin
+			name="hmi_font_14_jp"
+			size="14"
+			src_path="fonts/NotoSansJP-Medium.ttf"
+			bpp="4"
+			range="0x3000-0x3002"
+			symbols="、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			lv_fallback="hmi_font_14_symbols_data"
+			as_file="false"
+		/>
+		<bin
 			name="hmi_font_14"
 			size="14"
 			src_path="fonts/Montserrat-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•"
-			lv_fallback="hmi_font_14_symbols_data"
+			lv_fallback="hmi_font_14_jp_data"
 			as_file="false"
 		/>
 		<bin
@@ -214,13 +226,23 @@
 			as_file="false"
 		/>
 		<bin
+			name="hmi_font_16_jp"
+			size="16"
+			src_path="fonts/NotoSansJP-Medium.ttf"
+			bpp="4"
+			range="0x3000-0x3002"
+			symbols="、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			lv_fallback="hmi_font_16_symbols_data"
+			as_file="false"
+		/>
+		<bin
 			name="hmi_font_16"
 			size="16"
 			src_path="fonts/Montserrat-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•"
-			lv_fallback="hmi_font_16_symbols_data"
+			lv_fallback="hmi_font_16_jp_data"
 			as_file="false"
 		/>
 		<bin
@@ -232,13 +254,32 @@
 			as_file="false"
 		/>
 		<bin
+			name="hmi_font_18_jp"
+			size="18"
+			src_path="fonts/NotoSansJP-Medium.ttf"
+			bpp="4"
+			range="0x3000-0x3002"
+			symbols="、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			lv_fallback="hmi_font_18_symbols_data"
+			as_file="false"
+		/>
+		<bin
 			name="hmi_font_18"
 			size="18"
 			src_path="fonts/Montserrat-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•"
-			lv_fallback="hmi_font_18_symbols_data"
+			lv_fallback="hmi_font_18_jp_data"
+			as_file="false"
+		/>
+		<bin
+			name="hmi_font_28_jp"
+			size="28"
+			src_path="fonts/NotoSansJP-Medium.ttf"
+			bpp="4"
+			range="0x3000-0x3002"
+			symbols="、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
 			as_file="false"
 		/>
 		<bin
@@ -248,6 +289,7 @@
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•"
+			lv_fallback="hmi_font_28_jp_data"
 			as_file="false"
 		/>
 		<bin
@@ -259,13 +301,23 @@
 			as_file="false"
 		/>
 		<bin
+			name="hmi_font_32_jp"
+			size="32"
+			src_path="fonts/NotoSansJP-Medium.ttf"
+			bpp="4"
+			range="0x3000-0x3002"
+			symbols="、。「」ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをんゔゕゖァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶヷヸヹヺ・ー一上下中以位例保信値停入再切削前力加動単去合名回在報失始存安定小待性情戻択接敗数断新日未本格桁標機止求消済測満準点現略確称組続編織自英袋要見規覧解言計設認語読超軽込追送過違選重量閉開限除集音！（）：？"
+			lv_fallback="hmi_font_32_symbols_data"
+			as_file="false"
+		/>
+		<bin
 			name="hmi_font_32"
 			size="32"
 			src_path="fonts/Montserrat-Medium.ttf"
 			bpp="4"
 			range="0x20-0x7F"
 			symbols="°•"
-			lv_fallback="hmi_font_32_symbols_data"
+			lv_fallback="hmi_font_32_jp_data"
 			as_file="false"
 		/>
 		<!-- Big weight number: digits and + , - . / only, to save flash -->

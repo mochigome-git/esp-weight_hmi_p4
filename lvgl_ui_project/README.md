@@ -13,9 +13,11 @@ The firmware's screens, for editing in the LVGL Pro Editor. Open `screens/hmi_ma
 
 - Shared parts are in `components/hmi/`. Colors, fonts and spacing are the `hmi_*` items in `globals.xml`.
 - Icons are the Lucide images `hmi_icon_*` in `globals.xml` (20 px, 32 px on the number pad). Use them with `<hmi_icon icon="hmi_icon_wifi" color="..." />` or `<hmi_icon_button>`. To add one, copy a `<convert>` + `<data>` pair there.
+- English and Japanese texts are in `translations.xml` (`en`, `jp`). Switch the language in the Editor's preview. The Japanese button on the settings screen only works on the device, after its callback is written in C.
+- New kanji must be added to `symbols` of the five `hmi_font_*_jp` fonts in `globals.xml`. All kana are already there.
 - The texts and numbers are sample data. The firmware sets the real ones.
 - Keep the `name="..."` and `<event_cb>` items: the firmware code needs them to connect to the screen.
-- Not converted: the popups (lot confirm, WiFi IP, device, tenant, audio, name keyboard), the loading overlay, and the Japanese texts.
+- Not converted: the popups (lot confirm, WiFi IP, device, tenant, audio, name keyboard), the loading overlay, and the placeholder texts in the input boxes (LVGL cannot translate those from XML).
 - The firmware does not use this folder yet. Exporting C does not change the device until it is connected to `weight_ui`.
 
 ---

@@ -3,33 +3,33 @@
 <screen>
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
-		<hmi_topbar name="topbar" title="New Model" />
+		<hmi_topbar name="topbar" title="New Model" title_tag="edit_title_new" />
 
 		<!-- Left: fields -->
 		<lv_obj width="560" height="740" y="60" flex_flow="column" style_pad_row="{hmi_pad_s}" scrollable="false">
 			<style name="hmi_style_area" />
-			<hmi_edit_field name="name_field" title="model name" value="-" style_bg_color="{hmi_color_high_dark}">
+			<hmi_edit_field name="name_field" title="model name" title_tag="edit_field_name" value="-" style_bg_color="{hmi_color_high_dark}">
 				<event_cb callback="hmi_model_edit_on_field_click" trigger="clicked" user_data="0" />
 			</hmi_edit_field>
-			<hmi_edit_field name="lower_field" title="lower limit" value="0">
+			<hmi_edit_field name="lower_field" title="lower limit" title_tag="edit_field_lower" value="0">
 				<event_cb callback="hmi_model_edit_on_field_click" trigger="clicked" user_data="1" />
 			</hmi_edit_field>
-			<hmi_edit_field name="standard_field" title="standard" value="0">
+			<hmi_edit_field name="standard_field" title="standard" title_tag="edit_field_std" value="0">
 				<event_cb callback="hmi_model_edit_on_field_click" trigger="clicked" user_data="2" />
 			</hmi_edit_field>
-			<hmi_edit_field name="upper_field" title="upper limit" value="0">
+			<hmi_edit_field name="upper_field" title="upper limit" title_tag="edit_field_upper" value="0">
 				<event_cb callback="hmi_model_edit_on_field_click" trigger="clicked" user_data="3" />
 			</hmi_edit_field>
 			<lv_obj width="100%" height="28" flex_flow="row" style_flex_main_place="start" style_flex_cross_place="center" style_flex_track_place="center" style_pad_column="4" clickable="false" scrollable="false">
 				<style name="hmi_style_clear" />
 				<!-- Shown in green when the model is ready to save -->
 				<hmi_icon name="status_icon" icon="hmi_icon_check" color="{hmi_color_pass}" hidden="true" />
-				<lv_label name="status_lbl" text="name is empty" style_text_font="hmi_font_14" style_text_color="{hmi_color_high}" />
+				<lv_label name="status_lbl" text="name is empty" translation_tag="edit_status_name_empty" style_text_font="hmi_font_14" style_text_color="{hmi_color_high}" />
 			</lv_obj>
 		</lv_obj>
 
 		<!-- Only for an existing model. Set hidden="false" to see it in the preview. -->
-		<hmi_icon_button name="delete_btn" icon="hmi_icon_trash" text="delete model" font="hmi_font_18" color="{hmi_color_high_dark}" width="520" height="60" x="12" y="728" hidden="true">
+		<hmi_icon_button name="delete_btn" icon="hmi_icon_trash" text="delete model" text_tag="edit_delete_btn" font="hmi_font_18" color="{hmi_color_high_dark}" width="520" height="60" x="12" y="728" hidden="true">
 			<event_cb callback="hmi_model_edit_on_delete" trigger="clicked" />
 		</hmi_icon_button>
 
@@ -83,13 +83,13 @@
 				<hmi_icon icon="hmi_icon_backspace" align="center" />
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="B" />
 			</hmi_text_button>
-			<hmi_text_button text="cancel" font="hmi_font_18" color="{hmi_color_high_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
+			<hmi_text_button text="cancel" text_tag="edit_action_cancel" font="hmi_font_18" color="{hmi_color_high_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="0" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="X" />
 			</hmi_text_button>
-			<hmi_text_button text="clr" font="hmi_font_18" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
+			<hmi_text_button text="clr" text_tag="edit_action_clr" font="hmi_font_18" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="1" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="C" />
 			</hmi_text_button>
-			<hmi_text_button text="save" font="hmi_font_18" color="{hmi_color_pass_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
+			<hmi_text_button text="save" text_tag="edit_action_save" font="hmi_font_18" color="{hmi_color_pass_dark}" style_grid_cell_x_align="stretch" style_grid_cell_column_pos="2" style_grid_cell_y_align="stretch" style_grid_cell_row_pos="4">
 				<event_cb callback="hmi_model_edit_on_numpad_btn" trigger="clicked" user_data="S" />
 			</hmi_text_button>
 		</lv_obj>

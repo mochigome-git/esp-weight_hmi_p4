@@ -5,6 +5,7 @@
 	</previews>
 	<api>
 		<prop name="title" type="string" default="Title" help="Centered title" />
+		<prop name="title_tag" type="string" default="" help="Translation tag; replaces title when set" />
 	</api>
 	<view
 		extends="lv_obj"
@@ -22,6 +23,7 @@
 		<lv_label
 			name="title"
 			text="{title}"
+			translation_tag="{title_tag}"
 			align="center"
 			style_text_color="{hmi_color_text}"
 			style_text_font="hmi_font_28"

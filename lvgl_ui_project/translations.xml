@@ -1,27 +1,162 @@
-<!-- Describe translations for languages.
-     Use a tag with translation_tag="..." on a label-based widget and switch
-     languages via lv_translation_set_language("de") in code. 
-     Missing translations fall back to the tag itself.
-     NOTE: non-Latin glyphs (ñ, é…) only render if added to a font range or symbol in globals.xml. -->
+<!-- All texts in English and Japanese. Labels use translation_tag="..." to pick one.
+     In the preview, switch with the language selector. In C code: lv_translation_set_language("jp").
+     The HMI texts have only English and Japanese: in German or Spanish they show the tag.
+     The tags are the names in components/weight_ui/i18n/weight_i18n.h of the firmware.
+     A new kanji must also be added to `symbols` of the hmi_font_*_jp fonts in globals.xml. -->
 <translations languages="en de es jp">
-	<translation
-		tag="dark_theme"
-		en="Dark theme"
-		de="Dunkles Design"
-		es="Tema oscuro"
-	/>
-	<translation tag="buttons" en="Buttons" de="Tasten" es="Botones" />
-	<translation
-		tag="controls"
-		en="Controls"
-		de="Steuerelemente"
-		es="Controles"
-	/>
-	<translation
-		tag="text_inputs"
-		en="Text inputs"
-		de="Texteingaben"
-		es="Campos de texto"
-	/>
-	<translation tag="selection" en="Selection" de="Auswahl" es="Seleccion" />
+	<!-- Template demo screen: its fonts have no Japanese characters -->
+	<translation tag="dark_theme" en="Dark theme" de="Dunkles Design" es="Tema oscuro" jp="Dark theme" />
+	<translation tag="buttons" en="Buttons" de="Tasten" es="Botones" jp="Buttons" />
+	<translation tag="controls" en="Controls" de="Steuerelemente" es="Controles" jp="Controls" />
+	<translation tag="text_inputs" en="Text inputs" de="Texteingaben" es="Campos de texto" jp="Text inputs" />
+	<translation tag="selection" en="Selection" de="Auswahl" es="Seleccion" jp="Selection" />
+
+	<!-- main -->
+	<translation tag="main_status_idle" en="IDLE" jp="待機" />
+	<translation tag="main_status_idle_model" en="IDLE | model loaded" jp="待機 | モデル読込済" />
+	<translation tag="main_status_run" en="RUN" jp="計測中" />
+	<translation tag="main_status_weighing" en="RUN | weighing..." jp="計測中 | 安定待ち..." />
+	<translation tag="main_status_pass" en="PASS | STABLE" jp="合格 | 安定" />
+	<translation tag="main_status_high" en="HIGH | OVER LIMIT" jp="重量超過 | 上限オーバー" />
+	<translation tag="main_status_low" en="LOW | UNDER LIMIT" jp="軽量 | 下限未満" />
+	<translation tag="main_btn_ready" en="READY" jp="開始" />
+	<translation tag="main_btn_stop" en="STOP" jp="停止" />
+	<translation tag="main_btn_models" en="models" jp="モデル" />
+	<translation tag="main_btn_setup" en="setup" jp="設定" />
+	<translation tag="main_btn_dismiss" en="dismiss" jp="閉じる" />
+	<translation tag="main_select_model" en="select model" jp="モデルを選択" />
+	<translation tag="main_model_none" en="(no models)" jp="(モデルなし)" />
+	<translation tag="main_model_empty" en="(none - pick one)" jp="(未選択)" />
+	<translation tag="main_field_model" en="model" jp="モデル" />
+	<translation tag="main_field_upper" en="upper" jp="上限" />
+	<translation tag="main_field_std" en="standard" jp="標準" />
+	<translation tag="main_field_lower" en="lower" jp="下限" />
+	<translation tag="main_alert_high" en="Reading exceeds upper limit" jp="上限を超えています" />
+	<translation tag="main_alert_low" en="Reading below lower limit" jp="下限を下回っています" />
+	<translation tag="main_pass_count" en="PASS" jp="合格" />
+	<translation tag="main_btn_new_lot" en="NEW LOT" jp="新規ロット" />
+	<translation tag="main_lot_confirm" en="Start a new lot?" jp="新しいロットを開始しますか?" />
+	<translation tag="main_lot_confirm_btn" en="Start" jp="開始" />
+	<translation tag="main_lot_sent" en="New lot requested" jp="新規ロットを要求しました" />
+	<translation tag="main_lot_offline" en="Failed - MQTT not connected" jp="失敗 - MQTT未接続" />
+	<translation tag="main_lot_no_machine" en="Machine ID not set (Settings &gt; Device)" jp="マシンIDが未設定です (設定 &gt; デバイス)" />
+	<translation tag="main_lot_current" en="current lot" jp="現在のロット" />
+	<translation tag="main_lot_none" en="no active lot" jp="ロットなし" />
+	<translation tag="main_lot_since_fmt" en="since %s" jp="%s 開始" />
+	<translation tag="main_lot_pending" en="requesting..." jp="要求中..." />
+	<translation tag="main_lot_ok_fmt" en="Lot #%ld started" jp="ロット #%ld を開始しました" />
+	<translation tag="main_lot_failed" en="New lot failed - try again" jp="ロット開始に失敗しました" />
+	<translation tag="main_lot_timeout" en="No reply - check connection" jp="確認できません - 接続を確認" />
+
+	<!-- models -->
+	<translation tag="models_title_fmt" en="Models (%u)" jp="モデル一覧 (%u)" />
+	<translation tag="models_col_name" en="name" jp="名前" />
+	<translation tag="models_col_lower" en="lower" jp="下限" />
+	<translation tag="models_col_standard" en="standard" jp="標準" />
+	<translation tag="models_col_upper" en="upper" jp="上限" />
+	<translation tag="models_empty" en="No models yet - tap + New model" jp="モデルがありません - 新規モデルを追加" />
+	<translation tag="models_new" en="New Model" jp="新規モデル" />
+
+	<!-- edit -->
+	<translation tag="edit_title_new" en="New Model" jp="新規モデル" />
+	<translation tag="edit_title_edit" en="Edit Model" jp="モデル編集" />
+	<translation tag="edit_field_name" en="model name" jp="モデル名" />
+	<translation tag="edit_field_lower" en="lower limit" jp="下限値" />
+	<translation tag="edit_field_std" en="standard" jp="標準値" />
+	<translation tag="edit_field_upper" en="upper limit" jp="上限値" />
+	<translation tag="edit_delete_btn" en="delete model" jp="モデルを削除" />
+	<translation tag="edit_status_name_empty" en="name is empty" jp="名前を入力してください" />
+	<translation tag="edit_status_lower" en="lower must be &lt;= standard" jp="下限 &lt;= 標準 にしてください" />
+	<translation tag="edit_status_upper" en="standard must be &lt;= upper" jp="標準 &lt;= 上限 にしてください" />
+	<translation tag="edit_status_all_zero" en="set lower / standard / upper" jp="下限・標準・上限を設定してください" />
+	<translation tag="edit_status_ready" en="ready to save" jp="保存できます" />
+	<translation tag="edit_name_title" en="Model name" jp="モデル名" />
+	<translation tag="edit_name_placeholder" en="e.g. 200g sachet" jp="例: 200g袋" />
+	<translation tag="edit_action_cancel" en="cancel" jp="戻る" />
+	<translation tag="edit_action_clr" en="clr" jp="消去" />
+	<translation tag="edit_action_save" en="save" jp="保存" />
+	<translation tag="edit_cancel" en="Cancel" jp="キャンセル" />
+	<translation tag="edit_save" en="Save" jp="保存" />
+
+	<!-- settings -->
+	<translation tag="settings_title" en="Settings" jp="設定" />
+	<translation tag="settings_back" en="back" jp="戻る" />
+	<translation tag="settings_wifi" en="WiFi" jp="WiFi" />
+	<translation tag="settings_mqtt" en="MQTT broker" jp="MQTTブローカー" />
+	<translation tag="settings_unit" en="Unit" jp="単位" />
+	<translation tag="settings_decimal" en="Decimal places" jp="小数点以下" />
+	<translation tag="settings_scale" en="Scale" jp="スケール" />
+	<translation tag="settings_stability" en="Stability" jp="安定性" />
+	<translation tag="settings_audio" en="Audio" jp="音量" />
+	<translation tag="settings_device" en="Device ID" jp="デバイスID" />
+	<translation tag="settings_tenant" en="Tenant" jp="組織" />
+	<translation tag="settings_about" en="About" jp="情報" />
+	<translation tag="settings_language" en="Language" jp="言語" />
+	<translation tag="settings_lang_en" en="English" jp="英語" />
+	<translation tag="settings_lang_ja" en="Japanese" jp="日本語" />
+	<translation tag="settings_dec_0" en="0 decimals" jp="小数点なし" />
+	<translation tag="settings_dec_1" en="1 decimal" jp="小数点1桁" />
+	<translation tag="settings_dec_2" en="2 decimals" jp="小数点2桁" />
+	<translation tag="settings_dec_3" en="3 decimals" jp="小数点3桁" />
+	<translation tag="settings_stab_3" en="3 samples" jp="3サンプル" />
+	<translation tag="settings_stab_5" en="5 samples" jp="5サンプル" />
+	<translation tag="settings_stab_7" en="7 samples" jp="7サンプル" />
+	<translation tag="settings_stab_10" en="10 samples" jp="10サンプル" />
+	<translation tag="settings_mute" en="Mute" jp="消音" />
+	<translation tag="settings_unmute" en="Unmute" jp="消音解除" />
+	<translation tag="settings_tenant_short" en="Short slug (e.g. gim)" jp="略称 (例: gim)" />
+	<translation tag="settings_tenant_uuid" en="Tenant UUID" jp="組織UUID" />
+	<translation tag="status_connected" en="connected" jp="接続済み" />
+	<translation tag="status_disconnected" en="disconnected" jp="未接続" />
+	<translation tag="status_not_configured" en="not configured" jp="未設定" />
+	<translation tag="status_not_set" en="(not set)" jp="(未設定)" />
+	<translation tag="status_muted" en="muted" jp="消音中" />
+	<translation tag="status_unmuted" en="unmuted" jp="消音解除" />
+
+	<!-- wifi -->
+	<translation tag="wifi_title" en="WiFi Setup" jp="WiFi設定" />
+	<translation tag="wifi_scan" en="rescan" jp="再スキャン" />
+	<translation tag="wifi_scanning" en="Scanning..." jp="スキャン中..." />
+	<translation tag="wifi_no_networks" en="No networks found" jp="ネットワークが見つかりません" />
+	<translation tag="wifi_select_network" en="Select a network to enter password" jp="ネットワークを選択してください" />
+	<translation tag="wifi_password_for" en="Password for" jp="パスワード" />
+	<translation tag="wifi_connect" en="Connect" jp="接続" />
+	<translation tag="wifi_no_password" en="(no password)" jp="(パスワードなし)" />
+	<translation tag="wifi_current" en="Current network" jp="現在のネットワーク" />
+	<translation tag="wifi_not_connected" en="Not connected" jp="未接続" />
+	<translation tag="wifi_connecting" en="Connecting..." jp="接続中..." />
+	<translation tag="wifi_disconnect" en="Disconnect" jp="切断" />
+	<translation tag="wifi_reconnect" en="Reconnect" jp="再接続" />
+	<translation tag="wifi_disconnect_confirm" en="Disconnect WiFi? Readings will not be sent until you reconnect." jp="WiFiを切断しますか? 再接続するまでデータは送信されません。" />
+	<translation tag="wifi_disconnected_manual" en="Disconnected (auto-reconnect off)" jp="切断中 (自動再接続オフ)" />
+	<translation tag="wifi_join_failed" en="Could not join" jp="接続できません" />
+	<translation tag="wifi_wrong_password" en="wrong password" jp="パスワードが違います" />
+	<translation tag="wifi_ap_not_found" en="network not found" jp="ネットワークが見つかりません" />
+	<translation tag="wifi_join_error" en="connection failed" jp="接続失敗" />
+
+	<!-- mqtt -->
+	<translation tag="mqtt_title" en="MQTT Broker" jp="MQTT設定" />
+	<translation tag="mqtt_host" en="Broker host" jp="ブローカーホスト" />
+	<translation tag="mqtt_port" en="Port" jp="ポート" />
+	<translation tag="mqtt_port_tls" en="Port              TLS" jp="ポート              TLS" />
+	<translation tag="mqtt_user" en="Username" jp="ユーザー名" />
+	<translation tag="mqtt_pass" en="Password" jp="パスワード" />
+	<translation tag="mqtt_connect" en="Connect" jp="接続" />
+	<translation tag="mqtt_host_placeholder" en="broker.example.com" jp="broker.example.com" />
+	<translation tag="mqtt_user_placeholder" en="(optional)" jp="(optional)" />
+	<translation tag="mqtt_pass_placeholder" en="(optional)" jp="(optional)" />
+	<translation tag="mqtt_host_required" en="Host required!" jp="ホストを入力してください" />
+	<translation tag="mqtt_port_invalid" en="1-65535" jp="1-65535" />
+	<translation tag="mqtt_connecting" en="Connecting to MQTT broker..." jp="Connecting to MQTT broker..." />
+	<translation tag="mqtt_connect_failed" en="Connect failed - check broker settings" jp="接続失敗 - 設定を確認してください" />
+
+	<!-- Example values for the preview only. The firmware writes the real ones. -->
+	<translation tag="sample_pass_count" en="PASS  123" jp="合格  123" />
+	<translation tag="sample_lot_since" en="since 09:36" jp="09:36 開始" />
+	<translation tag="sample_models_title" en="Models (3)" jp="モデル一覧 (3)" />
+	<translation tag="sample_wifi_value" en="OfficeWiFi | connected" jp="OfficeWiFi | 接続済み" />
+	<translation tag="sample_mqtt_value" en="broker.example.com:8883 | connected" jp="broker.example.com:8883 | 接続済み" />
+	<translation tag="sample_stability_value" en="5 samples | +-0.5g" jp="5サンプル | +-0.5g" />
+	<translation tag="sample_audio_value" en="vol 70 | unmuted" jp="vol 70 | 消音解除" />
+	<translation tag="sample_alert" en="Reading exceeds upper limit (205.0)" jp="上限を超えています (205.0)" />
 </translations>
