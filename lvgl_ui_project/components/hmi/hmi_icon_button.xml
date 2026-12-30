@@ -6,6 +6,7 @@
 	<api>
 		<prop name="icon" type="image" default="hmi_icon_chevron_left" help="Icon image" />
 		<prop name="text" type="string" default="back" help="Button text" />
+		<prop name="text_tag" type="string" default="" help="Translation tag; replaces text when set" />
 		<prop name="font" type="font" default="hmi_font_14" help="Text font" />
 		<prop name="color" type="color" default="0x333333" help="Button color" />
 	</api>
@@ -28,6 +29,7 @@
 		<lv_label
 			name="label"
 			text="{text}"
+			translation_tag="{text_tag}"
 			style_text_color="{hmi_color_text}"
 			style_text_font="{font}"
 		/>

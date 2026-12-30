@@ -2,11 +2,11 @@
 <screen>
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
-		<hmi_topbar title="MQTT Broker">
-			<hmi_icon_button width="120" align="left_mid">
+		<hmi_topbar title="MQTT Broker" title_tag="mqtt_title">
+			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
 				<event_cb callback="hmi_mqtt_on_back" trigger="clicked" />
 			</hmi_icon_button>
-			<hmi_icon_button icon="hmi_icon_check" text="Connect" color="{hmi_color_accent}" width="160" align="right_mid">
+			<hmi_icon_button icon="hmi_icon_check" text="Connect" text_tag="mqtt_connect" color="{hmi_color_accent}" width="160" align="right_mid">
 				<event_cb callback="hmi_mqtt_on_connect" trigger="clicked" />
 			</hmi_icon_button>
 		</hmi_topbar>
@@ -14,14 +14,14 @@
 		<!-- Left: form -->
 		<lv_obj width="560" height="740" y="60" flex_flow="column" style_pad_row="10" scrollable="false">
 			<style name="hmi_style_area" />
-			<lv_label text="Broker host">
+			<lv_label text="Broker host" translation_tag="mqtt_host">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<hmi_input name="host_ta" text="broker.example.com" placeholder_text="broker.example.com">
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="focused" />
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="clicked" />
 			</hmi_input>
-			<lv_label text="Port              TLS">
+			<lv_label text="Port              TLS" translation_tag="mqtt_port_tls">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<lv_obj width="100%" height="60" scrollable="false">
@@ -35,14 +35,14 @@
 					<event_cb callback="hmi_mqtt_on_tls_changed" trigger="value_changed" />
 				</lv_switch>
 			</lv_obj>
-			<lv_label text="Username">
+			<lv_label text="Username" translation_tag="mqtt_user">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<hmi_input name="user_ta" text="user" placeholder_text="(optional)">
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="focused" />
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="clicked" />
 			</hmi_input>
-			<lv_label text="Password">
+			<lv_label text="Password" translation_tag="mqtt_pass">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<hmi_input name="pass_ta" password_mode="true" text="password" placeholder_text="(optional)">

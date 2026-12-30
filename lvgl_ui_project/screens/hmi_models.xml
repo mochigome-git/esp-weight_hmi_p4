@@ -2,11 +2,11 @@
 <screen>
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
-		<hmi_topbar title="Models (3)">
-			<hmi_icon_button width="120" align="left_mid">
+		<hmi_topbar title="Models (3)" title_tag="sample_models_title">
+			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
 				<event_cb callback="hmi_models_on_back" trigger="clicked" />
 			</hmi_icon_button>
-			<hmi_icon_button icon="hmi_icon_plus" text="New Model" color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
+			<hmi_icon_button icon="hmi_icon_plus" text="New Model" text_tag="models_new" color="{hmi_color_pass_dark}" width="180" height="40" align="right_mid">
 				<event_cb callback="hmi_models_on_new" trigger="clicked" />
 			</hmi_icon_button>
 		</hmi_topbar>
@@ -15,10 +15,10 @@
 			<style name="hmi_style_area" />
 			<lv_obj width="100%" height="28" style_pad_hor="14" style_pad_ver="4" style_text_font="hmi_font_14" style_text_color="{hmi_color_text_dim}" scrollable="false">
 				<style name="hmi_style_clear" />
-				<lv_label text="name" align="left_mid" x="0" />
-				<lv_label text="lower" align="left_mid" x="500" />
-				<lv_label text="standard" align="left_mid" x="700" />
-				<lv_label text="upper" align="left_mid" x="900" />
+				<lv_label text="name" translation_tag="models_col_name" align="left_mid" x="0" />
+				<lv_label text="lower" translation_tag="models_col_lower" align="left_mid" x="500" />
+				<lv_label text="standard" translation_tag="models_col_standard" align="left_mid" x="700" />
+				<lv_label text="upper" translation_tag="models_col_upper" align="left_mid" x="900" />
 			</lv_obj>
 			<hmi_model_row model="200g sachet" lower="195.0" standard="200.0" upper="205.0">
 				<event_cb callback="hmi_models_on_row_click" trigger="clicked" user_data="0" />

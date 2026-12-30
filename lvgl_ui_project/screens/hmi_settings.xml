@@ -2,8 +2,8 @@
 <screen>
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
-		<hmi_topbar title="Settings">
-			<hmi_icon_button width="120" align="left_mid">
+		<hmi_topbar title="Settings" title_tag="settings_title">
+			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
 				<event_cb callback="hmi_settings_on_back" trigger="clicked" />
 			</hmi_icon_button>
 			<lv_label name="version_lbl" text="v1.0.4" align="right_mid">
@@ -22,32 +22,32 @@
 			scrollable="false"
 		>
 			<style name="hmi_style_area" />
-			<hmi_setting_card name="wifi_card" title="WiFi" value="OfficeWiFi | connected" style_grid_cell_column_pos="0" style_grid_cell_row_pos="0">
+			<hmi_setting_card name="wifi_card" title="WiFi" title_tag="settings_wifi" value="OfficeWiFi | connected" value_tag="sample_wifi_value" style_grid_cell_column_pos="0" style_grid_cell_row_pos="0">
 				<event_cb callback="hmi_settings_on_wifi_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="mqtt_card" title="MQTT broker" value="broker.example.com:8883 | connected" style_grid_cell_column_pos="1" style_grid_cell_row_pos="0">
+			<hmi_setting_card name="mqtt_card" title="MQTT broker" title_tag="settings_mqtt" value="broker.example.com:8883 | connected" value_tag="sample_mqtt_value" style_grid_cell_column_pos="1" style_grid_cell_row_pos="0">
 				<event_cb callback="hmi_settings_on_mqtt_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="unit_card" title="Unit" value="g" style_grid_cell_column_pos="0" style_grid_cell_row_pos="1">
+			<hmi_setting_card name="unit_card" title="Unit" title_tag="settings_unit" value="g" style_grid_cell_column_pos="0" style_grid_cell_row_pos="1">
 				<event_cb callback="hmi_settings_on_unit_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="decimal_card" title="Decimal places" value="1 decimal" style_grid_cell_column_pos="1" style_grid_cell_row_pos="1">
+			<hmi_setting_card name="decimal_card" title="Decimal places" title_tag="settings_decimal" value="1 decimal" value_tag="settings_dec_1" style_grid_cell_column_pos="1" style_grid_cell_row_pos="1">
 				<event_cb callback="hmi_settings_on_decimal_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="scale_card" title="Scale" value="baud 9600 | zero 5.0" read_only="true" style_grid_cell_column_pos="0" style_grid_cell_row_pos="2" />
-			<hmi_setting_card name="stability_card" title="Stability" value="5 samples | +-0.5g" style_grid_cell_column_pos="1" style_grid_cell_row_pos="2">
+			<hmi_setting_card name="scale_card" title="Scale" title_tag="settings_scale" value="baud 9600 | zero 5.0" read_only="true" style_grid_cell_column_pos="0" style_grid_cell_row_pos="2" />
+			<hmi_setting_card name="stability_card" title="Stability" title_tag="settings_stability" value="5 samples | +-0.5g" value_tag="sample_stability_value" style_grid_cell_column_pos="1" style_grid_cell_row_pos="2">
 				<event_cb callback="hmi_settings_on_stability_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="audio_card" title="Audio" value="vol 70 | unmuted" style_grid_cell_column_pos="0" style_grid_cell_row_pos="3">
+			<hmi_setting_card name="audio_card" title="Audio" title_tag="settings_audio" value="vol 70 | unmuted" value_tag="sample_audio_value" style_grid_cell_column_pos="0" style_grid_cell_row_pos="3">
 				<event_cb callback="hmi_settings_on_audio_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="device_card" title="Device ID" value="p4-scale-01 | D:00000000 | M:00000000" style_grid_cell_column_pos="1" style_grid_cell_row_pos="3">
+			<hmi_setting_card name="device_card" title="Device ID" title_tag="settings_device" value="p4-scale-01 | D:00000000 | M:00000000" style_grid_cell_column_pos="1" style_grid_cell_row_pos="3">
 				<event_cb callback="hmi_settings_on_device_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="tenant_card" title="Tenant" value="gim | tenant-uuid" style_grid_cell_column_pos="0" style_grid_cell_row_pos="4">
+			<hmi_setting_card name="tenant_card" title="Tenant" title_tag="settings_tenant" value="gim | tenant-uuid" style_grid_cell_column_pos="0" style_grid_cell_row_pos="4">
 				<event_cb callback="hmi_settings_on_tenant_card" trigger="clicked" />
 			</hmi_setting_card>
-			<hmi_setting_card name="about_card" title="About" value="heap 24000kB | up 02:05" read_only="true" style_grid_cell_column_pos="1" style_grid_cell_row_pos="4" />
+			<hmi_setting_card name="about_card" title="About" title_tag="settings_about" value="heap 24000kB | up 02:05" read_only="true" style_grid_cell_column_pos="1" style_grid_cell_row_pos="4" />
 
 			<!-- Language: the active one has the accent color -->
 			<lv_obj
@@ -61,15 +61,15 @@
 				scrollable="false"
 			>
 				<style name="hmi_style_card" />
-				<lv_label text="Language" align="top_left">
+				<lv_label text="Language" translation_tag="settings_language" align="top_left">
 					<style name="hmi_style_caption" />
 				</lv_label>
 				<lv_obj width="100%" height="48" align="bottom_left" flex_flow="row" style_pad_column="{hmi_pad_s}" scrollable="false">
 					<style name="hmi_style_clear" />
-					<hmi_text_button name="lang_en_btn" text="English" color="{hmi_color_accent}" width="200" height="48">
+					<hmi_text_button name="lang_en_btn" text="English" text_tag="settings_lang_en" color="{hmi_color_accent}" width="200" height="48">
 						<event_cb callback="hmi_settings_on_lang_en" trigger="clicked" />
 					</hmi_text_button>
-					<hmi_text_button name="lang_ja_btn" text="Japanese" width="200" height="48">
+					<hmi_text_button name="lang_ja_btn" text="Japanese" text_tag="settings_lang_ja" width="200" height="48">
 						<event_cb callback="hmi_settings_on_lang_ja" trigger="clicked" />
 					</hmi_text_button>
 				</lv_obj>

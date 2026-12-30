@@ -2,11 +2,11 @@
 <screen>
 	<view scrollable="false">
 		<style name="hmi_style_screen" />
-		<hmi_topbar title="WiFi Setup">
-			<hmi_icon_button width="120" align="left_mid">
+		<hmi_topbar title="WiFi Setup" title_tag="wifi_title">
+			<hmi_icon_button text_tag="settings_back" width="120" align="left_mid">
 				<event_cb callback="hmi_wifi_on_back" trigger="clicked" />
 			</hmi_icon_button>
-			<hmi_icon_button icon="hmi_icon_refresh" text="rescan" width="140" align="right_mid">
+			<hmi_icon_button icon="hmi_icon_refresh" text="rescan" text_tag="wifi_scan" width="140" align="right_mid">
 				<event_cb callback="hmi_wifi_on_rescan" trigger="clicked" />
 			</hmi_icon_button>
 		</hmi_topbar>
@@ -31,7 +31,7 @@
 		<!-- Left top: current network -->
 		<lv_obj width="456" height="100" x="12" y="72" style_pad_all="12" scrollable="false">
 			<style name="hmi_style_card" />
-			<lv_label text="Current network" align="top_left">
+			<lv_label text="Current network" translation_tag="wifi_current" align="top_left">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<lv_label name="cur_ssid_lbl" text="OfficeWiFi" width="166" long_mode="dots" align="top_left" y="22" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
@@ -40,7 +40,7 @@
 			<hmi_text_button text="Static IP" width="110" height="52" align="right_mid" x="-148">
 				<event_cb callback="hmi_wifi_on_ip_settings_open" trigger="clicked" />
 			</hmi_text_button>
-			<hmi_text_button name="cur_btn" text="Disconnect" font="hmi_font_18" color="{hmi_color_high_dark}" width="140" height="52" align="right_mid">
+			<hmi_text_button name="cur_btn" text="Disconnect" text_tag="wifi_disconnect" font="hmi_font_18" color="{hmi_color_high_dark}" width="140" height="52" align="right_mid">
 				<event_cb callback="hmi_wifi_on_cur_btn" trigger="clicked" />
 			</hmi_text_button>
 		</lv_obj>
@@ -51,14 +51,14 @@
 			<lv_obj width="content" height="content" align="top_right" y="4" flex_flow="row" style_flex_main_place="end" style_flex_cross_place="center" style_flex_track_place="center" style_pad_column="10" clickable="false" scrollable="false">
 				<style name="hmi_style_clear" />
 				<hmi_icon name="conn_status_icon" icon="hmi_icon_check" color="{hmi_color_accent}" />
-				<lv_label name="conn_status_lbl" text="Connected" style_text_font="hmi_font_14" style_text_color="{hmi_color_accent}" />
+				<lv_label name="conn_status_lbl" text="Connected" translation_tag="status_connected" style_text_font="hmi_font_14" style_text_color="{hmi_color_accent}" />
 				<lv_label name="net_status_lbl" text="DHCP">
 					<style name="hmi_style_caption" />
 				</lv_label>
 			</lv_obj>
-			<lv_label name="pwd_lbl" text="Select a network to enter password" align="top_left" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
+			<lv_label name="pwd_lbl" text="Select a network to enter password" translation_tag="wifi_select_network" align="top_left" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
 			<hmi_input name="pwd_ta" align="top_left" y="40" placeholder_text="(no password)" style_text_font="hmi_font_14" />
-			<hmi_icon_button icon="hmi_icon_check" text="Connect" font="hmi_font_18" color="{hmi_color_accent}" width="160" height="50" align="top_right" y="100">
+			<hmi_icon_button icon="hmi_icon_check" text="Connect" text_tag="wifi_connect" font="hmi_font_18" color="{hmi_color_accent}" width="160" height="50" align="top_right" y="100">
 				<event_cb callback="hmi_wifi_on_connect" trigger="clicked" />
 			</hmi_icon_button>
 			<!-- Shown when a network is tapped. Set hidden="false" to see it in the preview. -->

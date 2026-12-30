@@ -5,6 +5,7 @@
 	</previews>
 	<api>
 		<prop name="title" type="string" default="title" help="Small caption" />
+		<prop name="title_tag" type="string" default="" help="Translation tag; replaces title when set" />
 		<prop name="value" type="string" default="-" help="Value text" />
 	</api>
 	<view
@@ -16,7 +17,7 @@
 		scrollable="false"
 	>
 		<style name="hmi_style_card" />
-		<lv_label text="{title}" align="top_left">
+		<lv_label text="{title}" translation_tag="{title_tag}" align="top_left">
 			<style name="hmi_style_caption" />
 		</lv_label>
 		<lv_label
