@@ -24,7 +24,7 @@ The firmware's screens, for editing in the LVGL Pro Editor. Open `screens/hmi_ma
 - In the preview you can click: cards, buttons and input boxes open their screens, popups and keyboards. Values are not saved or sent: the firmware does that.
 - The WiFi icons show the signal in four steps with `hmi_wifi_icon`. `subject_hmi_wifi_level` (0 to 3) drives the ones for the current network. A lock marks networks that need a password.
 - Popups are `components/hmi/hmi_*_popup.xml`. `subject_hmi_popup` in `globals.xml` says which one is open, `subject_hmi_field` which input the keyboard writes to.
-- The model name popup has ABC, hiragana and katakana keyboards (`subject_hmi_kana`). The kana keys show in the preview at once, but typing with them needs a build (Ctrl+B), because it is C code in `hmi_kana_keyboard.c`.
+- The model name popup has ABC, hiragana and katakana keyboards (`subject_hmi_kana`). The kana ones work like the 12-key Android keyboard: tap again or flick, `小゛゜` for marks and small kana, `123` for numbers. The keys show in the preview at once, but typing needs a build (Ctrl+B), because it is C code in `hmi_kana_keyboard.c`.
 - Not converted: the loading overlay, the short messages after NEW LOT, and the placeholder texts in the input boxes (LVGL cannot translate those from XML).
 - `components/lvgl_ui` compiles the exported C code with the firmware. Export with Ctrl+B and commit the generated `.c`, `.h` and `.cmake` files too; `.gitignore` only leaves out the preview build. The device still shows the old screens until `weight_ui` calls the new ones.
 

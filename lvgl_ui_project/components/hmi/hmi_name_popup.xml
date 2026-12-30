@@ -40,13 +40,13 @@
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_model_edit_on_name_cancel" trigger="cancel" />
 		</keyboard>
-		<hmi_hiragana_keyboard name="model_name_hiragana_keyboard" height="420" align="bottom_mid" hidden="{subject_hmi_field != 1 OR subject_hmi_kana != 1}">
+		<hmi_hiragana_keyboard name="model_name_hiragana_keyboard" hidden="{subject_hmi_field != 1 OR subject_hmi_kana != 1}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_model_edit_on_name_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_model_edit_on_name_cancel" trigger="cancel" />
 		</hmi_hiragana_keyboard>
-		<hmi_katakana_keyboard name="model_name_katakana_keyboard" height="420" align="bottom_mid" hidden="{subject_hmi_field != 1 OR subject_hmi_kana != 2}">
+		<hmi_katakana_keyboard name="model_name_katakana_keyboard" hidden="{subject_hmi_field != 1 OR subject_hmi_kana != 2}">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_model_edit_on_name_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
