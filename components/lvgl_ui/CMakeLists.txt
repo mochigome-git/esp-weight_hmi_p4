@@ -23,10 +23,22 @@ set(LV_EDITOR_PROJECT_SOURCES)
 include("${ui_dir}/user_config.cmake")   # hand-written C files
 include("${ui_list}")                    # exported C files
 
-idf_component_register(SRCS ${LV_EDITOR_PROJECT_SOURCES} INCLUDE_DIRS "${ui_dir}")
+# WHOLE_ARCHIVE: the linker must see our event functions next to the empty ones made below.
+idf_component_register(SRCS ${LV_EDITOR_PROJECT_SOURCES} INCLUDE_DIRS "${ui_dir}" WHOLE_ARCHIVE)
 
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    "${ui_list}" "${ui_dir}/user_config.cmake")
+    "${ui_list}" "${ui_dir}/user_config.cmake" "${ui_dir}/lvgl_ui_project_gen.c")
+
+# The export compiles its empty event functions only for the Editor preview. Make the same
+# "weak" ones here, so an event that is new in the Editor and has no C code yet does nothing
+# instead of breaking the build. A real function with the same name always wins.
+file(STRINGS "${ui_dir}/lvgl_ui_project_gen.c" weak_lines REGEX "^void __attribute__\\(\\(weak\\)\\)")
+set(stubs "#include \"lvgl.h\"\n")
+foreach(line IN LISTS weak_lines)
+    string(APPEND stubs "${line} { LV_UNUSED(e); }\n")
+endforeach()
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/event_stubs.c" CONTENT "${stubs}" @ONLY)
+target_sources(${COMPONENT_LIB} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/event_stubs.c")
 
 # The exported code then uses #include "lvgl.h"
 target_compile_definitions(${COMPONENT_LIB} PUBLIC LV_LVGL_H_INCLUDE_SIMPLE)

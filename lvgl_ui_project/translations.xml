@@ -161,6 +161,7 @@
 	<translation tag="ui_gateway" en="Gateway" jp="ゲートウェイ" />
 	<translation tag="ui_netmask" en="Netmask" jp="サブネットマスク" />
 	<translation tag="ui_dns" en="DNS (optional)" jp="DNS (任意)" />
+	<translation tag="ui_uuid_error" en="IDs must be UUIDs:" jp="UUIDを入力してください:" />
 
 	<!-- Example values for the preview only. The firmware writes the real ones. -->
 	<translation tag="sample_pass_count" en="PASS  123" jp="合格  123" />

@@ -10,6 +10,7 @@
 	<api>
 		<prop name="textarea" type="lv_obj" default="NULL" help="Input box to type into" />
 		<prop name="mode" type="enum:lv_keyboard_mode" default="text_lower" help="First layout of the English keyboard: text_lower, text_upper, special or number" />
+		<prop name="numbers" type="bool" default="false" help="Set to true together with mode number" />
 		<prop name="japanese" type="bool" default="false" help="Also offer the Japanese keyboards" />
 	</api>
 	<view
@@ -21,7 +22,7 @@
 	>
 		<style name="hmi_style_clear" />
 		<!-- English only -->
-		<keyboard name="english_keyboard" height="360" align="top_mid" textarea="{textarea}" mode="{mode}" event_bubble="true" hidden="{japanese}" style_text_font="hmi_font_16" />
+		<keyboard name="english_keyboard" height="360" align="top_mid" textarea="{textarea}" mode="{mode}" numbers="{numbers}" event_bubble="true" hidden="{japanese}" style_text_font="hmi_font_16" />
 
 		<!-- English and Japanese -->
 		<lv_obj width="100%" height="content" event_bubble="true" flex_flow="column" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="{hmi_pad_s}" scrollable="false" hidden="{!japanese}">
@@ -45,7 +46,7 @@
 					<set_subject_event subject="subject_hmi_katakana" value="1" trigger="clicked" />
 				</button>
 			</lv_obj>
-			<keyboard name="abc_keyboard" height="360" textarea="{textarea}" mode="{mode}" event_bubble="true" hidden="{subject_hmi_layout != 0}" style_text_font="hmi_font_16" />
+			<keyboard name="abc_keyboard" height="360" textarea="{textarea}" mode="{mode}" numbers="{numbers}" event_bubble="true" hidden="{subject_hmi_layout != 0}" style_text_font="hmi_font_16" />
 			<lv_buttonmatrix
 				name="hira_12key"
 				width="760"

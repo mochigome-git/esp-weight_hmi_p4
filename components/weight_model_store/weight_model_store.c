@@ -1,11 +1,14 @@
 /**
  * @file weight_model_store.c
  *
- * Storage layout (NVS namespace "models") - unchanged from v1 so existing
- * devices keep their cache:
+ * Storage layout (NVS namespace "models"):
  *   "count"          uint16     - number of models stored
- *   "rec_sz"         uint16     - sizeof(weight_model_t) the blobs were written with
- *   "m_NNN"          blob       - serialised weight_model_t for index NNN
+ *   "rec_sz"         uint16     - sizeof(record_t); makes older firmware start empty
+ *                                 instead of misreading the records
+ *   "m_NNN"          blob       - record_t for index NNN, cut off after the name so
+ *                                 100 models fit in the small NVS partition
+ *
+ * Records of older firmware (record_v1_t) are read too and rewritten once.
  *
  * On boot, loads all into RAM. All reads from RAM.
  *
@@ -14,6 +17,7 @@
  * therefore writes nothing, and inside a batch everything is committed once.
  */
 
+#include <stddef.h>
 #include <string.h>
 #include <stdio.h>
 #include <sys/time.h>
@@ -27,6 +31,33 @@
 
 static const char *TAG = "models";
 static const char *NS = "models";
+
+#define RECORD_VERSION 2
+
+typedef struct
+{
+    uint8_t version; /* a v1 record starts with its id, so with an ASCII character */
+    bool deleted;
+    char unit[WEIGHT_MAX_UNIT_LEN];
+    char id[WEIGHT_MAX_MODEL_ID_LEN];
+    float lower_limit;
+    float standard;
+    float upper_limit;
+    int64_t updated_at;
+    char name[WEIGHT_MAX_MODEL_NAME]; /* last: only the used part is stored */
+} record_t;
+
+typedef struct
+{
+    char id[37];
+    char name[32];
+    float lower_limit;
+    float standard;
+    float upper_limit;
+    char unit[8];
+    int64_t updated_at;
+    bool deleted;
+} record_v1_t;
 
 static weight_model_t s_models[WEIGHT_MAX_MODELS];
 static size_t s_count;
@@ -72,6 +103,70 @@ static bool clock_valid(void)
     return time(NULL) >= WEIGHT_TIME_VALID_EPOCH;
 }
 
+static esp_err_t write_record(nvs_handle_t h, const char *key, const weight_model_t *m)
+{
+    record_t r;
+    memset(&r, 0, sizeof(r));
+    r.version = RECORD_VERSION;
+    r.deleted = m->deleted;
+    strlcpy(r.unit, m->unit, sizeof(r.unit));
+    strlcpy(r.id, m->id, sizeof(r.id));
+    r.lower_limit = m->lower_limit;
+    r.standard = m->standard;
+    r.upper_limit = m->upper_limit;
+    r.updated_at = m->updated_at;
+    strlcpy(r.name, m->name, sizeof(r.name));
+    return nvs_set_blob(h, key, &r, offsetof(record_t, name) + strlen(r.name) + 1);
+}
+
+/* Returns false if the record is missing or damaged. */
+static bool read_record(nvs_handle_t h, const char *key, weight_model_t *m, bool *is_v1)
+{
+    union
+    {
+        record_t v2;
+        record_v1_t v1;
+    } r;
+    memset(&r, 0, sizeof(r));
+    memset(m, 0, sizeof(*m));
+    size_t sz = sizeof(r);
+    if (nvs_get_blob(h, key, &r, &sz) != ESP_OK)
+        return false;
+
+    if (r.v2.version == RECORD_VERSION && sz > offsetof(record_t, name))
+    {
+        r.v2.unit[sizeof(r.v2.unit) - 1] = '\0';
+        r.v2.id[sizeof(r.v2.id) - 1] = '\0';
+        r.v2.name[sizeof(r.v2.name) - 1] = '\0';
+        strlcpy(m->id, r.v2.id, sizeof(m->id));
+        strlcpy(m->name, r.v2.name, sizeof(m->name));
+        strlcpy(m->unit, r.v2.unit, sizeof(m->unit));
+        m->lower_limit = r.v2.lower_limit;
+        m->standard = r.v2.standard;
+        m->upper_limit = r.v2.upper_limit;
+        m->updated_at = r.v2.updated_at;
+        m->deleted = r.v2.deleted;
+        return true;
+    }
+    if (sz == sizeof(record_v1_t))
+    {
+        r.v1.id[sizeof(r.v1.id) - 1] = '\0';
+        r.v1.name[sizeof(r.v1.name) - 1] = '\0';
+        r.v1.unit[sizeof(r.v1.unit) - 1] = '\0';
+        strlcpy(m->id, r.v1.id, sizeof(m->id));
+        strlcpy(m->name, r.v1.name, sizeof(m->name));
+        strlcpy(m->unit, r.v1.unit, sizeof(m->unit));
+        m->lower_limit = r.v1.lower_limit;
+        m->standard = r.v1.standard;
+        m->upper_limit = r.v1.upper_limit;
+        m->updated_at = r.v1.updated_at;
+        m->deleted = r.v1.deleted;
+        *is_v1 = true;
+        return true;
+    }
+    return false;
+}
+
 /* Write only what differs from the shadow copy. */
 static esp_err_t flush_locked(void)
 {
@@ -92,7 +187,7 @@ static esp_err_t flush_locked(void)
             continue;
         char key[12];
         make_key(key, sizeof(key), i);
-        esp_err_t e = nvs_set_blob(h, key, &s_models[i], sizeof(weight_model_t));
+        esp_err_t e = write_record(h, key, &s_models[i]);
         if (e == ESP_OK)
         {
             s_flash[i] = s_models[i];
@@ -118,7 +213,7 @@ static esp_err_t flush_locked(void)
         nvs_set_u16(h, "count", (uint16_t)s_count);
         writes++;
     }
-    nvs_set_u16(h, "rec_sz", (uint16_t)sizeof(weight_model_t)); /* no-op if unchanged */
+    nvs_set_u16(h, "rec_sz", (uint16_t)sizeof(record_t)); /* no-op if unchanged */
 
     err = nvs_commit(h);
     nvs_close(h);
@@ -173,35 +268,18 @@ esp_err_t weight_model_store_init(void)
         return ESP_OK;
     }
 
-    uint16_t rec_sz = 0;
-    if (nvs_get_u16(h, "rec_sz", &rec_sz) == ESP_OK && rec_sz != sizeof(weight_model_t))
-    {
-        /* weight_model_t layout changed between firmware versions - the
-         * blobs can't be trusted. Start empty; the broker resync refills. */
-        ESP_LOGW(TAG, "model record size changed (%u -> %u), discarding cache",
-                 (unsigned)rec_sz, (unsigned)sizeof(weight_model_t));
-        nvs_close(h);
-        return ESP_OK;
-    }
-
     uint16_t count = 0;
     nvs_get_u16(h, "count", &count);
     if (count > WEIGHT_MAX_MODELS)
         count = WEIGHT_MAX_MODELS;
 
+    bool old_layout = false;
     for (size_t i = 0; i < count; i++)
     {
         char key[12];
         make_key(key, sizeof(key), i);
-        size_t sz = sizeof(weight_model_t);
-        if (nvs_get_blob(h, key, &s_models[s_count], &sz) == ESP_OK &&
-            sz == sizeof(weight_model_t))
-        {
-            s_models[s_count].id[sizeof(s_models[0].id) - 1] = '\0';
-            s_models[s_count].name[sizeof(s_models[0].name) - 1] = '\0';
-            s_models[s_count].unit[sizeof(s_models[0].unit) - 1] = '\0';
+        if (read_record(h, key, &s_models[s_count], &old_layout))
             s_count++;
-        }
     }
     nvs_close(h);
 
@@ -209,6 +287,13 @@ esp_err_t weight_model_store_init(void)
      * indexes shifted; mark everything dirty so the next write repairs it. */
     memcpy(s_flash, s_models, s_count * sizeof(weight_model_t));
     s_flash_count = (s_count == count) ? s_count : 0;
+
+    if (old_layout)
+    {
+        ESP_LOGI(TAG, "converting models to the new record layout");
+        s_flash_count = 0; /* rewrites every record */
+        flush_locked();
+    }
 
     s_revision = 1;
     ESP_LOGI(TAG, "loaded %u models from NVS", (unsigned)s_count);
