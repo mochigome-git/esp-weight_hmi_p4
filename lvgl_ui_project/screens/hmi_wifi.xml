@@ -55,17 +55,15 @@
 				</lv_label>
 			</lv_obj>
 			<lv_label name="pwd_lbl" text="Select a network to enter password" align="top_left" style_text_font="hmi_font_18" style_text_color="{hmi_color_text}" />
-			<lv_textarea name="pwd_ta" width="100%" height="50" align="top_left" y="40" one_line="true" placeholder_text="(no password)" style_text_font="hmi_font_14">
-				<style name="hmi_style_input" />
-			</lv_textarea>
+			<hmi_input name="pwd_ta" align="top_left" y="40" placeholder_text="(no password)" style_text_font="hmi_font_14" />
 			<hmi_icon_button icon="&#xF00C;" text="Connect" icon_font="hmi_font_18" font="hmi_font_18" color="{hmi_color_accent}" indent="28" gap="6" width="160" height="50" align="top_right" y="100">
 				<event_cb callback="hmi_wifi_on_connect" trigger="clicked" />
 			</hmi_icon_button>
 			<!-- Shown when a network is tapped. Set hidden="false" to see it in the preview. -->
-			<lv_keyboard name="keyboard" width="100%" height="560" align="bottom_mid" mode="text_lower" textarea="pwd_ta" hidden="true" style_bg_color="{hmi_color_panel}" style_text_font="hmi_font_14">
+			<hmi_keyboard name="keyboard" width="100%" height="560" align="bottom_mid" textarea="pwd_ta" hidden="true">
 				<event_cb callback="hmi_wifi_on_keyboard_event" trigger="ready" />
 				<event_cb callback="hmi_wifi_on_keyboard_event" trigger="cancel" />
-			</lv_keyboard>
+			</hmi_keyboard>
 		</lv_obj>
 		<event_cb callback="hmi_wifi_on_screen_load" trigger="screen_loaded" />
 		<event_cb callback="hmi_wifi_on_screen_unload" trigger="screen_unloaded" />

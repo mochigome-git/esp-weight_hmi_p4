@@ -11,6 +11,7 @@
 	<view
 		extends="lv_button"
 		style_bg_color="{color}"
+		style_shadow_width="0"
 		style_radius="{hmi_radius_s}"
 	>
 		<lv_label

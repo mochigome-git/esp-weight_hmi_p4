@@ -161,6 +161,10 @@ CONFIG_LV_FONT_MONTSERRAT_36=y
 CONFIG_LV_FONT_MONTSERRAT_48=y
 CONFIG_LV_FONT_DEFAULT_MONTSERRAT_14=y
 
+# One theme for the whole UI: LVGL default theme in dark mode.
+# Light mode left the keyboard and dropdown list white on our dark screens.
+CONFIG_LV_THEME_DEFAULT_DARK=y
+
 # -----------------------------------------------------------------------------
 # Networking — bigger TCP windows for MQTT/TLS to EMQX
 # -----------------------------------------------------------------------------

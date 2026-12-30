@@ -17,22 +17,20 @@
 			<lv_label text="Broker host">
 				<style name="hmi_style_caption" />
 			</lv_label>
-			<lv_textarea name="host_ta" width="100%" height="50" one_line="true" text="broker.example.com" placeholder_text="broker.example.com" style_text_font="hmi_font_18">
-				<style name="hmi_style_input" />
+			<hmi_input name="host_ta" text="broker.example.com" placeholder_text="broker.example.com">
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="focused" />
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="clicked" />
-			</lv_textarea>
+			</hmi_input>
 			<lv_label text="Port              TLS">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<lv_obj width="100%" height="60" scrollable="false">
 				<style name="hmi_style_clear" />
-				<lv_textarea name="port_ta" width="160" height="50" align="left_mid" one_line="true" text="8883" placeholder_text="8883" max_length="5" accepted_chars="0123456789" style_text_font="hmi_font_18">
-					<style name="hmi_style_input" />
+				<hmi_input name="port_ta" width="160" align="left_mid" text="8883" placeholder_text="8883" max_length="5" accepted_chars="0123456789">
 					<event_cb callback="hmi_mqtt_on_field_focused" trigger="focused" />
 					<event_cb callback="hmi_mqtt_on_field_focused" trigger="clicked" />
 					<event_cb callback="hmi_mqtt_on_port_value_changed" trigger="value_changed" />
-				</lv_textarea>
+				</hmi_input>
 				<lv_switch name="tls_sw" width="70" height="36" align="left_mid" x="200" checked="true">
 					<event_cb callback="hmi_mqtt_on_tls_changed" trigger="value_changed" />
 				</lv_switch>
@@ -40,26 +38,24 @@
 			<lv_label text="Username">
 				<style name="hmi_style_caption" />
 			</lv_label>
-			<lv_textarea name="user_ta" width="100%" height="50" one_line="true" text="user" placeholder_text="(optional)" style_text_font="hmi_font_18">
-				<style name="hmi_style_input" />
+			<hmi_input name="user_ta" text="user" placeholder_text="(optional)">
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="focused" />
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="clicked" />
-			</lv_textarea>
+			</hmi_input>
 			<lv_label text="Password">
 				<style name="hmi_style_caption" />
 			</lv_label>
-			<lv_textarea name="pass_ta" width="100%" height="50" one_line="true" password_mode="true" text="password" placeholder_text="(optional)" style_text_font="hmi_font_18">
-				<style name="hmi_style_input" />
+			<hmi_input name="pass_ta" password_mode="true" text="password" placeholder_text="(optional)">
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="focused" />
 				<event_cb callback="hmi_mqtt_on_field_focused" trigger="clicked" />
-			</lv_textarea>
+			</hmi_input>
 		</lv_obj>
 
 		<!-- Shown when a field is tapped. Set hidden="false" to see it in the preview. -->
-		<lv_keyboard name="keyboard" width="708" height="716" align="bottom_right" x="-12" y="-12" mode="text_lower" hidden="true" style_bg_color="{hmi_color_panel}" style_text_font="hmi_font_14">
+		<hmi_keyboard name="keyboard" width="708" height="716" align="bottom_right" x="-12" y="-12" hidden="true">
 			<event_cb callback="hmi_mqtt_on_keyboard_event" trigger="ready" />
 			<event_cb callback="hmi_mqtt_on_keyboard_event" trigger="cancel" />
-		</lv_keyboard>
+		</hmi_keyboard>
 		<event_cb callback="hmi_mqtt_on_screen_load" trigger="screen_loaded" />
 	</view>
 </screen>

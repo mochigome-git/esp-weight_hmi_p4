@@ -100,6 +100,11 @@
 		<color name="hmi_color_low" value="0xB8860B" help="LOW amber" />
 		<color name="hmi_color_low_dark" value="0x8A6408" help="Amber button" />
 		<color name="hmi_color_accent" value="0x4A90E2" help="Blue accent" />
+		<!-- LVGL default theme, dark mode: keyboard, dropdown list, text cursor -->
+		<color name="hmi_color_key" value="0x282B30" help="Keyboard key, dropdown list" />
+		<color name="hmi_color_key_alt" value="0x2F3237" help="Special keyboard key" />
+		<color name="hmi_color_key_text" value="0xFAFAFA" help="Key text, text cursor" />
+		<color name="hmi_color_hint" value="0x616161" help="Hint text of an empty input" />
 		<int name="hmi_pad" value="12" help="Default padding" />
 		<int name="hmi_pad_s" value="6" help="Small padding / gap" />
 		<int name="hmi_radius" value="8" help="Card radius" />
@@ -276,7 +281,7 @@
 	<subjects>
 		<int
 			name="subject_theme_dark"
-			value="0"
+			value="1"
 			min_value="0"
 			max_value="1"
 			help="0 = light theme, 1 = dark theme"
@@ -909,6 +914,27 @@
 			text_color="{hmi_color_text_muted}"
 			text_font="hmi_font_14"
 		/>
+		<!-- The Editor can't switch the LVGL default theme to dark mode, so these
+		     styles set the dark colors that the firmware gets from its theme -->
+		<style
+			name="hmi_style_list"
+			bg_color="{hmi_color_key}"
+			border_color="{hmi_color_key_alt}"
+			text_color="{hmi_color_key_text}"
+			text_font="hmi_font_14"
+		/>
+		<style
+			name="hmi_style_key"
+			bg_color="{hmi_color_key}"
+			text_color="{hmi_color_key_text}"
+		/>
+		<style
+			name="hmi_style_key_special"
+			bg_color="{hmi_color_key_alt}"
+			text_color="{hmi_color_key_text}"
+		/>
+		<style name="hmi_style_cursor" border_color="{hmi_color_key_text}" />
+		<style name="hmi_style_hint" text_color="{hmi_color_hint}" />
 		<style
 			name="hmi_style_input"
 			bg_color="{hmi_color_panel}"
