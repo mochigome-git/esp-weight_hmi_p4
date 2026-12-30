@@ -1,0 +1,30 @@
+<!-- Caption + value card in the right panel of the main screen (make_field in screen_main.c) -->
+<component>
+	<previews>
+		<preview name="default" width="280" height="80" style_bg_color="0x1A1A1A" />
+	</previews>
+	<api>
+		<prop name="title" type="string" default="title" help="Small caption" />
+		<prop name="value" type="string" default="-" help="Value text" />
+	</api>
+	<view
+		extends="lv_obj"
+		width="100%"
+		height="56"
+		style_pad_hor="10"
+		style_pad_ver="6"
+		scrollable="false"
+	>
+		<style name="hmi_style_card" />
+		<lv_label text="{title}" align="top_left">
+			<style name="hmi_style_caption" />
+		</lv_label>
+		<lv_label
+			name="value"
+			text="{value}"
+			align="bottom_left"
+			style_text_color="{hmi_color_text}"
+			style_text_font="hmi_font_18"
+		/>
+	</view>
+</component>

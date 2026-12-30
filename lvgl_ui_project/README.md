@@ -1,10 +1,31 @@
+# Weighing HMI screens
+
+The firmware's screens, for editing in the LVGL Pro Editor. Open `screens/hmi_main.xml` first.
+
+| Screen | Made from (`components/weight_ui/screens/`) |
+| --- | --- |
+| `hmi_main` | `screen_main.c` |
+| `hmi_models` | `screen_models.c` |
+| `hmi_model_edit` | `screen_model_edit.c` |
+| `hmi_settings` | `screen_settings.c` |
+| `hmi_wifi` | `screen_wifi.c` |
+| `hmi_mqtt` | `screen_mqtt.c` |
+
+- Shared parts are in `components/hmi/`. Colors, fonts and spacing are the `hmi_*` items in `globals.xml`.
+- The texts and numbers are sample data. The firmware sets the real ones.
+- Keep the `name="..."` and `<event_cb>` items: the firmware code needs them to connect to the screen.
+- Not converted: the popups (lot confirm, WiFi IP, device, tenant, audio, name keyboard), the loading overlay, and the Japanese texts.
+- The firmware does not use this folder yet. Exporting C does not change the device until it is connected to `weight_ui`.
+
+---
+
 # LVGL Pro — Project Template
 
 A ready-to-use starting point for a new **LVGL Pro** project. Instead of an empty
 folder, you get a small **design system**, a set of reusable **components**, and an
 example screen — already wired up so you can start building your own UI right away.
 
-Target display: **480 × 320**, `lvgl_version` 9.6.0.
+Target display: **1280 × 800**, `lvgl_version` 9.6.0.
 
 ## What's inside
 
