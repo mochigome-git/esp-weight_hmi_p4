@@ -11,18 +11,24 @@
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<text_input name="device_name_ta" text="p4-scale-01" width="660" align="top_left" x="0" y="54" placeholder="e.g. hmi-w-p4-3" max_length="31" style_text_font="hmi_font_18">
+				<style name="hmi_style_input_active" enabled="{subject_hmi_field == 1}" />
+				<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 1}" selector="cursor|focused" />
 				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 			</text_input>
 			<lv_label text="Device ID" translation_tag="settings_device" align="top_left" x="0" y="112">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<text_input name="device_id_ta" text="00000000-0000-0000-0000-000000000000" width="660" align="top_left" x="0" y="132" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" max_length="36" style_text_font="hmi_font_14">
+				<style name="hmi_style_input_active" enabled="{subject_hmi_field == 2}" />
+				<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 2}" selector="cursor|focused" />
 				<set_subject_event subject="subject_hmi_field" value="2" trigger="clicked" />
 			</text_input>
 			<lv_label text="Machine ID (for NEW LOT)" translation_tag="ui_machine_id" align="top_left" x="0" y="190">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<text_input name="machine_id_ta" text="00000000-0000-0000-0000-000000000000" width="660" align="top_left" x="0" y="210" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" max_length="36" style_text_font="hmi_font_14">
+				<style name="hmi_style_input_active" enabled="{subject_hmi_field == 3}" />
+				<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 3}" selector="cursor|focused" />
 				<set_subject_event subject="subject_hmi_field" value="3" trigger="clicked" />
 			</text_input>
 			<!-- The firmware writes the error text here when an ID is not a UUID -->

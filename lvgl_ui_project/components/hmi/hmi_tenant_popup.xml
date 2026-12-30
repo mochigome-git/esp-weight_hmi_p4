@@ -11,12 +11,16 @@
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<text_input name="tenant_short_ta" text="gim" width="300" align="top_left" x="0" y="54" max_length="15" style_text_font="hmi_font_18" placeholder="">
+				<style name="hmi_style_input_active" enabled="{subject_hmi_field == 1}" />
+				<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 1}" selector="cursor|focused" />
 				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 			</text_input>
 			<lv_label text="Tenant UUID" translation_tag="settings_tenant_uuid" align="top_left" x="320" y="34">
 				<style name="hmi_style_caption" />
 			</lv_label>
 			<text_input name="tenant_id_ta" text="tenant-uuid" width="340" align="top_left" x="320" y="54" max_length="63" style_text_font="hmi_font_18" placeholder="">
+				<style name="hmi_style_input_active" enabled="{subject_hmi_field == 2}" />
+				<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 2}" selector="cursor|focused" />
 				<set_subject_event subject="subject_hmi_field" value="2" trigger="clicked" />
 			</text_input>
 			<button text="Cancel" text_tag="edit_cancel" font="hmi_font_14" bg_color="{hmi_color_panel_alt}" width="140" height="44" align="bottom_left">

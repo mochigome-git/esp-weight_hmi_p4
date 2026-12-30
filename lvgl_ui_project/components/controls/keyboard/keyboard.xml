@@ -46,6 +46,8 @@
 			bg_color="{color_accent}"
 			text_color="{color_accent_text}"
 		/>
+		<!-- In the dark theme they are gray: up to 12 blue keys are hard to look at -->
+		<style name="style_kb_key_control_dark" bg_color="{color_dark_key}" />
 		<!-- Pressed feedback -->
 		<style
 			name="style_kb_key_pressed"
@@ -85,6 +87,11 @@
 			selector="items"
 		/>
 		<style name="style_kb_key_accent" selector="items|checked" />
+		<style
+			name="style_kb_key_control_dark"
+			enabled="{subject_theme_dark == 1}"
+			selector="items|checked"
+		/>
 		<style name="style_kb_key_pressed" selector="items|pressed" />
 	</view>
 </component>

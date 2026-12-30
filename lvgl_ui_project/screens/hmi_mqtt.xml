@@ -11,59 +11,88 @@
 			</button>
 		</hmi_topbar>
 
-		<!-- Left: form -->
-		<lv_obj width="560" height="740" y="60" flex_flow="column" style_pad_row="10" scrollable="false">
-			<style name="hmi_style_area" />
-			<lv_label text="Broker host" translation_tag="mqtt_host">
-				<style name="hmi_style_caption" />
-			</lv_label>
-			<text_input name="host_ta" text="broker.example.com" placeholder="broker.example.com" width="100%" style_text_font="hmi_font_18">
-				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
-			</text_input>
-			<lv_label text="Port              TLS" translation_tag="mqtt_port_tls">
-				<style name="hmi_style_caption" />
-			</lv_label>
-			<lv_obj width="100%" height="60" scrollable="false">
+		<!-- Form: two rows, so the keyboard fits below -->
+		<lv_obj width="1256" height="content" align="top_mid" y="72" flex_flow="column" style_pad_all="16" style_pad_row="16" scrollable="false">
+			<style name="hmi_style_card" />
+			<lv_obj width="100%" height="content" flex_flow="row" style_pad_column="16" scrollable="false">
 				<style name="hmi_style_clear" />
-				<text_input name="port_ta" width="160" align="left_mid" text="8883" placeholder="8883" max_length="5" accepted_chars="0123456789" style_text_font="hmi_font_18">
-					<set_subject_event subject="subject_hmi_field" value="2" trigger="clicked" />
-					<event_cb callback="hmi_mqtt_on_port_value_changed" trigger="value_changed" />
-				</text_input>
-				<switch name="tls_sw" subject="subject_hmi_tls" width="70" height="36" align="left_mid" x="200">
-					<event_cb callback="hmi_mqtt_on_tls_changed" trigger="value_changed" />
-				</switch>
+				<lv_obj flex_grow="1" height="content" flex_flow="column" style_pad_row="6" scrollable="false">
+					<style name="hmi_style_clear" />
+					<lv_label text="Broker host" translation_tag="mqtt_host">
+						<style name="hmi_style_caption" />
+					</lv_label>
+					<text_input name="host_ta" text="broker.example.com" placeholder="broker.example.com" width="100%" style_text_font="hmi_font_18">
+						<style name="hmi_style_input_active" enabled="{subject_hmi_field == 1}" />
+						<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 1}" selector="cursor|focused" />
+						<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
+					</text_input>
+				</lv_obj>
+				<lv_obj width="180" height="content" flex_flow="column" style_pad_row="6" scrollable="false">
+					<style name="hmi_style_clear" />
+					<lv_label text="Port" translation_tag="mqtt_port">
+						<style name="hmi_style_caption" />
+					</lv_label>
+					<text_input name="port_ta" text="8883" placeholder="8883" max_length="5" accepted_chars="0123456789" width="100%" style_text_font="hmi_font_18">
+						<style name="hmi_style_input_active" enabled="{subject_hmi_field == 2}" />
+						<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 2}" selector="cursor|focused" />
+						<set_subject_event subject="subject_hmi_field" value="2" trigger="clicked" />
+						<event_cb callback="hmi_mqtt_on_port_value_changed" trigger="value_changed" />
+					</text_input>
+				</lv_obj>
+				<lv_obj width="80" height="content" flex_flow="column" style_pad_row="6" scrollable="false">
+					<style name="hmi_style_clear" />
+					<lv_label text="TLS">
+						<style name="hmi_style_caption" />
+					</lv_label>
+					<switch name="tls_sw" subject="subject_hmi_tls" width="80" height="44">
+						<event_cb callback="hmi_mqtt_on_tls_changed" trigger="value_changed" />
+					</switch>
+				</lv_obj>
 			</lv_obj>
-			<lv_label text="Username" translation_tag="mqtt_user">
-				<style name="hmi_style_caption" />
-			</lv_label>
-			<text_input name="user_ta" text="user" placeholder="(optional)" width="100%" style_text_font="hmi_font_18">
-				<set_subject_event subject="subject_hmi_field" value="3" trigger="clicked" />
-			</text_input>
-			<lv_label text="Password" translation_tag="mqtt_pass">
-				<style name="hmi_style_caption" />
-			</lv_label>
-			<text_input name="pass_ta" password="true" text="password" placeholder="(optional)" width="100%" style_text_font="hmi_font_18">
-				<set_subject_event subject="subject_hmi_field" value="4" trigger="clicked" />
-			</text_input>
+			<lv_obj width="100%" height="content" flex_flow="row" style_pad_column="16" scrollable="false">
+				<style name="hmi_style_clear" />
+				<lv_obj flex_grow="1" height="content" flex_flow="column" style_pad_row="6" scrollable="false">
+					<style name="hmi_style_clear" />
+					<lv_label text="Username" translation_tag="mqtt_user">
+						<style name="hmi_style_caption" />
+					</lv_label>
+					<text_input name="user_ta" text="user" placeholder="(optional)" width="100%" style_text_font="hmi_font_18">
+						<style name="hmi_style_input_active" enabled="{subject_hmi_field == 3}" />
+						<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 3}" selector="cursor|focused" />
+						<set_subject_event subject="subject_hmi_field" value="3" trigger="clicked" />
+					</text_input>
+				</lv_obj>
+				<lv_obj flex_grow="1" height="content" flex_flow="column" style_pad_row="6" scrollable="false">
+					<style name="hmi_style_clear" />
+					<lv_label text="Password" translation_tag="mqtt_pass">
+						<style name="hmi_style_caption" />
+					</lv_label>
+					<text_input name="pass_ta" password="true" text="password" placeholder="(optional)" width="100%" style_text_font="hmi_font_18">
+						<style name="hmi_style_input_active" enabled="{subject_hmi_field == 4}" />
+						<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 4}" selector="cursor|focused" />
+						<set_subject_event subject="subject_hmi_field" value="4" trigger="clicked" />
+					</text_input>
+				</lv_obj>
+			</lv_obj>
 		</lv_obj>
 
 		<!-- One keyboard per input. subject_hmi_field says which input was tapped. -->
-		<keyboard name="host_keyboard" width="708" height="716" align="bottom_right" x="-12" y="-12" textarea="host_ta" hidden="{subject_hmi_field != 1}" style_text_font="hmi_font_16">
+		<keyboard name="host_keyboard" height="360" textarea="host_ta" hidden="{subject_hmi_field != 1}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="ready" />
 			<event_cb callback="hmi_mqtt_on_connect" trigger="ready" />
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />
 		</keyboard>
-		<keyboard name="port_keyboard" width="708" height="716" align="bottom_right" x="-12" y="-12" textarea="port_ta" mode="number" hidden="{subject_hmi_field != 2}" style_text_font="hmi_font_16">
+		<keyboard name="port_keyboard" width="640" height="360" textarea="port_ta" mode="number" hidden="{subject_hmi_field != 2}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="ready" />
 			<event_cb callback="hmi_mqtt_on_connect" trigger="ready" />
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />
 		</keyboard>
-		<keyboard name="user_keyboard" width="708" height="716" align="bottom_right" x="-12" y="-12" textarea="user_ta" hidden="{subject_hmi_field != 3}" style_text_font="hmi_font_16">
+		<keyboard name="user_keyboard" height="360" textarea="user_ta" hidden="{subject_hmi_field != 3}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="ready" />
 			<event_cb callback="hmi_mqtt_on_connect" trigger="ready" />
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />
 		</keyboard>
-		<keyboard name="pass_keyboard" width="708" height="716" align="bottom_right" x="-12" y="-12" textarea="pass_ta" hidden="{subject_hmi_field != 4}" style_text_font="hmi_font_16">
+		<keyboard name="pass_keyboard" height="360" textarea="pass_ta" hidden="{subject_hmi_field != 4}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="ready" />
 			<event_cb callback="hmi_mqtt_on_connect" trigger="ready" />
 			<set_subject_event subject="subject_hmi_field" value="0" trigger="cancel" />

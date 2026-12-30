@@ -25,24 +25,32 @@
 					<style name="hmi_style_caption" />
 				</lv_label>
 				<text_input name="ip_ta" text="192.168.1.50" width="280" align="top_left" x="190" y="2" max_length="15" style_text_font="hmi_font_16" placeholder="">
+					<style name="hmi_style_input_active" enabled="{subject_hmi_field == 1}" />
+					<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 1}" selector="cursor|focused" />
 					<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 				</text_input>
 				<lv_label text="Gateway" translation_tag="ui_gateway" align="top_left" x="0" y="62">
 					<style name="hmi_style_caption" />
 				</lv_label>
 				<text_input name="gateway_ta" text="192.168.1.1" width="280" align="top_left" x="190" y="52" max_length="15" style_text_font="hmi_font_16" placeholder="">
+					<style name="hmi_style_input_active" enabled="{subject_hmi_field == 2}" />
+					<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 2}" selector="cursor|focused" />
 					<set_subject_event subject="subject_hmi_field" value="2" trigger="clicked" />
 				</text_input>
 				<lv_label text="Netmask" translation_tag="ui_netmask" align="top_left" x="0" y="112">
 					<style name="hmi_style_caption" />
 				</lv_label>
 				<text_input name="netmask_ta" text="255.255.255.0" width="280" align="top_left" x="190" y="102" max_length="15" style_text_font="hmi_font_16" placeholder="">
+					<style name="hmi_style_input_active" enabled="{subject_hmi_field == 3}" />
+					<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 3}" selector="cursor|focused" />
 					<set_subject_event subject="subject_hmi_field" value="3" trigger="clicked" />
 				</text_input>
 				<lv_label text="DNS (optional)" translation_tag="ui_dns" align="top_left" x="0" y="162">
 					<style name="hmi_style_caption" />
 				</lv_label>
 				<text_input name="dns_ta" text="8.8.8.8" width="280" align="top_left" x="190" y="152" max_length="15" style_text_font="hmi_font_16" placeholder="">
+					<style name="hmi_style_input_active" enabled="{subject_hmi_field == 4}" />
+					<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 4}" selector="cursor|focused" />
 					<set_subject_event subject="subject_hmi_field" value="4" trigger="clicked" />
 				</text_input>
 			</lv_obj>
@@ -55,25 +63,25 @@
 				<event_cb callback="hmi_wifi_on_ip_save" trigger="clicked" />
 			</button>
 		</lv_obj>
-		<keyboard name="ip_keyboard" height="320" align="bottom_mid" textarea="ip_ta" mode="number" hidden="{subject_hmi_field != 1 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
+		<keyboard name="ip_keyboard" width="640" height="320" align="bottom_mid" textarea="ip_ta" mode="number" hidden="{subject_hmi_field != 1 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
 		</keyboard>
-		<keyboard name="gateway_keyboard" height="320" align="bottom_mid" textarea="gateway_ta" mode="number" hidden="{subject_hmi_field != 2 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
+		<keyboard name="gateway_keyboard" width="640" height="320" align="bottom_mid" textarea="gateway_ta" mode="number" hidden="{subject_hmi_field != 2 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
 		</keyboard>
-		<keyboard name="netmask_keyboard" height="320" align="bottom_mid" textarea="netmask_ta" mode="number" hidden="{subject_hmi_field != 3 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
+		<keyboard name="netmask_keyboard" width="640" height="320" align="bottom_mid" textarea="netmask_ta" mode="number" hidden="{subject_hmi_field != 3 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />
 			<event_cb callback="hmi_wifi_on_ip_cancel" trigger="cancel" />
 		</keyboard>
-		<keyboard name="dns_keyboard" height="320" align="bottom_mid" textarea="dns_ta" mode="number" hidden="{subject_hmi_field != 4 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
+		<keyboard name="dns_keyboard" width="640" height="320" align="bottom_mid" textarea="dns_ta" mode="number" hidden="{subject_hmi_field != 4 OR subject_hmi_ip_static == 0}" style_text_font="hmi_font_16">
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="ready" />
 			<event_cb callback="hmi_wifi_on_ip_save" trigger="ready" />
 			<set_subject_event subject="subject_hmi_popup" value="{hmi_popup_none}" trigger="cancel" />

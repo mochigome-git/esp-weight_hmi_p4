@@ -8,6 +8,8 @@
 			<style name="hmi_style_card" />
 			<lv_label text="Model name" translation_tag="edit_name_title" align="top_left" style_text_font="hmi_font_18" style_text_color="{color_dark_text}" />
 			<text_input name="model_name_ta" text="" width="660" height="52" align="top_left" x="0" y="34" placeholder="e.g. 200g sachet" max_length="31" style_text_font="hmi_font_18">
+				<style name="hmi_style_input_active" enabled="{subject_hmi_field == 1}" />
+				<style name="hmi_style_cursor_off" enabled="{subject_hmi_field != 1}" selector="cursor|focused" />
 				<set_subject_event subject="subject_hmi_field" value="1" trigger="clicked" />
 			</text_input>
 			<button text="Cancel" text_tag="edit_cancel" font="hmi_font_14" bg_color="{hmi_color_panel_alt}" width="140" height="44" align="bottom_left">
