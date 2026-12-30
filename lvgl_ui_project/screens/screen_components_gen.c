@@ -174,7 +174,7 @@ lv_obj_t * screen_components_create(void)
 
         list_item_create(list_0, "About", "Version 1.0", icon_info);
 
-        lv_obj_t * keyboard = keyboard_create(lv_obj_0, text_innput_user_name, LV_KEYBOARD_MODE_TEXT_LOWER);
+        lv_obj_t * keyboard = keyboard_create(lv_obj_0, text_innput_user_name, LV_KEYBOARD_MODE_TEXT_LOWER, false);
         lv_obj_set_name(keyboard, "keyboard");
         lv_obj_set_floating(keyboard, true);
         lv_obj_set_align(keyboard, LV_ALIGN_BOTTOM_MID);

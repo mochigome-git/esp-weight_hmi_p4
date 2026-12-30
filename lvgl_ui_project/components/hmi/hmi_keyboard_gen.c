@@ -48,7 +48,7 @@ static void hmi_keyboard_kata_qwerty_hidden_binding_cb(lv_observer_t * observer,
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * hmi_keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_mode_t mode, bool japanese)
+lv_obj_t * hmi_keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_mode_t mode, bool numbers, bool japanese)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
@@ -65,7 +65,7 @@ lv_obj_t * hmi_keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboa
         lv_obj_set_scrollable(lv_obj_0, false);
 
         lv_obj_add_style(lv_obj_0, &hmi_style_clear, 0);
-        lv_obj_t * english_keyboard = keyboard_create(lv_obj_0, textarea, mode);
+        lv_obj_t * english_keyboard = keyboard_create(lv_obj_0, textarea, mode, numbers);
         lv_obj_set_name(english_keyboard, "english_keyboard");
         lv_obj_set_height(english_keyboard, 360);
         lv_obj_set_align(english_keyboard, LV_ALIGN_TOP_MID);
@@ -128,7 +128,7 @@ lv_obj_t * hmi_keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboa
         lv_subject_add_observer_obj(subject_hmi_layout, hmi_keyboard_kana_kata_btn_hidden_binding_cb, kana_kata_btn, NULL);
         lv_obj_add_event_cb(kana_kata_btn, hmi_keyboard_set_subject_cb_5, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * abc_keyboard = keyboard_create(lv_obj_1, textarea, mode);
+        lv_obj_t * abc_keyboard = keyboard_create(lv_obj_1, textarea, mode, numbers);
         lv_obj_set_name(abc_keyboard, "abc_keyboard");
         lv_obj_set_height(abc_keyboard, 360);
         lv_obj_set_event_bubble(abc_keyboard, true);

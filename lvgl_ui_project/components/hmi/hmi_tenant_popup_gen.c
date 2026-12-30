@@ -136,7 +136,7 @@ lv_obj_t * hmi_tenant_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(button_1, hmi_tenant_popup_set_subject_cb_4, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(button_1, hmi_settings_on_tenant_save, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * tenant_short_keyboard = hmi_keyboard_create(hmi_overlay_0, tenant_short_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
+        lv_obj_t * tenant_short_keyboard = hmi_keyboard_create(hmi_overlay_0, tenant_short_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, false);
         lv_obj_set_name(tenant_short_keyboard, "tenant_short_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_tenant_popup_tenant_short_keyboard_hidden_binding_cb, tenant_short_keyboard, NULL);
         lv_obj_add_event_cb(tenant_short_keyboard, hmi_tenant_popup_set_subject_cb_5, LV_EVENT_READY, NULL);
@@ -144,7 +144,7 @@ lv_obj_t * hmi_tenant_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(tenant_short_keyboard, hmi_tenant_popup_set_subject_cb_6, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(tenant_short_keyboard, hmi_settings_on_tenant_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * tenant_id_keyboard = hmi_keyboard_create(hmi_overlay_0, tenant_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
+        lv_obj_t * tenant_id_keyboard = hmi_keyboard_create(hmi_overlay_0, tenant_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, false);
         lv_obj_set_name(tenant_id_keyboard, "tenant_id_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_tenant_popup_tenant_id_keyboard_hidden_binding_cb, tenant_id_keyboard, NULL);
         lv_obj_add_event_cb(tenant_id_keyboard, hmi_tenant_popup_set_subject_cb_7, LV_EVENT_READY, NULL);

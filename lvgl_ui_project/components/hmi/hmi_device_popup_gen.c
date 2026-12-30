@@ -175,7 +175,7 @@ lv_obj_t * hmi_device_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(button_1, hmi_device_popup_set_subject_cb_5, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(button_1, hmi_settings_on_device_save, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * device_name_keyboard = hmi_keyboard_create(hmi_overlay_0, device_name_ta, LV_KEYBOARD_MODE_TEXT_LOWER, true);
+        lv_obj_t * device_name_keyboard = hmi_keyboard_create(hmi_overlay_0, device_name_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, true);
         lv_obj_set_name(device_name_keyboard, "device_name_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_device_popup_device_name_keyboard_hidden_binding_cb, device_name_keyboard, NULL);
         lv_obj_add_event_cb(device_name_keyboard, hmi_device_popup_set_subject_cb_6, LV_EVENT_READY, NULL);
@@ -183,7 +183,7 @@ lv_obj_t * hmi_device_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(device_name_keyboard, hmi_device_popup_set_subject_cb_7, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(device_name_keyboard, hmi_settings_on_device_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * device_id_keyboard = hmi_keyboard_create(hmi_overlay_0, device_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
+        lv_obj_t * device_id_keyboard = hmi_keyboard_create(hmi_overlay_0, device_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, false);
         lv_obj_set_name(device_id_keyboard, "device_id_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_device_popup_device_id_keyboard_hidden_binding_cb, device_id_keyboard, NULL);
         lv_obj_add_event_cb(device_id_keyboard, hmi_device_popup_set_subject_cb_8, LV_EVENT_READY, NULL);
@@ -191,7 +191,7 @@ lv_obj_t * hmi_device_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(device_id_keyboard, hmi_device_popup_set_subject_cb_9, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(device_id_keyboard, hmi_settings_on_device_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * machine_id_keyboard = hmi_keyboard_create(hmi_overlay_0, machine_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
+        lv_obj_t * machine_id_keyboard = hmi_keyboard_create(hmi_overlay_0, machine_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, false);
         lv_obj_set_name(machine_id_keyboard, "machine_id_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_device_popup_machine_id_keyboard_hidden_binding_cb, machine_id_keyboard, NULL);
         lv_obj_add_event_cb(machine_id_keyboard, hmi_device_popup_set_subject_cb_10, LV_EVENT_READY, NULL);

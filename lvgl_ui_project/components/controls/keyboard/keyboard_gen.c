@@ -32,12 +32,13 @@ static lv_style_t * keyboard_style_kb_key_control_dark_ref; /* set in create(), 
 static void keyboard_lv_keyboard_0_style_enabled_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void keyboard_lv_keyboard_0_style_enabled_cb_2(lv_observer_t * observer, lv_subject_t * subject);
 static void keyboard_lv_keyboard_0_style_enabled_cb_3(lv_observer_t * observer, lv_subject_t * subject);
+static void keyboard_lv_obj_1_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_mode_t mode)
+lv_obj_t * keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_mode_t mode, bool numbers)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
@@ -107,6 +108,24 @@ lv_obj_t * keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_m
         keyboard_style_kb_key_control_dark_ref = &style_kb_key_control_dark;
         lv_subject_add_observer_obj(subject_theme_dark, keyboard_lv_keyboard_0_style_enabled_cb_3, lv_keyboard_0, NULL);
         lv_obj_add_style(lv_keyboard_0, &style_kb_key_pressed, LV_PART_ITEMS | LV_STATE_PRESSED);
+        lv_obj_t * lv_obj_0 = lv_obj_create(lv_keyboard_0);
+        lv_obj_set_width(lv_obj_0, lv_pct(25));
+        lv_obj_set_height(lv_obj_0, lv_pct(25));
+        lv_obj_set_align(lv_obj_0, LV_ALIGN_BOTTOM_LEFT);
+        lv_obj_set_clickable(lv_obj_0, false);
+        lv_obj_set_scrollable(lv_obj_0, false);
+        lv_obj_set_style_bg_opa(lv_obj_0, 0, 0);
+        lv_obj_set_style_border_width(lv_obj_0, 0, 0);
+        lv_obj_set_style_pad_all(lv_obj_0, 0, 0);
+        lv_obj_set_hidden(lv_obj_0, numbers);
+        lv_obj_t * lv_obj_1 = lv_obj_create(lv_obj_0);
+        lv_obj_set_width(lv_obj_1, lv_pct(50));
+        lv_obj_set_height(lv_obj_1, lv_pct(100));
+        lv_obj_set_align(lv_obj_1, LV_ALIGN_BOTTOM_RIGHT);
+        lv_obj_set_scrollable(lv_obj_1, false);
+        lv_obj_set_style_radius(lv_obj_1, 0, 0);
+        lv_obj_set_style_border_width(lv_obj_1, 0, 0);
+        lv_subject_add_observer_obj(subject_theme_dark, keyboard_lv_obj_1_style_bg_color_binding_cb, lv_obj_1, NULL);
 
         the_root = lv_keyboard_0;
     }
@@ -140,5 +159,12 @@ static void keyboard_lv_keyboard_0_style_enabled_cb_3(lv_observer_t * observer, 
     LV_UNUSED(subject);
     lv_obj_t * obj = lv_observer_get_target_obj(observer);
     lv_obj_set_style_enabled(obj, keyboard_style_kb_key_control_dark_ref, LV_PART_ITEMS | LV_STATE_CHECKED, lv_subject_get_int(subject_theme_dark) == 1);
+}
+
+static void keyboard_lv_obj_1_style_bg_color_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_style_bg_color(obj, lv_subject_get_int(subject_theme_dark) == 1 ? COLOR_DARK_PANEL : COLOR_LIGHT_PANEL, 0);
 }
 

@@ -99,7 +99,7 @@ lv_obj_t * hmi_name_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(button_1, hmi_name_popup_set_subject_cb_3, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(button_1, hmi_model_edit_on_name_save, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * model_name_keyboard = hmi_keyboard_create(hmi_overlay_0, model_name_ta, LV_KEYBOARD_MODE_TEXT_LOWER, true);
+        lv_obj_t * model_name_keyboard = hmi_keyboard_create(hmi_overlay_0, model_name_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, true);
         lv_obj_set_name(model_name_keyboard, "model_name_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_name_popup_model_name_keyboard_hidden_binding_cb, model_name_keyboard, NULL);
         lv_obj_add_event_cb(model_name_keyboard, hmi_name_popup_set_subject_cb_4, LV_EVENT_READY, NULL);

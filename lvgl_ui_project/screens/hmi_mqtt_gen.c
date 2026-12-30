@@ -225,14 +225,14 @@ lv_obj_t * hmi_mqtt_create(void)
         lv_subject_add_observer_obj(subject_hmi_field, hmi_mqtt_pass_ta_style_enabled_cb_2, pass_ta, NULL);
         lv_obj_add_event_cb(pass_ta, hmi_mqtt_set_subject_cb_4, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * host_keyboard = hmi_keyboard_create(lv_obj_0, host_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
+        lv_obj_t * host_keyboard = hmi_keyboard_create(lv_obj_0, host_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, false);
         lv_obj_set_name(host_keyboard, "host_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_mqtt_host_keyboard_hidden_binding_cb, host_keyboard, NULL);
         lv_obj_add_event_cb(host_keyboard, hmi_mqtt_set_subject_cb_5, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(host_keyboard, hmi_mqtt_on_connect, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(host_keyboard, hmi_mqtt_set_subject_cb_6, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * port_keyboard = hmi_keyboard_create(lv_obj_0, port_ta, LV_KEYBOARD_MODE_NUMBER, false);
+        lv_obj_t * port_keyboard = hmi_keyboard_create(lv_obj_0, port_ta, LV_KEYBOARD_MODE_NUMBER, true, false);
         lv_obj_set_name(port_keyboard, "port_keyboard");
         lv_obj_set_width(port_keyboard, 640);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_mqtt_port_keyboard_hidden_binding_cb, port_keyboard, NULL);
@@ -240,14 +240,14 @@ lv_obj_t * hmi_mqtt_create(void)
         lv_obj_add_event_cb(port_keyboard, hmi_mqtt_on_connect, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(port_keyboard, hmi_mqtt_set_subject_cb_8, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * user_keyboard = hmi_keyboard_create(lv_obj_0, user_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
+        lv_obj_t * user_keyboard = hmi_keyboard_create(lv_obj_0, user_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, false);
         lv_obj_set_name(user_keyboard, "user_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_mqtt_user_keyboard_hidden_binding_cb, user_keyboard, NULL);
         lv_obj_add_event_cb(user_keyboard, hmi_mqtt_set_subject_cb_9, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(user_keyboard, hmi_mqtt_on_connect, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(user_keyboard, hmi_mqtt_set_subject_cb_10, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * pass_keyboard = hmi_keyboard_create(lv_obj_0, pass_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
+        lv_obj_t * pass_keyboard = hmi_keyboard_create(lv_obj_0, pass_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false, false);
         lv_obj_set_name(pass_keyboard, "pass_keyboard");
         lv_subject_add_observer_obj(subject_hmi_field, hmi_mqtt_pass_keyboard_hidden_binding_cb, pass_keyboard, NULL);
         lv_obj_add_event_cb(pass_keyboard, hmi_mqtt_set_subject_cb_11, LV_EVENT_READY, NULL);

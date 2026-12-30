@@ -233,7 +233,7 @@ lv_obj_t * hmi_ip_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(button_3, hmi_ip_popup_set_subject_cb_8, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(button_3, hmi_wifi_on_ip_save, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * ip_keyboard = hmi_keyboard_create(hmi_overlay_0, ip_ta, LV_KEYBOARD_MODE_NUMBER, false);
+        lv_obj_t * ip_keyboard = hmi_keyboard_create(hmi_overlay_0, ip_ta, LV_KEYBOARD_MODE_NUMBER, true, false);
         lv_obj_set_name(ip_keyboard, "ip_keyboard");
         lv_obj_set_width(ip_keyboard, 640);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_ip_popup_ip_keyboard_hidden_binding_cb, ip_keyboard, NULL);
@@ -243,7 +243,7 @@ lv_obj_t * hmi_ip_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(ip_keyboard, hmi_ip_popup_set_subject_cb_10, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(ip_keyboard, hmi_wifi_on_ip_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * gateway_keyboard = hmi_keyboard_create(hmi_overlay_0, gateway_ta, LV_KEYBOARD_MODE_NUMBER, false);
+        lv_obj_t * gateway_keyboard = hmi_keyboard_create(hmi_overlay_0, gateway_ta, LV_KEYBOARD_MODE_NUMBER, true, false);
         lv_obj_set_name(gateway_keyboard, "gateway_keyboard");
         lv_obj_set_width(gateway_keyboard, 640);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_ip_popup_gateway_keyboard_hidden_binding_cb, gateway_keyboard, NULL);
@@ -253,7 +253,7 @@ lv_obj_t * hmi_ip_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(gateway_keyboard, hmi_ip_popup_set_subject_cb_12, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(gateway_keyboard, hmi_wifi_on_ip_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * netmask_keyboard = hmi_keyboard_create(hmi_overlay_0, netmask_ta, LV_KEYBOARD_MODE_NUMBER, false);
+        lv_obj_t * netmask_keyboard = hmi_keyboard_create(hmi_overlay_0, netmask_ta, LV_KEYBOARD_MODE_NUMBER, true, false);
         lv_obj_set_name(netmask_keyboard, "netmask_keyboard");
         lv_obj_set_width(netmask_keyboard, 640);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_ip_popup_netmask_keyboard_hidden_binding_cb, netmask_keyboard, NULL);
@@ -263,7 +263,7 @@ lv_obj_t * hmi_ip_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(netmask_keyboard, hmi_ip_popup_set_subject_cb_14, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(netmask_keyboard, hmi_wifi_on_ip_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * dns_keyboard = hmi_keyboard_create(hmi_overlay_0, dns_ta, LV_KEYBOARD_MODE_NUMBER, false);
+        lv_obj_t * dns_keyboard = hmi_keyboard_create(hmi_overlay_0, dns_ta, LV_KEYBOARD_MODE_NUMBER, true, false);
         lv_obj_set_name(dns_keyboard, "dns_keyboard");
         lv_obj_set_width(dns_keyboard, 640);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_ip_popup_dns_keyboard_hidden_binding_cb, dns_keyboard, NULL);
