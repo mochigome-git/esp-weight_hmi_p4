@@ -67,9 +67,9 @@ lv_obj_t * hmi_device_popup_create(lv_obj_t * parent)
 
         lv_obj_t * lv_obj_0 = lv_obj_create(hmi_overlay_0);
         lv_obj_set_width(lv_obj_0, 700);
-        lv_obj_set_height(lv_obj_0, 390);
+        lv_obj_set_height(lv_obj_0, 350);
         lv_obj_set_align(lv_obj_0, LV_ALIGN_TOP_MID);
-        lv_obj_set_y(lv_obj_0, 28);
+        lv_obj_set_y(lv_obj_0, 20);
         lv_obj_set_style_pad_all(lv_obj_0, HMI_PAD, 0);
         lv_obj_set_scrollable(lv_obj_0, false);
         lv_obj_add_style(lv_obj_0, &hmi_style_card, 0);
@@ -175,34 +175,25 @@ lv_obj_t * hmi_device_popup_create(lv_obj_t * parent)
         lv_obj_add_event_cb(button_1, hmi_device_popup_set_subject_cb_5, LV_EVENT_CLICKED, NULL);
         lv_obj_add_event_cb(button_1, hmi_settings_on_device_save, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * device_name_keyboard = keyboard_create(hmi_overlay_0, device_name_ta, LV_KEYBOARD_MODE_TEXT_LOWER);
+        lv_obj_t * device_name_keyboard = hmi_keyboard_create(hmi_overlay_0, device_name_ta, LV_KEYBOARD_MODE_TEXT_LOWER, true);
         lv_obj_set_name(device_name_keyboard, "device_name_keyboard");
-        lv_obj_set_height(device_name_keyboard, 330);
-        lv_obj_set_align(device_name_keyboard, LV_ALIGN_BOTTOM_MID);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_device_popup_device_name_keyboard_hidden_binding_cb, device_name_keyboard, NULL);
-        lv_obj_set_style_text_font(device_name_keyboard, hmi_font_16, 0);
         lv_obj_add_event_cb(device_name_keyboard, hmi_device_popup_set_subject_cb_6, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(device_name_keyboard, hmi_settings_on_device_save, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(device_name_keyboard, hmi_device_popup_set_subject_cb_7, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(device_name_keyboard, hmi_settings_on_device_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * device_id_keyboard = keyboard_create(hmi_overlay_0, device_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER);
+        lv_obj_t * device_id_keyboard = hmi_keyboard_create(hmi_overlay_0, device_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
         lv_obj_set_name(device_id_keyboard, "device_id_keyboard");
-        lv_obj_set_height(device_id_keyboard, 330);
-        lv_obj_set_align(device_id_keyboard, LV_ALIGN_BOTTOM_MID);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_device_popup_device_id_keyboard_hidden_binding_cb, device_id_keyboard, NULL);
-        lv_obj_set_style_text_font(device_id_keyboard, hmi_font_16, 0);
         lv_obj_add_event_cb(device_id_keyboard, hmi_device_popup_set_subject_cb_8, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(device_id_keyboard, hmi_settings_on_device_save, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(device_id_keyboard, hmi_device_popup_set_subject_cb_9, LV_EVENT_CANCEL, NULL);
         lv_obj_add_event_cb(device_id_keyboard, hmi_settings_on_device_cancel, LV_EVENT_CANCEL, NULL);
 
-        lv_obj_t * machine_id_keyboard = keyboard_create(hmi_overlay_0, machine_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER);
+        lv_obj_t * machine_id_keyboard = hmi_keyboard_create(hmi_overlay_0, machine_id_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
         lv_obj_set_name(machine_id_keyboard, "machine_id_keyboard");
-        lv_obj_set_height(machine_id_keyboard, 330);
-        lv_obj_set_align(machine_id_keyboard, LV_ALIGN_BOTTOM_MID);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_device_popup_machine_id_keyboard_hidden_binding_cb, machine_id_keyboard, NULL);
-        lv_obj_set_style_text_font(machine_id_keyboard, hmi_font_16, 0);
         lv_obj_add_event_cb(machine_id_keyboard, hmi_device_popup_set_subject_cb_10, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(machine_id_keyboard, hmi_settings_on_device_save, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(machine_id_keyboard, hmi_device_popup_set_subject_cb_11, LV_EVENT_CANCEL, NULL);

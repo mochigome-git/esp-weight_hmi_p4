@@ -224,12 +224,10 @@ lv_obj_t * hmi_wifi_create(void)
         lv_obj_set_y(button_3, 40);
         lv_obj_add_event_cb(button_3, hmi_wifi_on_connect, LV_EVENT_CLICKED, NULL);
 
-        lv_obj_t * keyboard = keyboard_create(lv_obj_0, pwd_ta, LV_KEYBOARD_MODE_TEXT_LOWER);
+        lv_obj_t * keyboard = hmi_keyboard_create(lv_obj_0, pwd_ta, LV_KEYBOARD_MODE_TEXT_LOWER, false);
         lv_obj_set_name(keyboard, "keyboard");
-        lv_obj_set_height(keyboard, 360);
         lv_subject_add_observer_obj(subject_hmi_field, hmi_wifi_keyboard_hidden_binding_cb, keyboard, NULL);
         lv_subject_add_observer_obj(subject_hmi_popup, hmi_wifi_keyboard_hidden_binding_cb, keyboard, NULL);
-        lv_obj_set_style_text_font(keyboard, hmi_font_16, 0);
         lv_obj_add_event_cb(keyboard, hmi_wifi_set_subject_cb_9, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(keyboard, hmi_wifi_on_connect, LV_EVENT_READY, NULL);
         lv_obj_add_event_cb(keyboard, hmi_wifi_set_subject_cb_10, LV_EVENT_CANCEL, NULL);

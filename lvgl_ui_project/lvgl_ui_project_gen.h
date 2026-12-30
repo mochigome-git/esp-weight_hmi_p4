@@ -328,7 +328,8 @@ extern lv_subject_t * subject_brightness;
 extern lv_subject_t * subject_show_keyboard;
 extern lv_subject_t * subject_hmi_popup;
 extern lv_subject_t * subject_hmi_field;
-extern lv_subject_t * subject_hmi_kana;
+extern lv_subject_t * subject_hmi_layout;
+extern lv_subject_t * subject_hmi_katakana;
 extern lv_subject_t * subject_hmi_unit;
 extern lv_subject_t * subject_hmi_decimal;
 extern lv_subject_t * subject_hmi_stability;
@@ -347,6 +348,7 @@ extern lv_subject_t * subject_hmi_ip_static;
  * Event Callbacks
  *----------------*/
 
+void hmi_keyboard_on_event(lv_event_t * e);
 void hmi_settings_on_volume_changed(lv_event_t * e);
 void hmi_settings_on_volume_released(lv_event_t * e);
 void hmi_settings_on_mute(lv_event_t * e);
@@ -356,10 +358,11 @@ void hmi_settings_on_decimal_option(lv_event_t * e);
 void hmi_settings_on_device_cancel(lv_event_t * e);
 void hmi_settings_on_device_save(lv_event_t * e);
 void hmi_wifi_on_disconnect_confirm(lv_event_t * e);
-void hmi_kana_on_key(lv_event_t * e);
 void hmi_wifi_on_ip_mode(lv_event_t * e);
 void hmi_wifi_on_ip_cancel(lv_event_t * e);
 void hmi_wifi_on_ip_save(lv_event_t * e);
+void hmi_kana_on_key(lv_event_t * e);
+void hmi_romaji_on_key(lv_event_t * e);
 void hmi_main_on_lot_confirm(lv_event_t * e);
 void hmi_model_edit_on_name_cancel(lv_event_t * e);
 void hmi_model_edit_on_name_save(lv_event_t * e);
@@ -436,9 +439,8 @@ void lvgl_ui_project_init_gen(const char * asset_path);
 #include "components/hmi/hmi_disconnect_popup_gen.h"
 #include "components/hmi/hmi_edit_field_gen.h"
 #include "components/hmi/hmi_field_gen.h"
-#include "components/hmi/hmi_hiragana_keyboard_gen.h"
 #include "components/hmi/hmi_ip_popup_gen.h"
-#include "components/hmi/hmi_katakana_keyboard_gen.h"
+#include "components/hmi/hmi_keyboard_gen.h"
 #include "components/hmi/hmi_lot_popup_gen.h"
 #include "components/hmi/hmi_model_row_gen.h"
 #include "components/hmi/hmi_name_popup_gen.h"

@@ -92,6 +92,7 @@ lv_obj_t * keyboard_create(lv_obj_t * parent, lv_obj_t * textarea, lv_keyboard_m
         lv_obj_set_height(lv_keyboard_0, lv_pct(50));
         lv_obj_set_align(lv_keyboard_0, LV_ALIGN_BOTTOM_MID);
 
+        lv_obj_add_event_cb(lv_keyboard_0, hmi_keyboard_on_event, LV_EVENT_SIZE_CHANGED, NULL);
         lv_obj_add_style(lv_keyboard_0, &style_keyboard, 0);
         lv_obj_add_style(lv_keyboard_0, &style_panel_light, 0);
         lv_obj_add_style(lv_keyboard_0, &style_panel_dark, 0);
