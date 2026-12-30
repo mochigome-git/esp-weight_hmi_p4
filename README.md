@@ -35,7 +35,9 @@ weight-hmi-p4/
 │   ├── weight_mqtt          - EMQX client with TLS + basic auth, reading + status publish
 │   ├── weight_audio         - ES8311 init, WAV preload to PSRAM, playback
 │   ├── weight_wifi          - station mode, scan + connect from HMI
-│   └── weight_ui            - LVGL screens (main, models, edit, settings, wifi)
+│   ├── lvgl_ui              - builds the C code exported from lvgl_ui_project
+│   └── weight_ui            - logic behind the screens (live values, buttons)
+├── lvgl_ui_project/         - LVGL Pro Editor project: the look of all screens
 ├── spiffs/                  - alert WAV files (drop here, get auto-flashed)
 └── supabase/
     └── 0001_weight_scale_hmi.sql
@@ -141,8 +143,9 @@ implementations are functional except for:
 - `weight_audio.c::weight_audio_init()` - calls `bsp_audio_codec_speaker_init()`
   which must come from the BSP
 - `weight_ui.c::hw_init_stub()` - replace with `bsp_display_start()` from BSP
-- All screens in `weight_ui/screens/` are placeholders - UX is sketched in the
-  earlier design conversation; LVGL implementation comes next
+- To change how a screen looks: edit it in `lvgl_ui_project`, export (Ctrl+B),
+  commit the generated C, build the firmware. `weight_ui/screens/` finds parts
+  by their `name`, so keep the names when you move things around
 
 ## Importnant steps
 

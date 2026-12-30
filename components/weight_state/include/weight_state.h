@@ -18,7 +18,7 @@ extern "C"
 {
 #endif
 
-#define WEIGHT_MAX_MODEL_NAME 32
+#define WEIGHT_MAX_MODEL_NAME 96 /* bytes: 31 Japanese characters (3 bytes each) */
 #define WEIGHT_MAX_MODEL_ID_LEN 37 /* uuid string + nul */
 #define WEIGHT_MAX_UNIT_LEN 8      /* "g", "kg", "lb", "oz" */
 #define WEIGHT_MAX_DEVICE_ID_LEN 37
