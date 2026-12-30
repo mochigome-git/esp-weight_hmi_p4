@@ -364,7 +364,8 @@ lv_subject_t * subject_brightness;
 lv_subject_t * subject_show_keyboard;
 lv_subject_t * subject_hmi_popup;
 lv_subject_t * subject_hmi_field;
-lv_subject_t * subject_hmi_kana;
+lv_subject_t * subject_hmi_layout;
+lv_subject_t * subject_hmi_katakana;
 lv_subject_t * subject_hmi_unit;
 lv_subject_t * subject_hmi_decimal;
 lv_subject_t * subject_hmi_stability;
@@ -784,10 +785,14 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_subject_set_int(subject_hmi_popup, 0);
     subject_hmi_field = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(subject_hmi_field, 0);
-    subject_hmi_kana = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_min_value_int(subject_hmi_kana, 0);
-    lv_subject_set_max_value_int(subject_hmi_kana, 2);
-    lv_subject_set_int(subject_hmi_kana, 0);
+    subject_hmi_layout = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(subject_hmi_layout, 0);
+    lv_subject_set_max_value_int(subject_hmi_layout, 2);
+    lv_subject_set_int(subject_hmi_layout, 0);
+    subject_hmi_katakana = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_min_value_int(subject_hmi_katakana, 0);
+    lv_subject_set_max_value_int(subject_hmi_katakana, 1);
+    lv_subject_set_int(subject_hmi_katakana, 0);
     subject_hmi_unit = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(subject_hmi_unit, 0);
     subject_hmi_decimal = lv_subject_create(LV_SUBJECT_TYPE_INT);
@@ -869,7 +874,8 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_show_keyboard", subject_show_keyboard);
     lv_xml_register_subject(NULL, "subject_hmi_popup", subject_hmi_popup);
     lv_xml_register_subject(NULL, "subject_hmi_field", subject_hmi_field);
-    lv_xml_register_subject(NULL, "subject_hmi_kana", subject_hmi_kana);
+    lv_xml_register_subject(NULL, "subject_hmi_layout", subject_hmi_layout);
+    lv_xml_register_subject(NULL, "subject_hmi_katakana", subject_hmi_katakana);
     lv_xml_register_subject(NULL, "subject_hmi_unit", subject_hmi_unit);
     lv_xml_register_subject(NULL, "subject_hmi_decimal", subject_hmi_decimal);
     lv_xml_register_subject(NULL, "subject_hmi_stability", subject_hmi_stability);
@@ -881,6 +887,7 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_hmi_ip_static", subject_hmi_ip_static);
 
     /* Register callbacks */
+    lv_xml_register_event_cb(NULL, "hmi_keyboard_on_event", hmi_keyboard_on_event);
     lv_xml_register_event_cb(NULL, "hmi_settings_on_volume_changed", hmi_settings_on_volume_changed);
     lv_xml_register_event_cb(NULL, "hmi_settings_on_volume_released", hmi_settings_on_volume_released);
     lv_xml_register_event_cb(NULL, "hmi_settings_on_mute", hmi_settings_on_mute);
@@ -890,10 +897,11 @@ void lvgl_ui_project_init_gen(const char * asset_path)
     lv_xml_register_event_cb(NULL, "hmi_settings_on_device_cancel", hmi_settings_on_device_cancel);
     lv_xml_register_event_cb(NULL, "hmi_settings_on_device_save", hmi_settings_on_device_save);
     lv_xml_register_event_cb(NULL, "hmi_wifi_on_disconnect_confirm", hmi_wifi_on_disconnect_confirm);
-    lv_xml_register_event_cb(NULL, "hmi_kana_on_key", hmi_kana_on_key);
     lv_xml_register_event_cb(NULL, "hmi_wifi_on_ip_mode", hmi_wifi_on_ip_mode);
     lv_xml_register_event_cb(NULL, "hmi_wifi_on_ip_cancel", hmi_wifi_on_ip_cancel);
     lv_xml_register_event_cb(NULL, "hmi_wifi_on_ip_save", hmi_wifi_on_ip_save);
+    lv_xml_register_event_cb(NULL, "hmi_kana_on_key", hmi_kana_on_key);
+    lv_xml_register_event_cb(NULL, "hmi_romaji_on_key", hmi_romaji_on_key);
     lv_xml_register_event_cb(NULL, "hmi_main_on_lot_confirm", hmi_main_on_lot_confirm);
     lv_xml_register_event_cb(NULL, "hmi_model_edit_on_name_cancel", hmi_model_edit_on_name_cancel);
     lv_xml_register_event_cb(NULL, "hmi_model_edit_on_name_save", hmi_model_edit_on_name_save);
@@ -1017,6 +1025,11 @@ bool lvgl_ui_project_check_target(uint32_t target)
 
 /* Callbacks */
 #if defined(LV_EDITOR_PREVIEW)
+void __attribute__((weak)) hmi_keyboard_on_event(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("hmi_keyboard_on_event was called\n");
+}
 void __attribute__((weak)) hmi_settings_on_volume_changed(lv_event_t * e)
 {
     LV_UNUSED(e);
@@ -1062,11 +1075,6 @@ void __attribute__((weak)) hmi_wifi_on_disconnect_confirm(lv_event_t * e)
     LV_UNUSED(e);
     LV_LOG("hmi_wifi_on_disconnect_confirm was called\n");
 }
-void __attribute__((weak)) hmi_kana_on_key(lv_event_t * e)
-{
-    LV_UNUSED(e);
-    LV_LOG("hmi_kana_on_key was called\n");
-}
 void __attribute__((weak)) hmi_wifi_on_ip_mode(lv_event_t * e)
 {
     LV_UNUSED(e);
@@ -1081,6 +1089,16 @@ void __attribute__((weak)) hmi_wifi_on_ip_save(lv_event_t * e)
 {
     LV_UNUSED(e);
     LV_LOG("hmi_wifi_on_ip_save was called\n");
+}
+void __attribute__((weak)) hmi_kana_on_key(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("hmi_kana_on_key was called\n");
+}
+void __attribute__((weak)) hmi_romaji_on_key(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    LV_LOG("hmi_romaji_on_key was called\n");
 }
 void __attribute__((weak)) hmi_main_on_lot_confirm(lv_event_t * e)
 {

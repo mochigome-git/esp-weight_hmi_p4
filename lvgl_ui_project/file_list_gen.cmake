@@ -17,9 +17,8 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_disconnect_popup_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_edit_field_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_field_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_hiragana_keyboard_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_ip_popup_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_katakana_keyboard_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_keyboard_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_lot_popup_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_model_row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/hmi/hmi_name_popup_gen.c
